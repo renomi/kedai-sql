@@ -1,0 +1,638 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "The last three tickets"
+msgstr "Tiga tiket terakhir"
+
+#. episode: the question it answers
+msgid "Can I do this without the guide?"
+msgstr "Aku bisa nggak ngerjain ini tanpa panduan?"
+
+#. drill: title
+msgid "Ticket 1 · Repair the lost checkouts"
+msgstr "Tiket 1 · Beresin checkout yang hilang"
+
+#. drill: title
+msgid "Ticket 2 · Refund rate per roastery"
+msgstr "Tiket 2 · Persentase refund per roastery"
+
+#. drill: title
+msgid "Ticket 3 · Who came back within two weeks?"
+msgstr "Tiket 3 · Siapa yang balik dalam dua minggu?"
+
+#. message: channel and time
+msgid "#general · one year later"
+msgstr "#general · setahun kemudian"
+
+#. message from maya
+msgid "You've looked after the database for a year today, so there will be cake! Three tickets are still open, and I'd love to have them closed before the new developers start. No walkthrough this time, but you know everything you need. After that there are ten questions, and then we cut the cake."
+msgstr "Hari ini pas setahun kamu megang database-nya, jadi bakal ada kue! Masih ada tiga tiket yang belum beres, dan aku pengin semuanya kelar sebelum developer baru mulai kerja. Kali ini nggak ada langkah demi langkahnya, tapi kamu udah tahu semua yang kamu butuhin. Habis itu ada sepuluh soal, terus kita potong kuenya."
+
+#. section title
+msgid "The tickets"
+msgstr "Tiket-tiketnya"
+
+#. text
+msgid "When you learn to drive, there comes a first trip with nobody in the seat next to you. This is that trip. The tickets don't say which episodes you need, but the hints are still there if you get stuck."
+msgstr "Waktu belajar nyetir, ada saatnya kamu jalan pertama kali tanpa siapa-siapa di kursi sebelah. Sekarang saatnya. Tiketnya nggak bilang kamu butuh episode yang mana, tapi petunjuknya tetap ada kalau kamu mentok."
+
+#. drill: task
+msgid "Some payments were saved in `webhook_events` but never processed. For each event where `transaction_status` is `settlement` and `processed_at` is `NULL`:"
+msgstr "Ada pembayaran yang udah tersimpan di `webhook_events` tapi nggak pernah diproses. Buat tiap event yang `transaction_status` berisi `settlement` dan `processed_at` masih `NULL`:"
+
+#. drill: task
+msgid ""
+"- create the `paid` order. In the payload you find the customer's email, the slug of the roastery (`roastery`), the amount as text such as `90000.00` (`gross_amount`) and our checkout code (`order_id`). Save that code as the `idempotency_key`.\n"
+"- create its `order_items` from the array `items` (`sku` and `qty`), at the current price of the product.\n"
+"- mark the event as processed, but only if its order now exists."
+msgstr ""
+"- bikin pesanan `paid`. Di payload ada email pelanggannya, slug roastery-nya (`roastery`), nominalnya sebagai teks kayak `90000.00` (`gross_amount`), dan kode checkout kita (`order_id`). Simpan kode itu sebagai `idempotency_key`.\n"
+"- bikin `order_items` dari array `items` (`sku` dan `qty`), pakai harga produk yang sekarang.\n"
+"- tandain event-nya udah diproses, tapi cuma kalau pesanannya sekarang memang ada."
+
+#. drill: task
+msgid "Some events belong to an order that is already there. They must not cause an error or change the order. And if nobody in `customers` has the email, leave the event open, so that a person can look into it. Put it all into one transaction."
+msgstr "Ada beberapa event yang pesanannya udah ada. Yang kayak gitu nggak boleh bikin error atau ngubah pesanannya. Terus kalau di `customers` nggak ada yang punya email itu, biarin event-nya tetap belum diproses, supaya nanti dicek orang. Masukin semuanya ke satu transaction."
+
+#. drill: hint
+msgid "Three statements between `BEGIN` and `COMMIT`: first the orders, then their items, then the events."
+msgstr "Tiga perintah di antara `BEGIN` dan `COMMIT`: pesanannya dulu, terus item-nya, terus event-nya."
+
+#. drill: hint
+msgid "For the orders: `INSERT INTO orders (…) SELECT … FROM webhook_events e JOIN …`, and `ON CONFLICT (idempotency_key) DO NOTHING` at the end. `e.payload #>> '{customer,email}'` is the email as text. Cast the amount with `::numeric`, because `::int` fails on the `.00`."
+msgstr "Buat pesanannya: `INSERT INTO orders (…) SELECT … FROM webhook_events e JOIN …`, dan `ON CONFLICT (idempotency_key) DO NOTHING` di akhir. `e.payload #>> '{customer,email}'` itu emailnya sebagai teks. Cast nominalnya pakai `::numeric`, soalnya `::int` gagal gara-gara `.00`."
+
+#. drill: hint
+msgid "For the items: `CROSS JOIN jsonb_array_elements(e.payload -> 'items') AS item` gives you one row per item, and `item ->> 'sku'` finds the product."
+msgstr "Buat item-nya: `CROSS JOIN jsonb_array_elements(e.payload -> 'items') AS item` ngasih kamu satu baris per item, dan `item ->> 'sku'` dipakai buat nemuin produknya."
+
+#. drill: hint
+msgid "The `UPDATE` comes last, because the other two look for events with `processed_at IS NULL`."
+msgstr "`UPDATE` paling akhir, soalnya dua perintah lainnya nyari event dengan `processed_at IS NULL`."
+
+#. drill: hint
+msgid "The inserts skip an event without a customer. So the `UPDATE` has to ask whether the order is there: `AND EXISTS (SELECT 1 FROM orders WHERE idempotency_key = payload ->> 'order_id')`."
+msgstr "Dua insert tadi ngelewatin event yang nggak punya pelanggan. Jadi `UPDATE` harus ngecek dulu, pesanannya ada atau nggak: `AND EXISTS (SELECT 1 FROM orders WHERE idempotency_key = payload ->> 'order_id')`."
+
+#. drill: after it is solved
+msgid "You used JSONB, joins, a cast, an idempotency key and a transaction. If the server dies halfway, nothing is saved and the events are still waiting. You can also run the script again at any time, because it skips every order that is already there. An event only counts as processed once its order exists, so a payment from an unknown email stays on the list and doesn’t get lost."
+msgstr "Kamu barusan pakai JSONB, join, cast, idempotency key, dan transaction. Kalau server-nya mati di tengah jalan, nggak ada yang tersimpan dan event-nya masih nunggu. Script-nya juga bisa kamu jalanin lagi kapan aja, soalnya semua pesanan yang udah ada dilewatin. Event cuma dianggap udah diproses kalau pesanannya ada, jadi pembayaran dari email yang nggak dikenal tetap ada di daftar dan nggak hilang."
+
+#. drill: what the hidden dataset adds
+msgid "Four more events wait there: a refund, one whose order already exists, a new checkout with two products, and one from an email that is not in `customers`."
+msgstr "Di situ ada empat event lagi yang nunggu: satu refund, satu yang pesanannya udah ada, satu checkout baru dengan dua produk, dan satu dari email yang nggak ada di `customers`."
+
+#. drill: task
+msgid "For **every** roastery, return `name`, the number of refunded orders, and the refund rate in percent with one decimal: refunded ÷ (`paid` + `shipped` + `refunded`). A roastery without such orders gets `NULL` as its rate. Highest rate first, unknown rates last, then by name."
+msgstr "Buat **semua** roastery, tampilin `name`, jumlah pesanan yang di-refund, dan persentase refund-nya dengan satu angka desimal: yang di-refund ÷ (`paid` + `shipped` + `refunded`). Roastery yang nggak punya pesanan kayak gitu persentasenya `NULL`. Yang persentasenya paling tinggi duluan, yang nggak diketahui paling akhir, terus menurut nama."
+
+#. drill: hint
+msgid "Keep every roastery: `LEFT JOIN`."
+msgstr "Semua roastery harus tetap ikut: `LEFT JOIN`."
+
+#. drill: hint
+msgid "Count with `FILTER`, and protect the division with `nullif(…, 0)`."
+msgstr "Hitung pakai `FILTER`, dan lindungin pembagiannya dengan `nullif(…, 0)`."
+
+#. drill: hint
+msgid "`ORDER BY rate DESC NULLS LAST, r.name`"
+msgstr "`ORDER BY rate DESC NULLS LAST, r.name`"
+
+#. drill: after it is solved
+msgid "Without `nullif`, a single roastery without orders stops the whole query with \"division by zero\", so you would notice that one. If you forget the left join, a `FILTER`, the `100.0` or `NULLS LAST`, you still get a report, only a wrong one."
+msgstr "Tanpa `nullif`, satu roastery yang nggak punya pesanan udah cukup buat ngehentiin seluruh query dengan \"division by zero\", jadi yang itu pasti ketahuan. Kalau yang kelupaan left join, salah satu `FILTER`, `100.0`, atau `NULLS LAST`, laporannya tetap keluar, cuma isinya salah."
+
+#. drill: what the hidden dataset adds
+msgid "Two new roasteries joined: one has no orders at all, one has only a pending order."
+msgstr "Di situ ada dua roastery baru: yang satu nggak punya pesanan sama sekali, yang satu lagi cuma punya satu pesanan pending."
+
+#. drill: task
+msgid "For each customer who has ordered (any status), return `email`, the `id` of their **first** order, and `came_back`: true when their **second** order was placed within 14 days of the first. Sort by email."
+msgstr "Buat tiap pelanggan yang pernah pesan (status apa aja), tampilin `email`, `id` dari pesanan **pertama** mereka, dan `came_back`: true kalau pesanan **kedua** mereka masuk dalam 14 hari setelah yang pertama. Urutin menurut email."
+
+#. drill: hint
+msgid "`lead(created_at)` looks at the next order of the same customer."
+msgstr "`lead(created_at)` ngelihat pesanan berikutnya dari pelanggan yang sama."
+
+#. drill: hint
+msgid "Keep only the first order with `row_number() = 1`, one level up."
+msgstr "Ambil pesanan pertamanya aja pakai `row_number() = 1`, di query luarnya."
+
+#. drill: hint
+msgid "A missing second order gives `NULL`. `coalesce(…, false)` turns it into an answer."
+msgstr "Kalau nggak ada pesanan kedua, hasilnya `NULL`. `coalesce(…, false)` ngubahnya jadi jawaban."
+
+#. drill: after it is solved
+msgid "The window picks the first order of each customer, and `lead` puts the date of the second one next to it."
+msgstr "Window-nya milih pesanan pertama tiap pelanggan, dan `lead` naruh tanggal pesanan kedua di sebelahnya."
+
+#. drill: what the hidden dataset adds
+msgid "One customer there has only a single order, and Nadia has an earlier first order than the ids suggest."
+msgstr "Di situ ada satu pelanggan yang pesanannya cuma satu, dan pesanan pertama Nadia ternyata lebih awal daripada yang kelihatan dari urutan id-nya."
+
+#. section title
+msgid "Ten questions"
+msgstr "Sepuluh soal"
+
+#. text
+msgid "They come from all over the guide, in a different order on every visit. If you get one wrong, you get a hint and a link to the place where it was explained."
+msgstr "Soal-soal ini diambil dari seluruh panduan, dan urutannya beda tiap kali kamu ke sini. Kalau ada yang salah, kamu dapat petunjuk dan link ke bagian yang ngejelasin itu."
+
+#. question
+msgid "`SELECT total_idr / 1000 AS thousands FROM orders WHERE thousands > 100` fails. Why?"
+msgstr "`SELECT total_idr / 1000 AS thousands FROM orders WHERE thousands > 100` gagal. Kenapa?"
+
+#. wrong answer
+msgid "An `INT` cannot be compared with a number"
+msgstr "`INT` nggak bisa dibandingin dengan angka"
+
+#. hint after a wrong answer
+msgid "It can. Does the name `thousands` exist yet at that point?"
+msgstr "Bisa. Tapi di titik itu, nama `thousands` udah ada belum?"
+
+#. right answer
+msgid "`WHERE` runs before `SELECT` names `thousands`"
+msgstr "`WHERE` jalan sebelum `SELECT` ngasih nama `thousands`"
+
+#. wrong answer
+msgid "Aliases must be written in double quotes"
+msgstr "Alias harus ditulis pakai kutip dua"
+
+#. hint after a wrong answer
+msgid "Quotes are only needed for unusual names. At which step does the name `thousands` come into being?"
+msgstr "Kutip cuma perlu buat nama yang nggak biasa. Di langkah mana nama `thousands` baru muncul?"
+
+#. why the answer is right
+msgid "`thousands` gets its name in the `SELECT` step, and by then `WHERE` has already filtered the rows."
+msgstr "`thousands` baru dapat namanya di langkah `SELECT`, dan waktu itu `WHERE` udah selesai nge-filter barisnya."
+
+#. section title
+msgid "Which clause runs first"
+msgstr "Klausa mana yang jalan duluan"
+
+#. question
+msgid "An order has 3 items and 2 shipments. You join both to `orders` and take `sum(o.total_idr)`. The total is…"
+msgstr "Satu pesanan punya 3 item dan 2 paket. Kamu nge-join dua-duanya ke `orders` dan ngambil `sum(o.total_idr)`. Totalnya…"
+
+#. wrong answer
+msgid "five times too big, one per joined row"
+msgstr "jadi lima kali lipat, satu per baris hasil join"
+
+#. hint after a wrong answer
+msgid "That would be the two lists added together. With how many shipments is each item paired?"
+msgstr "Itu kalau isi dua daftarnya ditambahin. Tiap item dipasangin dengan berapa paket?"
+
+#. right answer
+msgid "six times too big, one per combination"
+msgstr "jadi enam kali lipat, satu per kombinasi"
+
+#. wrong answer
+msgid "right, because the order is stored only once"
+msgstr "benar, karena pesanannya cuma disimpan sekali"
+
+#. hint after a wrong answer
+msgid "It is stored once. How often does it appear after the two joins?"
+msgstr "Memang disimpan sekali. Setelah dua join itu, pesanannya muncul berapa kali?"
+
+#. why the answer is right
+msgid "The two lists are multiplied: 3 × 2 rows, and each one carries the full total."
+msgstr "Isi dua daftar itu dikaliin: 3 × 2 baris, dan tiap baris bawa total yang utuh."
+
+#. section title
+msgid "Watch one row become four"
+msgstr "Lihat satu baris jadi empat"
+
+#. question
+msgid "`WHERE id NOT IN (SELECT customer_id FROM opt_outs)` returns nothing at all. What is in the subquery?"
+msgstr "`WHERE id NOT IN (SELECT customer_id FROM opt_outs)` nggak ngasih hasil sama sekali. Apa yang ada di subquery-nya?"
+
+#. wrong answer
+msgid "Duplicate customer ids"
+msgstr "Id pelanggan yang dobel"
+
+#. hint after a wrong answer
+msgid "Duplicates change nothing for `IN` and `NOT IN`. Which value makes every comparison unknown?"
+msgstr "Yang dobel nggak ngubah apa-apa buat `IN` dan `NOT IN`. Nilai apa yang bikin semua perbandingan jadi unknown?"
+
+#. right answer
+msgid "At least one `NULL`"
+msgstr "Minimal satu `NULL`"
+
+#. wrong answer
+msgid "Every single customer id"
+msgstr "Semua id pelanggan, tanpa kecuali"
+
+#. hint after a wrong answer
+msgid "That is possible, but unlikely. Which single value would be enough?"
+msgstr "Bisa aja, tapi kecil kemungkinannya. Satu nilai apa yang sebenarnya udah cukup?"
+
+#. why the answer is right
+msgid "Comparing an id with an unknown value gives \"unknown\", so Postgres can’t say of any customer that they are not on the list."
+msgstr "Kalau id dibandingin dengan nilai yang nggak diketahui, hasilnya \"unknown\". Jadi nggak ada satu pun pelanggan yang bisa dipastiin Postgres nggak ada di daftar itu."
+
+#. question
+msgid "The same payment webhook arrives twice in one millisecond. What guarantees a single order?"
+msgstr "Webhook pembayaran yang sama datang dua kali dalam satu milidetik. Apa yang ngejamin pesanannya tetap satu?"
+
+#. wrong answer
+msgid "Wrapping the handler in `BEGIN … COMMIT`"
+msgstr "Handler-nya dibungkus `BEGIN … COMMIT`"
+
+#. hint after a wrong answer
+msgid "Two transactions can run side by side. What would make these two collide?"
+msgstr "Dua transaction bisa jalan berdampingan. Apa yang bisa bikin dua transaction ini tabrakan?"
+
+#. wrong answer
+msgid "A `SELECT` first, to see whether it exists"
+msgstr "`SELECT` dulu, buat lihat pesanannya udah ada atau belum"
+
+#. hint after a wrong answer
+msgid "What if both requests look before either of them writes?"
+msgstr "Gimana kalau dua request itu sama-sama ngecek sebelum salah satunya nulis?"
+
+#. right answer
+msgid "A `UNIQUE` key together with `ON CONFLICT`"
+msgstr "Key `UNIQUE` bareng `ON CONFLICT`"
+
+#. why the answer is right
+msgid "The unique index lets one insert through. With `ON CONFLICT`, the other one does nothing instead of failing."
+msgstr "Unique index cuma ngelolosin satu insert. Dengan `ON CONFLICT`, yang satunya lagi nggak ngapa-ngapain, bukannya gagal."
+
+#. section title
+msgid "Make a retry harmless"
+msgstr "Bikin retry jadi aman"
+
+#. question
+msgid "Which condition can use a plain index on `created_at`?"
+msgstr "Syarat mana yang bisa pakai index biasa di `created_at`?"
+
+#. wrong answer
+msgid "`extract(month FROM created_at) = 11`"
+msgstr "`extract(month FROM created_at) = 11`"
+
+#. hint after a wrong answer
+msgid "Is the index sorted by the time, or by the number of the month?"
+msgstr "Index-nya diurutin menurut waktu, atau menurut nomor bulan?"
+
+#. right answer
+msgid "`created_at >= '2026-11-01'`"
+msgstr "`created_at >= '2026-11-01'`"
+
+#. wrong answer
+msgid "`created_at::date = '2026-11-01'`"
+msgstr "`created_at::date = '2026-11-01'`"
+
+#. hint after a wrong answer
+msgid "The cast makes something new out of the column. Is the index sorted by that?"
+msgstr "Cast itu ngubah kolomnya jadi nilai baru. Index-nya diurutin menurut itu nggak?"
+
+#. why the answer is right
+msgid "The column itself is compared with a value, so Postgres can search the sorted index. A cast or a function around the column prevents that."
+msgstr "Yang dibandingin dengan nilainya itu kolomnya sendiri, jadi Postgres bisa nyari di index yang udah urut. Kalau kolomnya dibungkus cast atau fungsi, itu jadi nggak bisa."
+
+#. section title
+msgid "Write conditions the index can use"
+msgstr "Tulis syarat yang bisa pakai index"
+
+#. question
+msgid "In `EXPLAIN ANALYZE` you read `rows=1` in the first bracket and `rows=400000` in the second. What do you do first?"
+msgstr "Di `EXPLAIN ANALYZE`, kamu lihat `rows=1` di kurung pertama dan `rows=400000` di kurung kedua. Apa yang kamu lakuin duluan?"
+
+#. wrong answer
+msgid "Add an index on the filtered column"
+msgstr "Nambahin index di kolom yang di-filter"
+
+#. hint after a wrong answer
+msgid "Perhaps later. As long as the planner expects one row, will it choose a good plan?"
+msgstr "Mungkin nanti. Selama planner masih ngira cuma ada satu baris, plan yang dipilih bakal bagus nggak?"
+
+#. right answer
+msgid "Run `ANALYZE` on the table"
+msgstr "Jalanin `ANALYZE` buat tabelnya"
+
+#. wrong answer
+msgid "Give the query more `work_mem`"
+msgstr "Ngasih query-nya `work_mem` lebih banyak"
+
+#. hint after a wrong answer
+msgid "This helps sorts and hashes that spill to disk. Where does the planner get its estimate from?"
+msgstr "Itu ngebantu sort dan hash yang luber ke disk. Dari mana planner dapat perkiraannya?"
+
+#. why the answer is right
+msgid "When an estimate is this far off, old statistics are the first suspect. Fresh ones often fix the plan by themselves."
+msgstr "Kalau perkiraannya meleset sejauh ini, yang pertama dicurigai itu statistik yang udah basi. Statistik yang baru sering kali udah cukup buat ngeberesin plan-nya."
+
+#. section title
+msgid "When the estimate is wrong"
+msgstr "Kalau perkiraannya meleset"
+
+#. question
+msgid "A quick `ALTER TABLE … ADD COLUMN` freezes the shop. What is the most likely reason?"
+msgstr "`ALTER TABLE … ADD COLUMN` yang mestinya cepat malah bikin toko macet. Alasan yang paling mungkin apa?"
+
+#. wrong answer
+msgid "It has to rebuild every index of the table"
+msgstr "Semua index di tabel itu harus dibuat ulang"
+
+#. hint after a wrong answer
+msgid "A new column doesn’t touch the existing indexes. Who might be using the table at that moment?"
+msgstr "Kolom baru nggak nyentuh index yang udah ada. Di saat itu, siapa yang mungkin lagi pakai tabelnya?"
+
+#. right answer
+msgid "It waits behind a long transaction"
+msgstr "Perintahnya nunggu di belakang transaction yang panjang"
+
+#. wrong answer
+msgid "It rewrites all rows to add the column"
+msgstr "Semua baris ditulis ulang buat nambahin kolomnya"
+
+#. hint after a wrong answer
+msgid "Not since Postgres 11, unless the default differs per row. What does the `ALTER` need before it can start?"
+msgstr "Sejak Postgres 11 udah nggak, kecuali default-nya beda di tiap baris. Apa yang dibutuhin `ALTER` sebelum bisa mulai?"
+
+#. why the answer is right
+msgid "The `ALTER` waits for the long transaction, and everybody else waits behind the `ALTER`. With a `lock_timeout` it gives up instead."
+msgstr "`ALTER` nunggu transaction yang panjang itu, dan semua yang lain nunggu di belakang `ALTER`. Dengan `lock_timeout`, perintah ini nyerah daripada nunggu terus."
+
+#. section title
+msgid "How a tiny change takes the site down"
+msgstr "Perubahan kecil yang bikin situs down"
+
+#. question
+msgid "Why does `pg` return a `BIGINT` as a string?"
+msgstr "Kenapa `pg` ngasih `BIGINT` sebagai string?"
+
+#. wrong answer
+msgid "Postgres stores a `BIGINT` as text internally"
+msgstr "Secara internal, Postgres nyimpen `BIGINT` sebagai teks"
+
+#. hint after a wrong answer
+msgid "It is stored as 8 bytes of binary. On which side is the problem, then?"
+msgstr "Nyimpennya sebagai 8 byte biner. Kalau begitu, masalahnya ada di sisi mana?"
+
+#. wrong answer
+msgid "Strings are faster to send over the network"
+msgstr "String lebih cepat dikirim lewat jaringan"
+
+#. hint after a wrong answer
+msgid "Speed has nothing to do with it. What happens to very large numbers in JavaScript?"
+msgstr "Ini nggak ada hubungannya dengan kecepatan. Di JavaScript, angka yang besar banget jadinya gimana?"
+
+#. right answer
+msgid "A JavaScript number cannot hold them all"
+msgstr "Number di JavaScript nggak bisa nampung semua nilainya"
+
+#. why the answer is right
+msgid "Above 9,007,199,254,740,991, a JavaScript number can no longer tell neighbouring integers apart. A string keeps every digit."
+msgstr "Di atas 9.007.199.254.740.991, number di JavaScript udah nggak bisa ngebedain dua integer yang bersebelahan. Kalau string, semua digitnya tetap ada."
+
+#. section title
+msgid "Extra: from TypeScript"
+msgstr "Ekstra: dari TypeScript"
+
+#. question
+msgid "You must sell the last bag exactly once. Which statement is safe?"
+msgstr "Bungkus terakhir harus terjual tepat sekali. Perintah mana yang aman?"
+
+#. right answer
+msgid "`UPDATE … SET bags = bags - 1 WHERE bags > 0`"
+msgstr "`UPDATE … SET bags = bags - 1 WHERE bags > 0`"
+
+#. wrong answer
+msgid "`SELECT bags`, then `UPDATE … SET bags = $1`"
+msgstr "`SELECT bags`, terus `UPDATE … SET bags = $1`"
+
+#. hint after a wrong answer
+msgid "What if another buyer reads the same number between your two statements?"
+msgstr "Gimana kalau ada pembeli lain yang baca angka yang sama di antara dua perintahmu?"
+
+#. wrong answer
+msgid "`UPDATE … SET bags = greatest(bags - 1, 0)`"
+msgstr "`UPDATE … SET bags = greatest(bags - 1, 0)`"
+
+#. hint after a wrong answer
+msgid "The stock never goes below zero. But what are the two buyers told?"
+msgstr "Stoknya memang nggak pernah di bawah nol. Tapi dua pembeli itu dikasih tahu apa?"
+
+#. why the answer is right
+msgid "The check and the change happen under one row lock. The second buyer’s `UPDATE` changes zero rows, so your code knows that the bag is gone."
+msgstr "Ngecek dan ngubahnya terjadi di bawah satu row lock. `UPDATE` dari pembeli kedua ngubah nol baris, jadi kodemu tahu kalau bungkusnya udah nggak ada."
+
+#. section title
+msgid "Don't sell the same bag twice"
+msgstr "Jangan jual bungkus yang sama dua kali"
+
+#. question
+msgid "Which of these is a backup you can rely on?"
+msgstr "Dari tiga ini, mana backup yang bisa kamu andalin?"
+
+#. wrong answer
+msgid "A read replica in another data centre"
+msgstr "Read replica di data center lain"
+
+#. hint after a wrong answer
+msgid "What does the replica do when somebody deletes the wrong rows?"
+msgstr "Kalau ada orang yang salah ngehapus baris, replica-nya ngapain?"
+
+#. wrong answer
+msgid "A nightly `pg_dump` that nobody has opened"
+msgstr "`pg_dump` tiap malam yang belum pernah dibuka siapa-siapa"
+
+#. hint after a wrong answer
+msgid "How do you know that it works?"
+msgstr "Dari mana kamu tahu itu bisa dipakai?"
+
+#. right answer
+msgid "A base backup and WAL archive that you restored last month"
+msgstr "Base backup dan arsip WAL yang bulan lalu kamu restore"
+
+#. why the answer is right
+msgid "It can take you back to any second the archive covers, and you know that it works, because you have tried it."
+msgstr "Dengan itu, kamu bisa balik ke detik mana pun yang tercakup di arsipnya, dan kamu tahu itu bisa dipakai, soalnya udah pernah kamu coba."
+
+#. section title
+msgid "Test your backups"
+msgstr "Tes backup-mu"
+
+#. questions: headline after a perfect score
+msgid "A perfect score. Cake for everyone!"
+msgstr "Nilai sempurna. Kue buat semuanya!"
+
+#. section title
+msgid "The checklist for Monday"
+msgstr "Checklist buat hari Senin"
+
+#. text
+msgid "Pilots go through a checklist before every flight, also after twenty years in the job. Keep this one at hand, and give the new developers the link."
+msgstr "Pilot ngecek checklist tiap mau terbang, meski udah dua puluh tahun kerja. Simpan yang ini di dekatmu, dan kasih link-nya ke developer baru."
+
+#. table: caption
+msgid "Kedai’s house rules for Postgres"
+msgstr "Aturan main Postgres di Kedai"
+
+#. table: head
+msgid "When you…"
+msgstr "Kalau kamu…"
+
+#. table: head
+msgid "Always"
+msgstr "Selalu"
+
+#. table: head
+msgid "Read again"
+msgstr "Baca lagi"
+
+#. table: cell
+msgid "create a table"
+msgstr "bikin tabel"
+
+#. table: cell
+msgid "`BIGINT` identity, `TIMESTAMPTZ`, money in whole rupiah, `NOT NULL`, an index on every foreign key"
+msgstr "`BIGINT` identity, `TIMESTAMPTZ`, uang dalam rupiah utuh, `NOT NULL`, index di tiap foreign key"
+
+#. table: cell
+msgid "{ep:schema}"
+msgstr "{ep:schema}"
+
+#. table: cell
+msgid "put input into SQL"
+msgstr "masukin input ke SQL"
+
+#. table: cell
+msgid "Bind parameters for values, an allowlist for names"
+msgstr "Bind parameter buat nilai, allowlist buat nama"
+
+#. table: cell
+msgid "{ep:search}"
+msgstr "{ep:search}"
+
+#. table: cell
+msgid "add up money after a join"
+msgstr "totalin uang setelah join"
+
+#. table: cell
+msgid "Total first, join second"
+msgstr "Totalin dulu, baru join"
+
+#. table: cell
+msgid "{ep:fan-out}"
+msgstr "{ep:fan-out}"
+
+#. table: cell
+msgid "exclude a list"
+msgstr "ngecualiin isi daftar"
+
+#. table: cell
+msgid "`NOT EXISTS`"
+msgstr "`NOT EXISTS`"
+
+#. table: cell
+msgid "{ep:nulls}"
+msgstr "{ep:nulls}"
+
+#. table: cell
+msgid "group by day"
+msgstr "ngelompokin per hari"
+
+#. table: cell
+msgid "Name the time zone"
+msgstr "Sebutin zona waktunya"
+
+#. table: cell
+msgid "{ep:reports}"
+msgstr "{ep:reports}"
+
+#. table: cell
+msgid "receive a webhook"
+msgstr "nerima webhook"
+
+#. table: cell
+msgid "Unique key and `ON CONFLICT`"
+msgstr "Unique key dan `ON CONFLICT`"
+
+#. table: cell
+msgid "{ep:transactions}"
+msgstr "{ep:transactions}"
+
+#. table: cell
+msgid "change a shared number"
+msgstr "ngubah angka yang dipakai bareng"
+
+#. table: cell
+msgid "Check and change in one `UPDATE`"
+msgstr "Cek dan ubah dalam satu `UPDATE`"
+
+#. table: cell
+msgid "{ep:locks}"
+msgstr "{ep:locks}"
+
+#. table: cell
+msgid "ship a new query"
+msgstr "ngerilis query baru"
+
+#. table: cell
+msgid "Read its `EXPLAIN ANALYZE` on real amounts of data"
+msgstr "Baca hasil `EXPLAIN ANALYZE` dengan jumlah data yang sebenarnya"
+
+#. table: cell
+msgid "{ep:explain}"
+msgstr "{ep:explain}"
+
+#. table: cell
+msgid "migrate"
+msgstr "jalanin migrasi"
+
+#. table: cell
+msgid "`lock_timeout`, `CONCURRENTLY`, `NOT VALID`, small batches"
+msgstr "`lock_timeout`, `CONCURRENTLY`, `NOT VALID`, batch kecil-kecil"
+
+#. table: cell
+msgid "{ep:migrations}"
+msgstr "{ep:migrations}"
+
+#. table: cell
+msgid "go live"
+msgstr "go live"
+
+#. table: cell
+msgid "Own role, timeouts, a restored backup"
+msgstr "Role sendiri, timeout, backup yang udah pernah di-restore"
+
+#. table: cell
+msgid "{ep:operations}"
+msgstr "{ep:operations}"
+
+#. idea: title
+msgid "What to do tomorrow"
+msgstr "Yang bisa kamu lakuin besok"
+
+#. idea
+msgid "Take one slow or strange query from your own project. Run `EXPLAIN ANALYZE` on it, find the line where the estimate and the real count are furthest apart, and explain it to a colleague. Then come back to the practice page in a few days and see which drills you can still solve."
+msgstr "Ambil satu query yang lambat atau aneh dari proyekmu sendiri. Jalanin `EXPLAIN ANALYZE` buat query itu, cari baris plan yang selisih antara perkiraan dan jumlah aslinya paling jauh, terus jelasin ke rekan kerjamu. Beberapa hari lagi, balik ke halaman Latihan dan lihat latihan mana yang masih bisa kamu kerjain."
+
+#. link to the documentation
+msgid "The PostgreSQL documentation"
+msgstr "Dokumentasi PostgreSQL"
+
+#. link to the documentation
+msgid "Use The Index, Luke"
+msgstr "Use The Index, Luke"
+
+#. link to the documentation
+msgid "The Postgres wiki: Don’t Do This"
+msgstr "Wiki Postgres: Don't Do This"
+
+#. episode: goal
+msgid "Solve three tickets on your own"
+msgstr "Beresin tiga tiket sendirian"
+
+#. episode: goal
+msgid "Find out what you still remember"
+msgstr "Cari tahu apa yang masih kamu ingat"
+
+#. episode: goal
+msgid "Leave with a checklist"
+msgstr "Pulang bawa checklist"

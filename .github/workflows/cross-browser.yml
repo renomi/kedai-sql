@@ -1,0 +1,45 @@
+name: Cross-browser
+
+# Runs the Firefox and WebKit browser projects weekly and on demand, keeping regular CI pushes fast on Chromium.
+on:
+  schedule:
+    - cron: '43 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cross-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+
+      - run: bun run content
+      - run: node scripts/messages.ts
+      - run: node scripts/build.ts --release --same-content
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://kedai-sql.invalid' }}
+
+      - run: bunx playwright install --with-deps firefox webkit
+      - run: node_modules/.bin/playwright test --project=firefox --project=webkit --project=webkit-phone
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-cross-browser
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore

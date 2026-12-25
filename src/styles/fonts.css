@@ -1,0 +1,33 @@
+/* Font files declare their character subsets so the browser fetches only what each page needs. */
+@import '@fontsource/patrick-hand/400.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Metric-matched system fallbacks to prevent layout shift during font loading (measured in Chromium against episode text). */
+@font-face {
+  font-family: 'Hand Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 81.3%;
+  ascent-override: 128%;
+  descent-override: 38.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sans Fallback';
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 103.2%;
+  ascent-override: 100.8%;
+  descent-override: 21.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  size-adjust: 100%;
+  ascent-override: 102%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,444 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Fan-out: when a JOIN multiplies money"
+msgstr "Fan-out: waktu JOIN ngegandain uang"
+
+#. episode: the question it answers
+msgid "Why did my total become four times too big?"
+msgstr "Kenapa totalku jadi empat kali lipat?"
+
+#. drill: title
+msgid "Count the orders, not the rows"
+msgstr "Hitung pesanannya, bukan barisnya"
+
+#. drill: title
+msgid "Fix Maya’s export"
+msgstr "Perbaikin export Maya"
+
+#. drill: title
+msgid "Where is my parcel?"
+msgstr "Paketku di mana?"
+
+#. message: channel and time
+msgid "#general · Monday, 4:15 PM"
+msgstr "#general · Senin, 16.15"
+
+#. message from maya
+msgid "Wait. The export you just sent says that order **#5001 brought in Rp 580.000**. But Nadia paid Rp 145.000, and I have her receipt right here. Please tell me we didn't charge her four times!"
+msgstr "Sebentar. Di export yang barusan kamu kirim, pesanan **#5001 ngasilin Rp 580.000**. Padahal Nadia bayarnya Rp 145.000, dan struknya lagi aku pegang. Tolong bilang kita nggak nagih dia empat kali!"
+
+#. text
+msgid "Nobody was overcharged. The amount in the table is correct, but the query adds it up more than once. Order 5001 has two items *and* left the warehouse in two parcels, and the export joins both."
+msgstr "Nggak ada yang ditagih kelebihan. Nominal di tabelnya benar, tapi query-nya ngitung nominal itu lebih dari sekali. Pesanan 5001 punya dua item *dan* keluar dari gudang dalam dua paket, dan export itu nge-join dua-duanya."
+
+#. section title
+msgid "Watch one row become four"
+msgstr "Lihat satu baris jadi empat"
+
+#. text
+msgid "Two shirts and two pairs of trousers make four outfits, because every shirt goes with every pair. The export does the same with Nadia's items and parcels."
+msgstr "Dua kemeja dan dua celana jadi empat setelan, soalnya tiap kemeja bisa dipasangin dengan tiap celana. Export tadi nyambungin item dan paket Nadia dengan cara yang sama."
+
+#. example: title
+msgid "Order 5001, step by step"
+msgstr "Pesanan 5001, langkah demi langkah"
+
+#. example: tab
+msgid "The order"
+msgstr "Pesanannya"
+
+#. example: note under the result
+msgid "One row, Rp 145.000."
+msgstr "Satu baris, Rp 145.000."
+
+#. example: tab
+msgid "+ items"
+msgstr "+ item"
+
+#. example: note under the result
+msgid "Two items, so two rows, and the total already shows up twice."
+msgstr "Dua item, jadi dua baris, dan totalnya udah muncul dua kali."
+
+#. example: tab
+msgid "+ shipments"
+msgstr "+ paket"
+
+#. example: question before the result
+msgid "Two items and two shipments. How many rows?"
+msgstr "Dua item dan dua paket. Jadinya berapa baris?"
+
+#. example: note under the result
+msgid "Four, because every item is paired with every shipment. The only thing an item and a shipment have in common is the order they belong to, and that is all the join looks at."
+msgstr "Empat, soalnya tiap item dipasangin dengan tiap paket. Yang sama antara item dan paket cuma pesanannya, dan cuma itu yang dilihat join."
+
+#. example: tab
+msgid "sum()"
+msgstr "sum()"
+
+#. example: note under the result
+msgid "This is where Maya’s Rp 580.000 comes from: 4 × 145000. The query is valid SQL, so Postgres has no reason to complain."
+msgstr "Dari sini asalnya Rp 580.000 Maya: 4 × 145000. Query-nya SQL yang valid, jadi Postgres nggak punya alasan buat protes."
+
+#. idea: title
+msgid "One parent, two lists, N × M rows"
+msgstr "Satu parent, dua daftar, N × M baris"
+
+#. idea
+msgid "Joining a parent to **one** child list repeats the parent. Joining it to **two** child lists also multiplies the lists with each other, so don't trust a `sum()` or `count()` that comes after that. `sum(DISTINCT o.total_idr)` looks like a way out, and for a single order it even gives the right number. But when you add up several orders, it counts two orders with the same total only once."
+msgstr "Kalau satu parent di-join ke **satu** daftar child, parent-nya diulang. Kalau di-join ke **dua** daftar child, dua daftar itu juga saling ngaliin, jadi jangan percaya `sum()` atau `count()` setelahnya. `sum(DISTINCT o.total_idr)` kelihatannya kayak jalan keluar, dan buat satu pesanan angkanya memang benar. Tapi waktu kamu totalin beberapa pesanan, dua pesanan yang totalnya sama cuma dihitung sekali."
+
+#. section title
+msgid "The fix: total first, join second"
+msgstr "Solusinya: totalin dulu, baru join"
+
+#. text
+msgid "On election night, every polling station counts its own ballots and sends in only the total. Do that with the two child lists as well: reduce each one to one row per order *before* you join it to the other one. Then there is nothing left to multiply."
+msgstr "Di malam pemilu, tiap TPS ngitung suaranya sendiri dan cuma ngirim totalnya. Pakai cara yang sama buat dua daftar child tadi: ringkas masing-masing jadi satu baris per pesanan *sebelum* di-join ke yang satunya. Setelah itu, nggak ada lagi yang bisa berlipat."
+
+#. walkthrough: title
+msgid "Maya’s export, repaired"
+msgstr "Export Maya yang udah diperbaikin"
+
+#. walkthrough: step
+msgid "The export"
+msgstr "Export-nya"
+
+#. walkthrough: note
+msgid "Only the first line is wrong. The other three orders have one item and one parcel each, so nothing gets multiplied. A mistake like this is easy to overlook."
+msgstr "Yang salah cuma baris pertama. Tiga pesanan lainnya masing-masing punya satu item dan satu paket, jadi nggak ada yang berlipat. Kesalahan kayak gini gampang kelewat."
+
+#. walkthrough: step
+msgid "Total first"
+msgstr "Totalin dulu"
+
+#. walkthrough: note
+msgid "Put the export aside and count the parcels on their own. Every order now has exactly one row, order 5001 too."
+msgstr "Kesampingin dulu export-nya, dan hitung paketnya aja. Sekarang tiap pesanan punya tepat satu baris, pesanan 5001 juga."
+
+#. walkthrough: step
+msgid "Join second"
+msgstr "Baru join"
+
+#. walkthrough: note
+msgid "In parentheses, that query works like a small table. An order meets one row in it, so it stays one row, and Nadia’s Rp 145.000 is back."
+msgstr "Di dalam tanda kurung, query tadi kerjanya kayak tabel kecil. Di situ satu pesanan cuma ketemu satu baris, jadi tetap satu baris, dan Rp 145.000 Nadia balik lagi."
+
+#. walkthrough: step
+msgid "The other list"
+msgstr "Daftar satunya"
+
+#. walkthrough: note
+msgid "The items get the same treatment. Two lists are joined now, and there are still four rows."
+msgstr "Item-nya dikerjain pakai cara yang sama. Sekarang ada dua daftar yang di-join, dan barisnya tetap empat."
+
+#. walkthrough: note
+msgid "Every order is there once, so you can trust the sum again."
+msgstr "Tiap pesanan cuma ada sekali, jadi totalnya bisa kamu percaya lagi."
+
+#. text
+msgid "If you only want to know **how many** orders there are, you don't need a subquery. `count(DISTINCT o.id)` counts every id once, however many rows the join has made of it."
+msgstr "Kalau kamu cuma mau tahu ada **berapa** pesanan, kamu nggak butuh subquery. `count(DISTINCT o.id)` ngitung tiap id sekali, nggak peduli join-nya udah bikin id itu jadi berapa baris."
+
+#. comparison: title
+msgid "Items and parcels per order"
+msgstr "Item dan paket per pesanan"
+
+#. comparison: label
+msgid "Counts are multiplied"
+msgstr "Hitungannya berlipat"
+
+#. comparison: label
+msgid "One row per order on each side"
+msgstr "Satu baris per pesanan di tiap sisi"
+
+#. comparison: why
+msgid "The good query has two small subqueries with one row per order each, so the joins are one-to-one. In {ep:ctes} you will give steps like these a name, which makes them easier to read."
+msgstr "Query yang benar punya dua subquery kecil yang masing-masing isinya satu baris per pesanan, jadi join-nya one-to-one. Di {ep:ctes}, langkah-langkah kayak gini bakal kamu kasih nama, supaya lebih gampang dibaca."
+
+#. section title
+msgid "LATERAL: a subquery that can see the row beside it"
+msgstr "LATERAL: subquery yang bisa lihat baris di sebelahnya"
+
+#. text
+msgid "Before a clinic opens, an assistant goes down the list of appointments and takes the two latest pages out of each patient's file. That only works because the assistant knows which patient is next."
+msgstr "Sebelum klinik buka, asistennya baca daftar janji dari atas ke bawah, dan ngambil dua halaman terbaru dari berkas tiap pasien. Itu cuma bisa jalan karena asistennya tahu pasien mana yang berikutnya."
+
+#. text
+msgid "A common request in SQL is \"the latest two orders of each customer\". A plain subquery runs once, on its own, so it can't know which customer you mean. A `LATERAL` subquery runs once **per row on the left** and can use that row's columns, the way a `flatMap` callback can."
+msgstr "Permintaan yang sering muncul di SQL itu \"dua pesanan terbaru dari tiap pelanggan\". Subquery biasa jalan sekali, sendirian, jadi dia nggak bisa tahu pelanggan mana yang kamu maksud. Subquery `LATERAL` jalan sekali **buat tiap baris di sebelah kiri** dan bisa pakai kolom-kolom baris itu, sama kayak callback `flatMap`."
+
+#. example: title
+msgid "Latest orders per customer"
+msgstr "Pesanan terbaru per pelanggan"
+
+#. example: tab
+msgid "LATERAL"
+msgstr "LATERAL"
+
+#. example: note under the result
+msgid "For every customer, the inner query finds two orders. With an index on `(customer_id, created_at)` it reads two entries per customer and stops."
+msgstr "Buat tiap pelanggan, query yang di dalam nemuin dua pesanan. Kalau ada index di `(customer_id, created_at)`, query itu cuma baca dua entri per pelanggan, terus berhenti."
+
+#. example: tab
+msgid "Keep Putri"
+msgstr "Putri tetap ikut"
+
+#. example: note under the result
+msgid "This works like any other left join. You need the `ON true` because a join has to have a condition, and the real one is already inside the subquery."
+msgstr "Cara kerjanya kayak left join lainnya. Kamu butuh `ON true` karena join harus punya syarat, dan syarat yang sebenarnya udah ada di dalam subquery."
+
+#. example: tab
+msgid "Without LATERAL"
+msgstr "Tanpa LATERAL"
+
+#. example: note under the result
+msgid "Read the hint below the error: Postgres tells you which word is missing."
+msgstr "Baca petunjuk di bawah error-nya: Postgres ngasih tahu kata apa yang kurang."
+
+#. snippet: title
+msgid "The same bug in TypeScript"
+msgstr "Bug yang sama di TypeScript"
+
+#. snippet: text
+msgid "Nested `flatMap` calls produce the same four rows. Here you would notice that adding up `total` in the inner callback is wrong. In the SQL version, the same mistake is easy to miss."
+msgstr "`flatMap` di dalam `flatMap` ngasilin empat baris yang sama. Di sini kamu bakal sadar kalau ngejumlahin `total` di callback yang di dalam itu salah. Di versi SQL-nya, kesalahan yang sama gampang kelewat."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "An order costs Rp 150.000 and has three items. You join `orders` to `order_items` and take `sum(o.total_idr)`. What do you get for this order?"
+msgstr "Satu pesanan harganya Rp 150.000 dan punya tiga item. Kamu nge-join `orders` ke `order_items`, terus ngambil `sum(o.total_idr)`. Buat pesanan ini, hasilnya berapa?"
+
+#. wrong answer
+msgid "Rp 50.000"
+msgstr "Rp 50.000"
+
+#. hint after a wrong answer
+msgid "The join doesn’t split the total between the rows. How much does each of the three rows show?"
+msgstr "Join nggak ngebagi totalnya ke baris-baris itu. Di tiap baris dari tiga baris itu, angkanya berapa?"
+
+#. wrong answer
+msgid "Rp 150.000"
+msgstr "Rp 150.000"
+
+#. hint after a wrong answer
+msgid "How many rows does this order have after the join, and what is in the `total_idr` of each?"
+msgstr "Setelah di-join, pesanan ini punya berapa baris, dan isi `total_idr` di masing-masing baris berapa?"
+
+#. right answer
+msgid "Rp 450.000"
+msgstr "Rp 450.000"
+
+#. why the answer is right
+msgid "The order is repeated once per item, and every copy shows the full total. It only takes one joined list to make a sum wrong."
+msgstr "Pesanannya diulang sekali buat tiap item, dan tiap salinannya nampilin total yang utuh. Satu daftar yang di-join aja udah cukup buat bikin totalnya salah."
+
+#. question
+msgid "A query sums `o.total_idr`, and the result is right. Now you add `JOIN customers c ON c.id = o.customer_id`. Does the sum change?"
+msgstr "Ada query yang ngejumlahin `o.total_idr`, dan hasilnya benar. Sekarang kamu tambahin `JOIN customers c ON c.id = o.customer_id`. Totalnya berubah nggak?"
+
+#. right answer
+msgid "No, because every order has one customer"
+msgstr "Nggak, karena tiap pesanan punya satu pelanggan"
+
+#. wrong answer
+msgid "Yes, for customers with several orders"
+msgstr "Ya, buat pelanggan yang punya beberapa pesanan"
+
+#. hint after a wrong answer
+msgid "You are adding up orders. How often does each order appear after this join?"
+msgstr "Yang kamu totalin itu pesanan. Setelah join ini, tiap pesanan muncul berapa kali?"
+
+#. wrong answer
+msgid "Yes, because every join multiplies the rows"
+msgstr "Ya, karena semua join ngegandain baris"
+
+#. hint after a wrong answer
+msgid "Take a single order. How many customers can match it?"
+msgstr "Ambil satu pesanan. Ada berapa pelanggan yang bisa cocok?"
+
+#. why the answer is right
+msgid "Only one customer matches each order, so no order is repeated. Rows multiply when you join towards the side that has many."
+msgstr "Tiap pesanan cuma cocok dengan satu pelanggan, jadi nggak ada pesanan yang diulang. Baris jadi berlipat kalau kamu nge-join ke arah sisi yang punya banyak."
+
+#. question
+msgid "For order 5001, `sum(DISTINCT o.total_idr)` gives the right number again. So a colleague uses it for the revenue of each **roastery**. What goes wrong?"
+msgstr "Buat pesanan 5001, `sum(DISTINCT o.total_idr)` ngasih angka yang benar lagi. Jadi temanmu pakai itu buat ngitung pendapatan tiap **roastery**. Apa yang salah?"
+
+#. wrong answer
+msgid "Nothing, the repeated rows are gone"
+msgstr "Nggak ada, baris yang berulang udah hilang"
+
+#. hint after a wrong answer
+msgid "`DISTINCT` compares the amounts. What if two different orders of a roastery both cost Rp 145.000?"
+msgstr "`DISTINCT` ngebandingin nominalnya. Gimana kalau dua pesanan yang beda dari satu roastery sama-sama harganya Rp 145.000?"
+
+#. wrong answer
+msgid "`DISTINCT` is too slow for a large table"
+msgstr "`DISTINCT` terlalu lambat buat tabel besar"
+
+#. hint after a wrong answer
+msgid "Slow would only be annoying. When does the number itself come out wrong?"
+msgstr "Lambat paling cuma ngeselin. Kapan angkanya sendiri jadi salah?"
+
+#. right answer
+msgid "Orders with the same total are counted once"
+msgstr "Pesanan yang totalnya sama dihitung sekali"
+
+#. why the answer is right
+msgid "`DISTINCT` compares amounts and knows nothing about orders. Kintamani Labs has four orders of Rp 145.000, and only one of them would be counted. Within a single order that can’t happen, which is why the first test looked fine."
+msgstr "`DISTINCT` ngebandingin nominal dan nggak tahu apa-apa soal pesanan. Kintamani Labs punya empat pesanan Rp 145.000, dan cuma satu yang bakal dihitung. Di dalam satu pesanan, itu nggak mungkin kejadian, makanya percobaan pertama tadi kelihatan aman-aman aja."
+
+#. question
+msgid "A report needs the number of items **and** the number of parcels for each order. What is the safe way?"
+msgstr "Ada laporan yang butuh jumlah item **dan** jumlah paket buat tiap pesanan. Cara amannya gimana?"
+
+#. wrong answer
+msgid "Join both lists, then use `SELECT DISTINCT`"
+msgstr "Join dua daftarnya, terus pakai `SELECT DISTINCT`"
+
+#. hint after a wrong answer
+msgid "`DISTINCT` removes repeated rows from the result. Were the counts made before that, or after?"
+msgstr "`DISTINCT` ngebuang baris yang berulang dari hasilnya. Proses ngitungnya sebelum itu, atau setelahnya?"
+
+#. right answer
+msgid "Count each list per order first, then join the counts"
+msgstr "Hitung tiap daftar per pesanan dulu, baru join hasilnya"
+
+#. wrong answer
+msgid "Join both lists, then group by order"
+msgstr "Join dua daftarnya, terus kelompokin per pesanan"
+
+#. hint after a wrong answer
+msgid "At the moment you group, how often does each parcel appear?"
+msgstr "Waktu kamu ngelompokin, tiap paket muncul berapa kali?"
+
+#. why the answer is right
+msgid "Once you have counted, each list has one row per order, so the join has nothing left to multiply."
+msgstr "Setelah dihitung, tiap daftar punya satu baris per pesanan, jadi nggak ada lagi yang bisa digandain join-nya."
+
+#. question
+msgid "You want the latest parcel of every order. Orders without a parcel should stay in the list. What do you write after `FROM orders o`?"
+msgstr "Kamu mau paket terbaru dari tiap pesanan. Pesanan yang nggak punya paket harus tetap ada di daftar. Apa yang kamu tulis setelah `FROM orders o`?"
+
+#. right answer
+msgid "`LEFT JOIN LATERAL (… LIMIT 1) p ON true`"
+msgstr "`LEFT JOIN LATERAL (… LIMIT 1) p ON true`"
+
+#. wrong answer
+msgid "`CROSS JOIN LATERAL (… LIMIT 1) p`"
+msgstr "`CROSS JOIN LATERAL (… LIMIT 1) p`"
+
+#. hint after a wrong answer
+msgid "What happens to an order if the subquery finds no parcel for it?"
+msgstr "Pesanannya jadi gimana kalau subquery-nya nggak nemuin paketnya?"
+
+#. wrong answer
+msgid "`LEFT JOIN (… LIMIT 1) p ON true`"
+msgstr "`LEFT JOIN (… LIMIT 1) p ON true`"
+
+#. hint after a wrong answer
+msgid "The subquery has to look for the parcels of *this* order. Can it see `o.id`?"
+msgstr "Subquery-nya harus nyari paket dari pesanan *ini*. Bisa lihat `o.id` nggak?"
+
+#. why the answer is right
+msgid "`LATERAL` lets the subquery use the order next to it, and `LEFT JOIN` keeps the orders for which it finds nothing."
+msgstr "`LATERAL` bikin subquery-nya bisa pakai pesanan di sebelahnya, dan `LEFT JOIN` bikin pesanan yang paketnya nggak ketemu tetap ada."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "For every customer who has ordered something, Ayu wants the `handle`, the number of **orders** and the number of **units** (the sum of `qty`). You need `customers`, `orders` and `order_items`, and you write the whole query."
+msgstr "Buat tiap pelanggan yang pernah pesan sesuatu, Ayu mau `handle`, jumlah **pesanan**, dan jumlah **unit** (total dari `qty`). Kamu butuh `customers`, `orders`, dan `order_items`, dan seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "Go from customers to orders, and from orders to items. That is two joins."
+msgstr "Dari pelanggan ke pesanan, terus dari pesanan ke item. Berarti ada dua join."
+
+#. drill: hint
+msgid "After the second join, an order with two items stands there twice. What does `count(o.id)` count now?"
+msgstr "Setelah join kedua, pesanan yang punya dua item muncul dua kali. Sekarang `count(o.id)` ngitung apa?"
+
+#. drill: hint
+msgid "`count(DISTINCT o.id)` counts each order once."
+msgstr "`count(DISTINCT o.id)` ngitung tiap pesanan sekali."
+
+#. drill: after it is solved
+msgid "`count(DISTINCT o.id)` is safe, because no two orders share an `id`. `sum(DISTINCT o.total_idr)` would not be, because two orders can cost the same."
+msgstr "`count(DISTINCT o.id)` aman, soalnya nggak ada dua pesanan yang punya `id` sama. `sum(DISTINCT o.total_idr)` nggak aman, soalnya dua pesanan bisa aja harganya sama."
+
+#. drill: what the hidden dataset adds
+msgid "More orders have several items there."
+msgstr "Di situ lebih banyak pesanan yang punya beberapa item."
+
+#. drill: task
+msgid "For every **shipped or paid** order, return `id`, `total_idr`, the number of **units** (sum of `qty`) and the number of **parcels** (0 when nothing has left yet). Every order has items."
+msgstr "Buat tiap pesanan yang **shipped atau paid**, tampilin `id`, `total_idr`, jumlah **unit** (total `qty`), dan jumlah **paket** (0 kalau belum ada yang berangkat). Semua pesanan punya item."
+
+#. drill: hint
+msgid "Total each child table on its own, one row per order."
+msgstr "Totalin tiap tabel child sendiri-sendiri, satu baris per pesanan."
+
+#. drill: hint
+msgid "A subquery in the `SELECT` list works too: `(SELECT count(*) FROM shipments s WHERE s.order_id = o.id)`."
+msgstr "Subquery di daftar `SELECT` juga bisa: `(SELECT count(*) FROM shipments s WHERE s.order_id = o.id)`."
+
+#. drill: hint
+msgid "`coalesce(x, 0)` turns a missing count into 0."
+msgstr "`coalesce(x, 0)` ngubah hitungan yang kosong jadi 0."
+
+#. drill: after it is solved
+msgid "If you need one number, a subquery in the `SELECT` list is the shortest fix. If you need several numbers from the same table, join a grouped subquery instead, so that the table is read only once."
+msgstr "Kalau kamu butuh satu angka, subquery di daftar `SELECT` itu perbaikan yang paling pendek. Kalau kamu butuh beberapa angka dari tabel yang sama, join aja ke subquery yang udah dikelompokin, supaya tabelnya cuma dibaca sekali."
+
+#. drill: what the hidden dataset adds
+msgid "Some orders there have several items and several parcels."
+msgstr "Di situ, beberapa pesanan punya lebih dari satu item dan lebih dari satu paket."
+
+#. drill: task
+msgid "Support wants to see, for **every** order of roastery `1`, the `id` of the order and the `carrier` of its **latest** parcel (by `shipped_at`). An order without a parcel stays in the list, with an empty carrier. Each order appears once."
+msgstr "Buat **semua** pesanan dari roastery `1`, tim support mau lihat `id` pesanannya dan `carrier` dari paket **terbarunya** (menurut `shipped_at`). Pesanan yang nggak punya paket tetap ada di daftar, dengan carrier kosong. Tiap pesanan muncul sekali."
+
+#. drill: hint
+msgid "Write the inner query for one order first: the parcels of order 5001, latest first, one row."
+msgstr "Tulis dulu query yang di dalam buat satu pesanan: paket dari pesanan 5001, terbaru dulu, satu baris."
+
+#. drill: hint
+msgid "Put it inside `LEFT JOIN LATERAL ( … ) AS latest ON true`, and replace 5001 with `o.id`."
+msgstr "Taruh di dalam `LEFT JOIN LATERAL ( … ) AS latest ON true`, terus ganti 5001 dengan `o.id`."
+
+#. drill: after it is solved
+msgid "`LEFT` keeps the orders without a parcel, and `LATERAL` lets the subquery look at `o.id`. With one column you could also put the subquery into the `SELECT` list. As soon as you need the carrier **and** the date, you need `LATERAL`."
+msgstr "`LEFT` bikin pesanan tanpa paket tetap ada, dan `LATERAL` bikin subquery-nya bisa lihat `o.id`. Kalau cuma satu kolom, subquery-nya juga bisa kamu taruh di daftar `SELECT`. Begitu kamu butuh carrier **dan** tanggalnya, kamu butuh `LATERAL`."
+
+#. drill: what the hidden dataset adds
+msgid "Parcels were not always entered in the order in which they left."
+msgstr "Di situ, paketnya nggak selalu dicatat sesuai urutan berangkatnya."
+
+#. link to the documentation
+msgid "LATERAL subqueries"
+msgstr "Subquery LATERAL"
+
+#. link to the documentation
+msgid "Scalar subqueries"
+msgstr "Subquery skalar"
+
+#. episode: goal
+msgid "Spot a multiplying join"
+msgstr "Kenalin join yang ngegandain baris"
+
+#. episode: goal
+msgid "Total first, join second"
+msgstr "Totalin dulu, baru join"
+
+#. episode: goal
+msgid "Get the latest N rows per group"
+msgstr "Ambil N baris terbaru per grup"

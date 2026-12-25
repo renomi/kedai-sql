@@ -1,0 +1,30 @@
+{
+ "relpages": "111433",
+ "heap": "871 MB",
+ "pending_idx": "1560 kB",
+ "full_idx": "427 MB",
+ "trgm_idx": "153 MB",
+ "version": "PostgreSQL 19.0 on aarch64-apple-darwin24.6.0, compiled by Apple clang version 17.0.0 (clang-1700.0.13.5), 64-bit",
+ "ms": {
+  "pk": 0.004,
+  "no-index": 109.196,
+  "incident": 150.85,
+  "page500-no-index": 819.91,
+  "like-rare-seq": 708.966,
+  "like-common-seq": 736.921,
+  "customer-index": 0.018,
+  "incident-fixed": 0.016,
+  "page500-index": 2.179,
+  "page100k-index": 469.626,
+  "keyset": 0.012,
+  "like-rare-trgm": 4.854,
+  "like-common-trgm": 638.231,
+  "skip-scan": 0.113,
+  "sargable-no": 674.061,
+  "sargable-yes": 1.975,
+  "index-only": 3.534,
+  "index-only-stale": 8.081,
+  "stats-stale": 578.347,
+  "stats-fresh": 247.407
+ }
+}

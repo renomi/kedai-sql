@@ -1,0 +1,101 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Receipt printer housing and paper slot. */
+  .printer {
+    position: relative;
+    z-index: 1;
+    height: 1.75rem;
+    background: light-dark(oklch(24% 0.03 50), oklch(31.2% 0.035 53));
+    border-radius: 0.7rem 0.7rem 0.4rem 0.4rem;
+    box-shadow: 0 0.35rem 0.6rem -0.2rem oklch(19.1% 0.017 54 / 0.5);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: auto 0.6rem 0.35rem;
+      height: 0.35rem;
+      background: light-dark(oklch(13.4% 0.01 56), oklch(11.9% 0.01 62));
+      border-radius: 1rem;
+    }
+
+    @media print {
+      display: none;
+    }
+
+    /* Status LED: yellow while Postgres initializes, green when ready. */
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0.4rem 1rem auto auto;
+      width: 0.4rem;
+      height: 0.4rem;
+      background: oklch(85% 0.124 84);
+      border-radius: 50%;
+      transition: background-color 0.3s;
+    }
+
+    &[data-ready]::after {
+      background: oklch(80.4% 0.127 150);
+    }
+  }
+
+  /* Clips the receipt above the slot. Drop-shadow is kept soft so it doesn't fill in the serrated bottom edge. */
+  .paper-slot {
+    position: relative;
+    margin: -0.6rem 0.8rem 0;
+    clip-path: inset(0 -2rem -3rem);
+    filter: drop-shadow(0 0 1px light-dark(oklch(24% 0.03 50 / 0.45), oklch(0% 0 0 / 0.35)))
+      drop-shadow(0 0.5rem 0.7rem oklch(19.1% 0.017 54 / 0.28));
+
+    @media print {
+      filter: none;
+    }
+  }
+
+  .paper {
+    min-height: 23.75rem;
+    padding: 1.9rem min(1.25rem, 6vw) 2.1rem;
+    background: var(--card);
+    /* `4.2vw` cap keeps prices within the paper width at large reader font sizes. */
+    font: 400 min(0.8125rem, 4.2vw) / 1.6 var(--mono);
+    rotate: 0.7deg;
+    /* Masks the serrated torn bottom edge. */
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;
+
+    & :is(td, th) {
+      padding-block: 0.15rem;
+      vertical-align: top;
+    }
+
+    /* Slide-out animation applies on screen only; print media renders the receipt immediately. */
+    @media screen and (prefers-reduced-motion: no-preference) {
+      /* `start` aligns the first step of the feed with the first printer sound tick. */
+      transition: translate 0.9s steps(14, start);
+
+      @starting-style {
+        translate: 0 -101%;
+      }
+
+      &[data-waiting] {
+        translate: 0 -101%;
+        transition: none;
+      }
+    }
+  }
+
+  .paper[data-torn] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: tear-off 0.32s ease-in forwards;
+  }
+
+  @keyframes tear-off {
+    to {
+      translate: 1.5rem 5rem;
+      rotate: 9deg;
+      opacity: 0;
+    }
+  }
+}

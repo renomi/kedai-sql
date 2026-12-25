@@ -1,0 +1,285 @@
+{
+ "oversell": [
+  {
+   "who": "A",
+   "sql": "SELECT bags FROM inventory WHERE product_id = 7",
+   "out": "bags\n----\n1",
+   "note": "Checkout A reads the stock in TypeScript. One bag left."
+  },
+  {
+   "who": "B",
+   "sql": "SELECT bags FROM inventory WHERE product_id = 7",
+   "out": "bags\n----\n1",
+   "note": "Checkout B reads the same number a moment later."
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE inventory SET bags = 0 WHERE product_id = 7",
+   "out": "UPDATE 1",
+   "tone": "good",
+   "note": "`bags - 1` was computed in Node: 1 - 1 = 0."
+  },
+  {
+   "who": "B",
+   "sql": "UPDATE inventory SET bags = 0 WHERE product_id = 7",
+   "out": "UPDATE 1",
+   "tone": "bad",
+   "note": "B computed the same 0. Two customers bought one bag, and no error was raised."
+  }
+ ],
+ "guarded": [
+  {
+   "who": "A",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "B",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 7 AND bags > 0 RETURNING bags",
+   "out": "bags\n----\n0",
+   "tone": "good",
+   "note": "A takes the last bag and holds the row lock."
+  },
+  {
+   "who": "B",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 7 AND bags > 0 RETURNING bags",
+   "out": "waiting for a lock…",
+   "tone": "wait",
+   "note": "B wants the same row, so it queues behind A."
+  },
+  {
+   "who": "A",
+   "sql": "COMMIT",
+   "out": "COMMIT",
+   "note": "The lock is released."
+  },
+  {
+   "who": "B",
+   "sql": "",
+   "out": "bags\n----\n(0 rows)",
+   "note": "B wakes up, checks `bags > 0` again on the new value, and matches nothing."
+  },
+  {
+   "who": "B",
+   "sql": "ROLLBACK",
+   "out": "ROLLBACK",
+   "note": "Zero rows means sold out. The application tells the customer."
+  }
+ ],
+ "deadlock": [
+  {
+   "who": "A",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "B",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 1",
+   "out": "UPDATE 1",
+   "note": "A locks product 1."
+  },
+  {
+   "who": "B",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 7",
+   "out": "UPDATE 1",
+   "note": "B locks product 7."
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 7",
+   "out": "waiting for a lock…",
+   "tone": "wait",
+   "note": "A needs the row that B holds."
+  },
+  {
+   "who": "B",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 1",
+   "out": "waiting for a lock…",
+   "tone": "wait",
+   "note": "B needs the row that A holds. Nobody can move, so after `deadlock_timeout` (1 s) Postgres cancels one of them."
+  },
+  {
+   "who": "A",
+   "sql": "",
+   "out": "ERROR:  deadlock detected",
+   "tone": "bad",
+   "note": "Postgres picked A as the victim. Its whole transaction is rolled back."
+  },
+  {
+   "who": "B",
+   "sql": "",
+   "out": "UPDATE 1",
+   "note": "B gets the row and carries on. The application should retry A."
+  }
+ ],
+ "queue": [
+  {
+   "who": "A",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "B",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "SELECT id, template FROM email_jobs WHERE status = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   "out": "id | template\n---+---------\n1  | receipt",
+   "tone": "good",
+   "note": "Worker A claims the oldest job and locks it."
+  },
+  {
+   "who": "B",
+   "sql": "SELECT id, template FROM email_jobs WHERE status = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   "out": "id | template\n---+---------\n2  | shipped",
+   "tone": "good",
+   "note": "Worker B does not wait. It skips the locked row and takes the next one."
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE email_jobs SET status = 'sent' WHERE id = 1",
+   "out": "UPDATE 1"
+  },
+  {
+   "who": "A",
+   "sql": "COMMIT",
+   "out": "COMMIT"
+  },
+  {
+   "who": "B",
+   "sql": "ROLLBACK",
+   "out": "ROLLBACK",
+   "tone": "bad",
+   "note": "Worker B crashes before it commits. Its lock disappears with it."
+  },
+  {
+   "who": "A",
+   "sql": "SELECT id, template FROM email_jobs WHERE status = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+   "out": "id | template\n---+---------\n2  | shipped",
+   "note": "Job 2 is available again, so no job is lost. If B had already sent the email, the customer gets two."
+  }
+ ],
+ "repeatable": [
+  {
+   "who": "A",
+   "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "SELECT bags FROM inventory WHERE product_id = 1",
+   "out": "bags\n----\n12",
+   "note": "A gets a snapshot of the database."
+  },
+  {
+   "who": "B",
+   "sql": "UPDATE inventory SET bags = 5 WHERE product_id = 1",
+   "out": "UPDATE 1",
+   "note": "B changes the row and commits."
+  },
+  {
+   "who": "A",
+   "sql": "SELECT bags FROM inventory WHERE product_id = 1",
+   "out": "bags\n----\n12",
+   "tone": "good",
+   "note": "A still sees 12. Under the default, READ COMMITTED, it would see 5."
+  },
+  {
+   "who": "A",
+   "sql": "UPDATE inventory SET bags = bags - 1 WHERE product_id = 1",
+   "out": "ERROR:  could not serialize access due to concurrent update",
+   "tone": "bad",
+   "note": "Writing on top of a change it cannot see is refused. The application must retry the whole transaction."
+  }
+ ],
+ "migration": [
+  {
+   "who": "A",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "SELECT count(*) FROM shop_orders",
+   "out": "count\n-----\n1",
+   "note": "A forgotten psql tab or a slow report. It holds only a light read lock."
+  },
+  {
+   "who": "B",
+   "sql": "ALTER TABLE shop_orders ADD COLUMN gift BOOLEAN",
+   "out": "waiting for a lock…",
+   "tone": "wait",
+   "note": "The migration needs an exclusive lock for a few milliseconds, so it queues behind A."
+  },
+  {
+   "who": "C",
+   "sql": "SELECT count(*) FROM shop_orders",
+   "out": "waiting for a lock…",
+   "tone": "wait",
+   "note": "An ordinary checkout query now queues behind the migration. This is the outage."
+  },
+  {
+   "who": "A",
+   "sql": "COMMIT",
+   "out": "COMMIT",
+   "note": "Only when A finishes does the queue move."
+  },
+  {
+   "who": "B",
+   "sql": "",
+   "out": "ALTER",
+   "note": "The change itself took milliseconds. The waiting was the problem."
+  },
+  {
+   "who": "C",
+   "sql": "",
+   "out": "count\n-----\n1",
+   "note": "Checkout works again."
+  }
+ ],
+ "lock-timeout": [
+  {
+   "who": "A",
+   "sql": "BEGIN",
+   "out": "BEGIN"
+  },
+  {
+   "who": "A",
+   "sql": "SELECT count(*) FROM shop_orders",
+   "out": "count\n-----\n1",
+   "note": "The same forgotten transaction."
+  },
+  {
+   "who": "B",
+   "sql": "SET lock_timeout = '200ms'",
+   "out": "SET",
+   "note": "The migration now gives up quickly instead of queueing."
+  },
+  {
+   "who": "B",
+   "sql": "ALTER TABLE shop_orders ADD COLUMN gift BOOLEAN",
+   "out": "ERROR:  canceling statement due to lock timeout",
+   "tone": "bad",
+   "note": "It fails after 200 ms. Your migration script waits a little and tries again."
+  },
+  {
+   "who": "C",
+   "sql": "SELECT count(*) FROM shop_orders",
+   "out": "count\n-----\n1",
+   "tone": "good",
+   "note": "Checkout never noticed."
+  }
+ ]
+}

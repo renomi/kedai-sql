@@ -1,0 +1,124 @@
+name: CI
+
+# Runs the fast checks and Chromium browser suites on every push and pull request.
+# On main, once checks pass and SITE_URL is set, deploys that exact tested build to Cloudflare Workers.
+# Firefox and WebKit run in cross-browser.yml (weekly and on demand).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# Cancel superseded PR runs, but never cancel a push to main that may be deploying.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # Each action is named by a commit and not by its version. Somebody who breaks into the repository of an action can
+      # move a version to other code, but not a commit. For an update, change the commit and the comment behind it:
+      # https://docs.github.com/en/actions/reference/security/secure-use
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.3
+      # The oldest version that the README promises.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+
+      # The type checker reads the files that both of these write, and the unit tests read the content.
+      - run: bun run content
+      - run: node scripts/messages.ts
+
+      - run: bun run lint
+      - run: bun run typecheck
+      - run: bun run test
+
+      # The browser tests open this build too. The content is ready since the step above, so the build doesn't compile it
+      # again. `.invalid` is an ending that no website can have.
+      - run: node scripts/build.ts --release --same-content
+        env:
+          VITE_SITE_URL: ${{ vars.SITE_URL || 'https://kedai-sql.invalid' }}
+
+      # Keeping the browsers from an earlier run wouldn't be faster: https://playwright.dev/docs/ci#caching-browsers
+      - run: bunx playwright install --with-deps chromium
+      - run: node_modules/.bin/playwright test --project=chromium --project=chromium-phone
+      - run: bun run e2e:dev
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+        with:
+          name: site
+          path: dist/client/
+          retention-days: 1
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.3
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: dist/client
+
+      - name: Deploy to Cloudflare Workers
+        run: bunx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Verify live deployment
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          set -euo pipefail
+          css_file=$(find dist/client/assets -maxdepth 1 -name 'app-*.css' -printf '%f\n' -quit)
+          test -n "$css_file"
+          for _ in $(seq 1 18); do
+            html=$(curl -fsS "$SITE_URL/" || true)
+            if [[ "$html" == *"/assets/$css_file"* ]] \
+              && curl -fsS -o /dev/null "$SITE_URL/assets/$css_file"; then
+              headers=$(curl -fsSI "$SITE_URL/" | tr -d '\r')
+              printf '%s\n' "$headers" | grep -qi '^x-frame-options: DENY$'
+              printf '%s\n' "$headers" | grep -qi '^x-content-type-options: nosniff$'
+              printf '%s\n' "$headers" | grep -qi '^cache-control: public, max-age=0, must-revalidate$'
+              echo "Verified $SITE_URL (/assets/$css_file + security & cache headers OK)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Live deployment verification timed out after 90s" >&2
+          exit 1

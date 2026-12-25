@@ -1,0 +1,516 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Reading data: your first SELECT"
+msgstr "Baca data: SELECT pertamamu"
+
+#. episode: the question it answers
+msgid "What is a database, and how do I ask it something?"
+msgstr "Database itu apa, dan gimana caranya aku nanya ke situ?"
+
+#. drill: title
+msgid "Less than Rp 90.000"
+msgstr "Kurang dari Rp 90.000"
+
+#. drill: title
+msgid "Big paid orders"
+msgstr "Pesanan besar yang udah dibayar"
+
+#. drill: title
+msgid "The latest order without a bean"
+msgstr "Pesanan terbaru tanpa nama kopi"
+
+#. message: channel and time
+msgid "DM · Sunday, 8:45 PM"
+msgstr "DM · Minggu, 20.45"
+
+#. message from rafi
+msgid "Hey! The baby could arrive any day now, so my leave starts tomorrow and I'm handing Kedai's database over to you. That's where our coffee shop keeps its orders: who bought what, and whether they've paid. If you've never written SQL, that's fine. For now we only read, and reading can't break anything."
+msgstr "Halo! Bayinya bisa lahir kapan aja, jadi mulai besok aku cuti, dan aku serahin database Kedai ke kamu. Di situ toko kopi kita nyimpen semua pesanan: siapa beli apa, dan udah dibayar atau belum. Kalau kamu belum pernah nulis SQL, nggak apa-apa. Buat sekarang kita cuma baca, dan baca nggak bakal ngerusak apa pun."
+
+#. section title
+msgid "What a database is for"
+msgstr "Database itu buat apa"
+
+#. text
+msgid "Picture a small coffee stall that writes every order in a notebook. With one person behind the counter, that works fine. Then the stall gets busy. Two people need the notebook at the same time, somebody forgets to write down the price, and one afternoon it falls into the sink."
+msgstr "Bayangin kedai kopi kecil yang nyatet semua pesanan di buku tulis. Selama yang jaga cuma satu orang, nggak ada masalah. Terus kedainya mulai ramai. Dua orang butuh bukunya di saat yang sama, ada yang lupa nulis harganya, dan suatu sore bukunya kecemplung di bak cuci."
+
+#. text
+msgid "A database does the job of that notebook for a busy stall. Many people can read and write at the same time, it refuses an entry when something required is missing, and what it has saved is still there after a crash. Kedai uses a database called Postgres, and SQL is the language you use to talk to it."
+msgstr "Database itu buku tulisnya kedai yang ramai. Banyak orang bisa baca dan nulis di saat yang sama, catatan yang isian wajibnya kosong ditolak, dan data yang udah disimpan tetap ada setelah crash. Toko kopi kita, Kedai, pakai database yang namanya Postgres, dan SQL itu bahasa yang kamu pakai buat ngobrol dengan Postgres."
+
+#. section title
+msgid "Read a table"
+msgstr "Baca tabel"
+
+#. text
+msgid "Inside the database, everything is stored in [[table|tables]]. If you have ever kept a list in a spreadsheet, you know what one looks like: one thing per line, and the same kind of information in each column. Select a word below to see which part it means."
+msgstr "Di dalam database, semuanya disimpan di [[table|tabel]] (*table*). Kalau kamu pernah bikin daftar di spreadsheet, kamu udah tahu bentuknya: tiap baris isinya satu hal, dan tiap kolom isinya jenis informasi yang sama. Pilih satu kata di bawah buat lihat bagian mana yang dimaksud."
+
+#. text
+msgid "If you write TypeScript, you can think of a table as an `Order[]`. A row is one object in it, and a column is one property with a type."
+msgstr "Kalau kamu biasa nulis TypeScript, anggap aja tabel itu `Order[]`. Satu baris (*row*) itu satu object di dalamnya, dan satu kolom (*column*) itu satu property yang punya tipe."
+
+#. section title
+msgid "Ask a question"
+msgstr "Tanya sesuatu"
+
+#. text
+msgid "When you order at a counter, you say \"a large iced latte, no sugar, to go\". You describe what you want, and the barista knows how to make it. SQL works the same way. You describe the rows you want, and Postgres works out how to get them."
+msgstr "Waktu pesan di kasir, kamu bilang \"es latte besar, nggak pakai gula, dibungkus\". Kamu cuma nyebutin apa yang kamu mau, dan baristanya tahu cara bikinnya. SQL juga begitu. Kamu nyebutin baris mana yang kamu mau, dan Postgres yang mikirin cara ngambilnya."
+
+#. text
+msgid "A question written in SQL is called a [[query]]. Here is one that Rafi might ask you out loud. Select a part of his sentence to find it in the SQL."
+msgstr "Pertanyaan yang ditulis dalam SQL namanya [[query]]. Ini salah satu yang mungkin ditanyain Rafi langsung ke kamu. Pilih satu bagian dari kalimatnya, dan lihat bagian itu ada di mana di SQL-nya."
+
+#. text
+msgid "Each line is a [[clause]]. You can leave out the ones you don't need, but the others always come in this order. Capitals and line breaks are only there to make the query easier to read, so `select` works as well as `SELECT`. And if you see two dashes, `--`, the rest of that line is a comment, which Postgres skips."
+msgstr "Tiap baris kode di situ namanya [[clause|klausa]] (*clause*). Klausa yang nggak kamu butuhin boleh nggak ditulis, tapi sisanya selalu berurutan kayak gini. Huruf besar dan ganti baris cuma supaya query-nya enak dibaca, jadi `select` sama aja dengan `SELECT`. Dan kalau kamu lihat dua strip, `--`, sisa baris itu komentar, dan bakal dilewatin Postgres."
+
+#. text
+msgid "Now try it yourself. The results on this page come from a real Postgres, and you are working on a copy. Pick a query, change something and run it again."
+msgstr "Sekarang coba sendiri. Hasil di halaman ini datang dari Postgres beneran, dan yang kamu utak-atik itu salinannya. Pilih satu query, ubah sesuatu, terus jalanin lagi."
+
+#. example: title
+msgid "Ask the orders table a question"
+msgstr "Tanya sesuatu ke tabel orders"
+
+#. example: tab
+msgid "Pick columns"
+msgstr "Pilih kolom"
+
+#. example: note under the result
+msgid "These are all 20 orders, with three of their columns. An order can hold several packs, so the same bean can have different totals. Prices are stored in whole rupiah, without the dots, so 145000 is Rp 145.000. Two beans are missing, and we will get to those in a moment."
+msgstr "Ini semua pesanannya, 20 baris, tapi kolomnya cuma tiga. Satu pesanan bisa berisi beberapa bungkus, jadi kopi yang sama totalnya bisa beda-beda. Harga disimpan dalam rupiah utuh, tanpa titik, jadi 145000 itu Rp 145.000. Ada dua nama kopi yang kosong, dan sebentar lagi kita bahas."
+
+#. example: tab
+msgid "Everything"
+msgstr "Semuanya"
+
+#. example: note under the result
+msgid "`*` means every column, so this is the whole table. That is handy for a first look, and you don't have to understand all ten columns yet. In application code, list the columns you need, so that a column somebody adds later doesn't end up in your API response."
+msgstr "`*` artinya semua kolom, jadi ini seluruh tabelnya. Enak buat kenalan pertama, dan sepuluh kolomnya belum harus kamu pahami semua. Di kode aplikasi, sebutin kolom yang kamu butuhin, supaya kolom yang ditambahin orang belakangan nggak ikut muncul di response API-mu."
+
+#. example: tab
+msgid "Count the rows"
+msgstr "Hitung baris"
+
+#. example: note under the result
+msgid "`count(*)` counts rows. `AS` gives the column a name of your choice, called an [[alias]]. It is like saving a number under \"Mum\" in your phone: you get a label you recognise, and the number stays the same."
+msgstr "`count(*)` ngitung baris. `AS` ngasih kolomnya nama pilihanmu, yang disebut [[alias]]. Ini kayak nyimpen nomor di HP dengan nama \"Mama\": kamu dapat nama yang kamu kenal, dan nomornya tetap sama."
+
+#. example: tab
+msgid "Rafi’s question"
+msgstr "Pertanyaan Rafi"
+
+#. example: note under the result
+msgid "This is his sentence from above. Change `3` to `5`, or `'paid'` to `'pending'`, and run it again."
+msgstr "Ini kalimat Rafi yang di atas tadi. Ubah `3` jadi `5`, atau `'paid'` jadi `'pending'`, terus jalanin lagi."
+
+#. section title
+msgid "Keep only some rows"
+msgstr "Ambil sebagian baris aja"
+
+#. text
+msgid "In an online shop you tick \"in stock\" and \"under Rp 100.000\", and the list gets shorter. `WHERE` does the same for a table. Postgres checks your condition for one row at a time and keeps the row if it is true, just like `.filter()` in JavaScript."
+msgstr "Di toko online, kamu nyentang \"stok tersedia\" dan \"di bawah Rp 100.000\", terus daftarnya jadi lebih pendek. Buat tabel, itu tugasnya `WHERE`. Postgres ngecek syaratmu baris demi baris, dan barisnya diambil kalau syaratnya true, persis kayak `.filter()` di JavaScript."
+
+#. example: title
+msgid "Filter the orders"
+msgstr "Filter pesanannya"
+
+#. example: tab
+msgid "One condition"
+msgstr "Satu syarat"
+
+#. example: note under the result
+msgid "Numbers go without quotes. To compare, you can use `=`, `<>` (not equal), `<`, `>`, `<=` and `>=`."
+msgstr "Angka ditulis tanpa kutip. Buat ngebandingin, kamu bisa pakai `=`, `<>` (nggak sama dengan), `<`, `>`, `<=`, dan `>=`."
+
+#. example: tab
+msgid "AND"
+msgstr "AND"
+
+#. example: question before the result
+msgid "Four paid orders cost exactly Rp 145.000. Will they show up?"
+msgstr "Ada empat pesanan paid yang harganya pas Rp 145.000. Bakal muncul nggak?"
+
+#. example: note under the result
+msgid "No, because 145000 is not more than 145000. With `AND`, a row has to pass both conditions."
+msgstr "Nggak, soalnya 145000 nggak lebih dari 145000. Kalau pakai `AND`, satu baris harus lolos dua-duanya."
+
+#. example: tab
+msgid "“Paid and shipped”"
+msgstr "\"Paid dan shipped\""
+
+#. example: question before the result
+msgid "Maya asks for \"all the paid and shipped orders\". Does this query give her what she wants?"
+msgstr "Maya minta \"semua pesanan yang paid dan shipped\". Query ini ngasih apa yang dia mau nggak?"
+
+#. example: note under the result
+msgid "It returns nothing. When Maya says \"paid and shipped orders\", she means both groups. But Postgres looks at one order at a time, and an order has only one status, so it can never be both."
+msgstr "Hasilnya kosong. Waktu Maya bilang \"pesanan yang paid dan shipped\", maksudnya yang paid mau, yang shipped juga mau. Tapi Postgres ngecek pesanan satu per satu, dan satu pesanan cuma punya satu status, jadi nggak mungkin dua-duanya sekaligus."
+
+#. example: tab
+msgid "IN"
+msgstr "IN"
+
+#. example: note under the result
+msgid "This is what Maya meant. `IN` checks whether the status is on the list. You could also write `status = 'paid' OR status = 'shipped'`, which gives you the same rows."
+msgstr "Ini yang dimaksud Maya. `IN` ngecek statusnya ada di daftar atau nggak. Kamu juga bisa nulis `status = 'paid' OR status = 'shipped'`, dan barisnya bakal sama."
+
+#. section title
+msgid "Empty cells"
+msgstr "Sel kosong"
+
+#. text
+msgid "Think of a paper form where somebody left the phone number blank. Maybe they don't have a phone, maybe they forgot. The form can't tell you. A database stores such a blank as `NULL`, which means *unknown*."
+msgstr "Bayangin formulir kertas yang nomor teleponnya nggak diisi. Mungkin orangnya nggak punya telepon, mungkin dia lupa. Formulirnya nggak bisa ngasih tahu kamu. Di database, isian kosong kayak gitu disimpan sebagai `NULL`, yang artinya *nggak diketahui* (*unknown*)."
+
+#. text
+msgid "Now imagine two people left it blank. Do they have the same phone number? You can't say, and neither can Postgres. That is why searching for `NULL` needs its own words."
+msgstr "Sekarang bayangin ada dua orang yang nggak ngisi. Nomor telepon mereka sama nggak? Kamu nggak bisa jawab, Postgres juga nggak. Makanya, buat nyari `NULL` ada caranya sendiri."
+
+#. example: title
+msgid "Find the orders without a bean"
+msgstr "Cari pesanan tanpa nama kopi"
+
+#. example: tab
+msgid "= NULL"
+msgstr "= NULL"
+
+#. example: question before the result
+msgid "Two orders have no bean. Does this find them?"
+msgstr "Ada dua pesanan yang nama kopinya kosong. Ketemu nggak kalau pakai query ini?"
+
+#. example: note under the result
+msgid "It finds nothing, and there is no error either. Is an unknown bean equal to another unknown bean? Postgres can't say, so no row passes."
+msgstr "Nggak ada yang ketemu, dan nggak ada error juga. Kopi yang nggak diketahui itu sama nggak dengan kopi lain yang juga nggak diketahui? Postgres nggak bisa jawab, jadi nggak ada baris yang lolos."
+
+#. example: tab
+msgid "IS NULL"
+msgstr "IS NULL"
+
+#. example: note under the result
+msgid "`IS NULL` asks whether the cell is blank, and that always has an answer. For the opposite, write `IS NOT NULL`. There is more to say about `NULL`, and {ep:nulls} takes its time for it."
+msgstr "`IS NULL` nanya selnya kosong atau nggak, dan itu selalu ada jawabannya. Buat kebalikannya, tulis `IS NOT NULL`. Cerita soal `NULL` masih panjang, dan nanti dibahas pelan-pelan di {ep:nulls}."
+
+#. section title
+msgid "Put rows in order"
+msgstr "Urutin barisnya"
+
+#. text
+msgid "If you empty a bag of receipts on the table, they come out in no particular order. Rows in a table are like that. An array in your code remembers its order and a table doesn't, so whenever the order matters, you have to ask for it."
+msgstr "Kalau kamu numpahin sekantong struk ke meja, keluarnya nggak berurutan. Baris di tabel juga begitu. Array di kodemu ingat urutannya, tapi tabel nggak, jadi tiap kali urutannya penting, kamu harus minta."
+
+#. example: title
+msgid "Sort the orders"
+msgstr "Urutin pesanannya"
+
+#. example: tab
+msgid "Highest first"
+msgstr "Terbesar dulu"
+
+#. example: note under the result
+msgid "Orders 5001 and 5004 at the bottom cost the same. When that happens, Postgres looks at the next column you listed, here `id`, so the list comes out the same every time."
+msgstr "Pesanan 5001 dan 5004 di paling bawah harganya sama. Kalau ada yang sama begini, Postgres lihat kolom berikutnya yang kamu tulis, di sini `id`, jadi urutan daftarnya selalu sama tiap kali dijalanin."
+
+#. example: tab
+msgid "Newest first"
+msgstr "Terbaru dulu"
+
+#. example: note under the result
+msgid "You can sort dates and text as well. A later date counts as higher, so `DESC` puts the newest order first."
+msgstr "Tanggal dan teks juga bisa diurutin. Tanggal yang lebih baru dianggap lebih besar, jadi `DESC` naruh pesanan terbaru di paling atas."
+
+#. example: tab
+msgid "Without ORDER BY"
+msgstr "Tanpa ORDER BY"
+
+#. example: question before the result
+msgid "The first and the last query are the same. Do they return the same five orders?"
+msgstr "Query pertama dan query terakhir itu sama. Lima pesanan yang keluar juga sama nggak?"
+
+#. example: note under the result
+msgid "They don't. Order 5005 is missing from the second list, although nobody deleted it. Postgres stored the changed row in a new place, so it no longer comes up among the first five. If a list in your app shuffles between refreshes, a missing `ORDER BY` is the usual cause."
+msgstr "Nggak. Pesanan 5005 hilang dari daftar kedua, padahal nggak ada yang ngehapus. Postgres nyimpen baris yang diubah tadi di tempat baru, jadi baris itu nggak masuk lima pertama lagi. Kalau daftar di aplikasimu urutannya berubah-ubah tiap di-refresh, biasanya itu karena nggak ada `ORDER BY`."
+
+#. section title
+msgid "When Postgres complains"
+msgstr "Kalau Postgres protes"
+
+#. text
+msgid "If you get the street wrong on a parcel, the courier brings it back with a note that says what was wrong. An error message is that note. Your data is still fine, and the message usually names the word that caused the trouble. Here are three mistakes that everybody makes at some point."
+msgstr "Kalau nama jalan di paketmu salah, kurirnya balik lagi bawa paket itu, lengkap dengan catatan soal apa yang salah. Pesan error itu ya catatan tadi. Datamu tetap aman, dan pesannya biasanya nyebutin kata yang bikin masalah. Ini tiga kesalahan yang cepat atau lambat dibuat semua orang."
+
+#. example: title
+msgid "Three typical mistakes"
+msgstr "Tiga kesalahan yang umum"
+
+#. example: tab
+msgid "A typo"
+msgstr "Salah ketik"
+
+#. example: note under the result
+msgid "Read the message first and then the hint. There is no column `been`, and Postgres suggests `bean`, which is what we wanted."
+msgstr "Baca pesannya dulu, baru petunjuknya. Kolom `been` nggak ada, dan Postgres nyaranin `bean`, yang memang kita maksud."
+
+#. example: tab
+msgid "Missing quotes"
+msgstr "Lupa kutip"
+
+#. example: note under the result
+msgid "Without quotes, Postgres takes `paid` for the name of a column. The hint is only a guess, and this time it guesses wrong. What was missing are the quotes: `'paid'`."
+msgstr "Tanpa kutip, Postgres ngira `paid` itu nama kolom. Petunjuknya cuma tebakan, dan kali ini tebakannya salah. Yang kurang itu kutipnya: `'paid'`."
+
+#. example: tab
+msgid "Missing comma"
+msgstr "Lupa koma"
+
+#. example: question before the result
+msgid "There is no comma between `id` and `bean`. What will you get?"
+msgstr "Nggak ada koma di antara `id` dan `bean`. Kamu bakal dapat apa?"
+
+#. example: note under the result
+msgid "There is no error, but you get one column instead of two, and its name is wrong. Postgres reads `id bean` as `id AS bean`, because you may leave out the word `AS`. So if a column is missing from your result, look for a missing comma."
+msgstr "Nggak ada error, tapi kamu dapat satu kolom, bukan dua, dan namanya salah. Postgres baca `id bean` sebagai `id AS bean`, soalnya kata `AS` boleh nggak ditulis. Jadi kalau ada kolom yang hilang dari hasilmu, cari koma yang kelupaan."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. text
+msgid "Every episode ends like this: a few questions, one at a time, and then some SQL for you to write. If you pick a wrong answer, you get a hint and can try again as often as you like. A question you miss comes back on the practice page the next day. When both parts are finished, you can stamp the episode as done. The next episode is open either way."
+msgstr "Semua episode ditutup kayak gini: beberapa soal, satu per satu, terus SQL yang kamu tulis sendiri. Kalau jawabanmu salah, kamu dapat petunjuk dan boleh coba lagi sesering yang kamu mau. Soal yang salah kamu jawab bakal muncul lagi besoknya di halaman Latihan. Kalau dua bagian ini udah selesai, episodenya bisa kamu kasih stempel selesai. Episode berikutnya tetap terbuka, distempel atau nggak."
+
+#. question
+msgid "Somebody wants the roasteries in Bandung and Yogyakarta, and writes this. What comes back?"
+msgstr "Ada yang nyari roastery di Bandung dan Yogyakarta, terus nulis ini. Hasilnya apa?"
+
+#. wrong answer
+msgid "The two roasteries"
+msgstr "Dua roastery itu"
+
+#. hint after a wrong answer
+msgid "`WHERE` looks at one roastery at a time. What would its `city` cell have to say to pass both tests?"
+msgstr "`WHERE` ngecek roastery satu per satu. Isi sel `city` harus apa supaya lolos dua syarat itu?"
+
+#. wrong answer
+msgid "An error, because `city` is used twice"
+msgstr "Error, karena `city` dipakai dua kali"
+
+#. hint after a wrong answer
+msgid "You may test a column as often as you like, so the query runs. Which roastery passes both tests?"
+msgstr "Satu kolom boleh dicek berapa kali pun, jadi query-nya jalan. Roastery mana yang lolos dua syarat itu?"
+
+#. right answer
+msgid "No rows"
+msgstr "Nol baris"
+
+#. why the answer is right
+msgid "A roastery is in one city, so no single row can pass both tests. Write `city IN ('Bandung', 'Yogyakarta')`, or put `OR` between the two."
+msgstr "Satu roastery adanya di satu kota, jadi nggak ada baris yang bisa lolos dua-duanya. Tulis `city IN ('Bandung', 'Yogyakarta')`, atau taruh `OR` di antara dua syarat itu."
+
+#. question
+msgid "Tari wants to see the orders of **Rp 130.000 or more**. Which condition does she need?"
+msgstr "Tari mau lihat pesanan yang harganya **Rp 130.000 atau lebih**. Syarat mana yang dia butuhin?"
+
+#. wrong answer
+msgid "`total_idr > 130000`"
+msgstr "`total_idr > 130000`"
+
+#. hint after a wrong answer
+msgid "Think of an order that costs exactly Rp 130.000. Is it in her list?"
+msgstr "Bayangin pesanan yang harganya pas Rp 130.000. Masuk daftarnya Tari nggak?"
+
+#. wrong answer
+msgid "`total_idr >= 130`"
+msgstr "`total_idr >= 130`"
+
+#. hint after a wrong answer
+msgid "That is Rp 130, so every order would pass. How does this column write Rp 130.000?"
+msgstr "Itu Rp 130, jadi semua pesanan bakal lolos. Di kolom ini, Rp 130.000 ditulisnya gimana?"
+
+#. right answer
+msgid "`total_idr >= 130000`"
+msgstr "`total_idr >= 130000`"
+
+#. why the answer is right
+msgid "The column holds whole rupiah without the dots, so Rp 130.000 is 130000. \"Or more\" includes Rp 130.000 itself, so you need `>=`."
+msgstr "Kolom ini isinya rupiah utuh tanpa titik, jadi Rp 130.000 ditulis 130000. \"Atau lebih\" berarti Rp 130.000 sendiri juga ikut, jadi kamu butuh `>=`."
+
+#. question
+msgid "Some customers never filled in a nickname. Which condition finds them?"
+msgstr "Beberapa pelanggan nggak pernah ngisi nickname. Syarat mana yang bisa nemuin mereka?"
+
+#. right answer
+msgid "`nickname IS NULL`"
+msgstr "`nickname IS NULL`"
+
+#. wrong answer
+msgid "`nickname = ''`"
+msgstr "`nickname = ''`"
+
+#. hint after a wrong answer
+msgid "That looks for a text with no letters in it. Did these customers enter a text at all?"
+msgstr "Itu nyari teks yang nggak ada hurufnya sama sekali. Pelanggan-pelanggan ini pernah ngisi teks nggak?"
+
+#. wrong answer
+msgid "`nickname = NULL`"
+msgstr "`nickname = NULL`"
+
+#. hint after a wrong answer
+msgid "`NULL` means unknown. Can Postgres say whether something is equal to a value nobody knows?"
+msgstr "`NULL` artinya nggak diketahui. Bisa nggak Postgres mastiin sesuatu itu sama dengan nilai yang nggak diketahui?"
+
+#. why the answer is right
+msgid "A blank cell holds `NULL`, and a comparison with `NULL` is never true. `IS NULL` asks whether the cell is blank, so it finds these customers."
+msgstr "Sel kosong isinya `NULL`, dan perbandingan dengan `NULL` nggak pernah true. `IS NULL` nanya selnya kosong atau nggak, jadi pelanggan-pelanggan ini ketemu."
+
+#. question
+msgid "A page called \"Our three latest orders\" uses this query. What is wrong with it?"
+msgstr "Halaman \"Tiga pesanan terbaru kami\" pakai query ini. Apa yang salah?"
+
+#. wrong answer
+msgid "It always returns the three oldest orders"
+msgstr "Yang keluar selalu tiga pesanan terlama"
+
+#. hint after a wrong answer
+msgid "It may do that today. What happened to the order of the list when somebody updated a row?"
+msgstr "Hari ini bisa aja begitu. Waktu ada yang nge-update satu baris, urutan daftarnya jadi gimana?"
+
+#. right answer
+msgid "It can return any three orders"
+msgstr "Yang keluar bisa tiga pesanan mana aja"
+
+#. wrong answer
+msgid "Nothing, `LIMIT` picks the newest rows"
+msgstr "Nggak ada, `LIMIT` ngambil baris terbaru"
+
+#. hint after a wrong answer
+msgid "`LIMIT` only cuts the list off. Which clause decides what is at the top?"
+msgstr "`LIMIT` cuma motong daftarnya. Klausa mana yang nentuin apa yang ada di paling atas?"
+
+#. why the answer is right
+msgid "Without `ORDER BY`, Postgres may return the rows in any order. You have to say what \"latest\" means: `ORDER BY created_at DESC LIMIT 3`."
+msgstr "Tanpa `ORDER BY`, Postgres boleh ngasih barisnya dalam urutan apa pun. Kamu harus bilang apa maksudnya \"terbaru\": `ORDER BY created_at DESC LIMIT 3`."
+
+#. question
+msgid "You wanted three columns: the id, the bean and the status. You got two, and no error. What do you check first?"
+msgstr "Kamu maunya tiga kolom: id, kopi, dan status. Yang keluar cuma dua, tanpa error. Apa yang kamu cek duluan?"
+
+#. right answer
+msgid "Whether a comma is missing between two names"
+msgstr "Di antara dua nama ada koma yang kurang atau nggak"
+
+#. wrong answer
+msgid "Whether the third column is empty"
+msgstr "Kolom ketiganya kosong atau nggak"
+
+#. hint after a wrong answer
+msgid "An empty column still shows up, with `NULL` in every row. What could make Postgres see two columns where you meant three?"
+msgstr "Kolom kosong tetap muncul, dengan `NULL` di tiap baris. Apa yang bisa bikin Postgres lihat dua kolom, padahal maksudmu tiga?"
+
+#. wrong answer
+msgid "Whether `WHERE` removed the column"
+msgstr "Kolomnya dibuang `WHERE` atau nggak"
+
+#. hint after a wrong answer
+msgid "`WHERE` removes rows. Which part of the query lists the columns, and what goes between them?"
+msgstr "`WHERE` ngebuang baris. Bagian query mana yang isinya daftar kolom, dan apa yang ditaruh di antara kolom-kolomnya?"
+
+#. why the answer is right
+msgid "Postgres reads `bean status` as `bean AS status`, so you get the bean under the wrong name and no status at all."
+msgstr "Postgres baca `bean status` sebagai `bean AS status`, jadi kopinya muncul dengan nama yang salah, dan statusnya nggak ada sama sekali."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "The shop sells coffee in packs of 200 g, and a customer wants to spend **less than Rp 90.000**. Which products can they choose from? Return the `name` and `price_idr` from the `products` table."
+msgstr "Toko kita jual kopi dalam bungkus 200 g, dan ada pelanggan yang mau belanja **kurang dari Rp 90.000**. Produk mana aja yang bisa dia pilih? Tampilin `name` dan `price_idr` dari tabel `products`."
+
+#. drill: hint
+msgid "Leave out the \"Rp\" and the dots, so Rp 90.000 is `90000`."
+msgstr "\"Rp\" dan titiknya jangan ditulis, jadi Rp 90.000 itu `90000`."
+
+#. drill: hint
+msgid "The condition comes after the table: `WHERE price_idr < …`"
+msgstr "Syaratnya ditulis setelah tabelnya: `WHERE price_idr < …`"
+
+#. drill: after it is solved
+msgid "If you first tried `< 90.000`, you got an empty list and no error. In SQL the dot is a decimal point, so `90.000` is only 90, and even the cheapest product costs 55000. When a result is empty, check your numbers before anything else."
+msgstr "Kalau tadi kamu nyoba `< 90.000` dulu, hasilnya kosong dan nggak ada error. Di SQL, titik itu tanda desimal, jadi `90.000` cuma 90, padahal produk yang paling murah aja harganya 55000. Kalau hasilnya kosong, cek angkamu dulu sebelum yang lain."
+
+#. drill: what the hidden dataset adds
+msgid "One product there costs exactly Rp 90.000, and one costs Rp 89.999."
+msgstr "Di situ ada satu produk yang harganya pas Rp 90.000, dan satu lagi Rp 89.999."
+
+#. drill: task
+msgid "Return `id`, `bean` and `total_idr` for the orders that are `paid` **and** cost at least Rp 100.000."
+msgstr "Tampilin `id`, `bean`, dan `total_idr` dari pesanan yang statusnya `paid` **dan** harganya minimal Rp 100.000."
+
+#. drill: hint
+msgid "Two conditions that must both hold are joined with `AND`."
+msgstr "Dua syarat yang sama-sama harus terpenuhi disambung pakai `AND`."
+
+#. drill: hint
+msgid "\"At least\" includes the number itself: `>=`, not `>`."
+msgstr "\"Minimal\" berarti angkanya sendiri juga ikut: `>=`, bukan `>`."
+
+#. drill: after it is solved
+msgid "The second dataset has an order of exactly Rp 100.000, so `> 100000` would have failed there. Whenever you write a filter with a limit, try the limit itself."
+msgstr "Di dataset kedua ada pesanan yang harganya pas Rp 100.000, jadi `> 100000` bakal gagal di situ. Tiap kali kamu nulis filter yang ada batasnya, coba juga angka batasnya."
+
+#. drill: what the hidden dataset adds
+msgid "It has a paid order of exactly Rp 100.000."
+msgstr "Di situ ada pesanan paid yang harganya pas Rp 100.000."
+
+#. drill: task
+msgid "Tari is packing and can't tell what goes in the box. Find the **latest** order that has no bean written down, and return its `id`, `status` and `created_at`. She only needs that one row. This time you write the whole query."
+msgstr "Tari lagi ngepak barang dan nggak tahu apa yang harus masuk ke kotaknya. Cari pesanan **terbaru** yang nama kopinya nggak dicatat, terus tampilin `id`, `status`, dan `created_at`. Dia cuma butuh satu baris itu. Kali ini seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "Take it one step at a time. First keep only the orders without a bean, then put the latest on top, then keep one row."
+msgstr "Kerjain selangkah demi selangkah. Ambil dulu pesanan yang nama kopinya kosong aja, terus taruh yang terbaru di atas, terus ambil satu baris."
+
+#. drill: hint
+msgid "For the first step you need `IS NULL`. For the second, sort by `created_at`."
+msgstr "Buat langkah pertama, kamu butuh `IS NULL`. Buat langkah kedua, urutin pakai `created_at`."
+
+#. drill: hint
+msgid "`WHERE bean IS NULL`, then `ORDER BY created_at DESC`, then `LIMIT 1`."
+msgstr "`WHERE bean IS NULL`, terus `ORDER BY created_at DESC`, terus `LIMIT 1`."
+
+#. drill: after it is solved
+msgid "You just wrote a filter, a sort and a limit from scratch. A lot of everyday questions have this shape: my last payment, the cheapest flight, the oldest unread message."
+msgstr "Kamu baru aja nulis filter, urutan, dan limit dari nol. Banyak pertanyaan sehari-hari bentuknya kayak gini: pembayaran terakhirku, tiket pesawat termurah, pesan paling lama yang belum dibaca."
+
+#. drill: what the hidden dataset adds
+msgid "The latest order there doesn’t have the highest id."
+msgstr "Di situ, pesanan terbarunya bukan yang id-nya paling besar."
+
+#. link to the documentation
+msgid "Tutorial: the SQL language"
+msgstr "Tutorial: bahasa SQL"
+
+#. link to the documentation
+msgid "SELECT reference"
+msgstr "Referensi SELECT"
+
+#. episode: goal
+msgid "Know the parts of a table and a query"
+msgstr "Kenal bagian-bagian tabel dan query"
+
+#. episode: goal
+msgid "Filter, sort and limit rows"
+msgstr "Filter, urutin, dan batasin baris"
+
+#. episode: goal
+msgid "Understand an error message"
+msgstr "Paham pesan error"

@@ -1,0 +1,50 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Keep tabular layout (never collapse to cards) since this widget illustrates rows and columns; hides one column on
+     narrow screens. */
+  .parts-of-table.sheet table {
+    --cards: no;
+  }
+
+  @container (max-width: 24rem) {
+    .parts-of-table.sheet {
+      & [data-column='total_idr'] {
+        display: none;
+      }
+
+      & :is(th, td) {
+        padding-inline: 0.3rem;
+
+        &:first-child {
+          padding-inline-start: 0.4rem;
+        }
+      }
+
+      & .words {
+        min-width: 0;
+      }
+    }
+  }
+
+  .parts-of-table.sheet {
+    & [data-hit] {
+      background: var(--crema-tint);
+      box-shadow: inset 0 -2px 0 var(--crema);
+      color: var(--ink);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+      }
+    }
+
+    /* Bridge cell gaps when an entire row is highlighted. */
+    & tr:not(:has(> :not([data-hit]))) > * {
+      background: linear-gradient(var(--crema), var(--crema)) bottom / 100% 2px no-repeat var(--crema-tint);
+      box-shadow:
+        1px -3px var(--crema-tint),
+        1px 0 var(--crema);
+    }
+  }
+}

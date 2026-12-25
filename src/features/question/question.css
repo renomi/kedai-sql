@@ -1,0 +1,31 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Hand-drawn pencil marks around or through an option letter. */
+  .pencil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.9rem;
+    height: 1.9rem;
+    max-width: none;
+    translate: -50% -50%;
+    overflow: visible;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pencil path {
+      animation: pencil-line 0.38s ease-out backwards;
+    }
+  }
+
+  @keyframes pencil-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+}

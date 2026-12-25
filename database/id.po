@@ -1,0 +1,140 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. trace: note
+msgid "Checkout A reads the stock in TypeScript. One bag left."
+msgstr "Checkout A baca stoknya di TypeScript. Sisa satu bungkus."
+
+#. trace: note
+msgid "Checkout B reads the same number a moment later."
+msgstr "Checkout B baca angka yang sama sesaat kemudian."
+
+#. trace: note
+msgid "`bags - 1` was computed in Node: 1 - 1 = 0."
+msgstr "`bags - 1` dihitung di Node: 1 - 1 = 0."
+
+#. trace: note
+msgid "B computed the same 0. Two customers bought one bag, and no error was raised."
+msgstr "B juga ngitung 0. Dua pelanggan beli satu bungkus, dan nggak ada error yang muncul."
+
+#. trace: note
+msgid "A takes the last bag and holds the row lock."
+msgstr "A ngambil bungkus terakhir dan megang row lock-nya."
+
+#. trace: note
+msgid "B wants the same row, so it queues behind A."
+msgstr "B mau baris yang sama, jadi ikut antre di belakang A."
+
+#. trace: note
+msgid "The lock is released."
+msgstr "Lock-nya dilepas."
+
+#. trace: note
+msgid "B wakes up, checks `bags > 0` again on the new value, and matches nothing."
+msgstr "B bangun, ngecek `bags > 0` sekali lagi pakai nilai yang baru, dan nggak ada baris yang cocok."
+
+#. trace: note
+msgid "Zero rows means sold out. The application tells the customer."
+msgstr "Nol baris artinya stok habis. Aplikasinya ngasih tahu pelanggan."
+
+#. trace: note
+msgid "A locks product 1."
+msgstr "A nge-lock produk 1."
+
+#. trace: note
+msgid "B locks product 7."
+msgstr "B nge-lock produk 7."
+
+#. trace: note
+msgid "A needs the row that B holds."
+msgstr "A butuh baris yang dipegang B."
+
+#. trace: note
+msgid "B needs the row that A holds. Nobody can move, so after `deadlock_timeout` (1 s) Postgres cancels one of them."
+msgstr "B butuh baris yang dipegang A. Dua-duanya nggak bisa gerak, jadi setelah `deadlock_timeout` (1 detik) Postgres ngebatalin salah satunya."
+
+#. trace: note
+msgid "Postgres picked A as the victim. Its whole transaction is rolled back."
+msgstr "Postgres milih A sebagai korbannya. Seluruh transaction-nya di-rollback."
+
+#. trace: note
+msgid "B gets the row and carries on. The application should retry A."
+msgstr "B dapat barisnya dan lanjut jalan. Aplikasinya sebaiknya retry A."
+
+#. trace: note
+msgid "Worker A claims the oldest job and locks it."
+msgstr "Worker A ngambil job tertua dan nge-lock job itu."
+
+#. trace: note
+msgid "Worker B does not wait. It skips the locked row and takes the next one."
+msgstr "Worker B nggak nunggu, langsung ngelewatin baris yang di-lock dan ngambil baris berikutnya."
+
+#. trace: note
+msgid "Worker B crashes before it commits. Its lock disappears with it."
+msgstr "Worker B crash sebelum commit. Lock-nya ikut hilang."
+
+#. trace: note
+msgid "Job 2 is available again, so no job is lost. If B had already sent the email, the customer gets two."
+msgstr "Job 2 bisa diambil lagi, jadi nggak ada job yang hilang. Kalau B udah sempat ngirim emailnya, pelanggannya dapat dua."
+
+#. trace: note
+msgid "A gets a snapshot of the database."
+msgstr "A dapat snapshot dari database-nya."
+
+#. trace: note
+msgid "B changes the row and commits."
+msgstr "B ngubah barisnya dan commit."
+
+#. trace: note
+msgid "A still sees 12. Under the default, READ COMMITTED, it would see 5."
+msgstr "A masih lihat 12. Di level default, READ COMMITTED, yang kelihatan bakal 5."
+
+#. trace: note
+msgid "Writing on top of a change it cannot see is refused. The application must retry the whole transaction."
+msgstr "Nulis di atas perubahan yang nggak kelihatan itu ditolak. Aplikasinya harus retry seluruh transaction-nya."
+
+#. trace: note
+msgid "A forgotten psql tab or a slow report. It holds only a light read lock."
+msgstr "Tab psql yang kelupaan, atau laporan yang lambat. Yang dipegang cuma read lock yang ringan."
+
+#. trace: note
+msgid "The migration needs an exclusive lock for a few milliseconds, so it queues behind A."
+msgstr "Migrasinya butuh exclusive lock selama beberapa milidetik, jadi ikut antre di belakang A."
+
+#. trace: note
+msgid "An ordinary checkout query now queues behind the migration. This is the outage."
+msgstr "Query checkout biasa sekarang ikut antre di belakang migrasi. Ini yang bikin tokonya down."
+
+#. trace: note
+msgid "Only when A finishes does the queue move."
+msgstr "Antreannya baru jalan setelah A selesai."
+
+#. trace: note
+msgid "The change itself took milliseconds. The waiting was the problem."
+msgstr "Perubahannya sendiri cuma butuh beberapa milidetik. Masalahnya ada di waktu nunggunya."
+
+#. trace: note
+msgid "Checkout works again."
+msgstr "Checkout jalan lagi."
+
+#. trace: note
+msgid "The same forgotten transaction."
+msgstr "Transaction yang kelupaan tadi."
+
+#. trace: note
+msgid "The migration now gives up quickly instead of queueing."
+msgstr "Sekarang migrasinya cepat nyerah, nggak ikut antre lama."
+
+#. trace: note
+msgid "It fails after 200 ms. Your migration script waits a little and tries again."
+msgstr "Gagal setelah 200 ms. Script migrasimu nunggu sebentar, terus nyoba lagi."
+
+#. trace: note
+msgid "Checkout never noticed."
+msgstr "Checkout nggak keganggu sama sekali."
+
+#. trace: status
+msgid "waiting for a lock…"
+msgstr "nunggu lock…"

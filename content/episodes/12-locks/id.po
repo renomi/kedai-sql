@@ -1,0 +1,468 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Two people, one row: locks and isolation"
+msgstr "Dua orang, satu baris: lock dan isolation"
+
+#. episode: the question it answers
+msgid "What do two transactions see when they meet?"
+msgstr "Apa yang dilihat dua transaction waktu mereka ketemu?"
+
+#. drill: title
+msgid "Two bags, if there are two"
+msgstr "Dua bungkus, kalau memang ada dua"
+
+#. drill: title
+msgid "Claim the next job"
+msgstr "Ambil job berikutnya"
+
+#. message: channel and time
+msgid "#packing · Saturday, 10:02 AM"
+msgstr "#packing · Sabtu, 10.02"
+
+#. message from tari
+msgid "Our sale started two minutes ago. We had **one** bag of Toraja Sapan left, and **two** people have already paid for it. How can that happen? The shop checks the stock before it sells."
+msgstr "Sale kita baru mulai dua menit yang lalu. Toraja Sapan tadinya tinggal **satu** bungkus, dan udah ada **dua** orang yang bayar. Kok bisa? Toko kita ngecek stok dulu sebelum jual."
+
+#. text
+msgid "Tari is right: the code does look at the stock first, and that works as long as one customer shops at a time. This page runs a single Postgres session, so it can't show two people at once. The traces below were recorded on a real Postgres 19 server with several connections. Read them from top to bottom."
+msgstr "Tari benar: kodenya memang ngecek stok dulu, dan itu aman selama pelanggan belanjanya satu-satu. Halaman ini jalan di satu sesi Postgres, jadi nggak bisa nunjukin dua orang sekaligus. Trace di bawah ini direkam di server Postgres 19 beneran dengan beberapa koneksi. Baca dari atas ke bawah."
+
+#. section title
+msgid "The lost update"
+msgstr "Lost update"
+
+#. text
+msgid "The note on the office coffee tin says \"10 capsules\". Two colleagues read it at the same moment, each takes one, and each writes down 9. There are 8 left in the tin."
+msgstr "Di kaleng kopi kantor ada catatan \"10 kapsul\". Dua rekan kerja baca catatan itu di saat yang sama, masing-masing ngambil satu, dan masing-masing nulis 9. Padahal di kalengnya tinggal 8."
+
+#. trace: title
+msgid "Check in code, then write"
+msgstr "Cek di kode, baru tulis"
+
+#. trace: text
+msgid "Both checkouts read 1, compute 0 and succeed. The second write overwrites the first, and nobody gets an error."
+msgstr "Dua checkout itu sama-sama baca 1, ngitung 0, dan berhasil. Yang nulis belakangan langsung nimpa yang pertama, dan nggak ada yang dapat error."
+
+#. trace: title
+msgid "Check and write in one statement"
+msgstr "Cek dan tulis dalam satu perintah"
+
+#. trace: text
+msgid "An `UPDATE` locks the row it changes until its transaction ends. The second one has to wait, and then it looks at the row again."
+msgstr "`UPDATE` nge-lock baris yang diubah sampai transaction-nya berakhir. Yang kedua harus nunggu, terus ngecek barisnya sekali lagi."
+
+#. section title
+msgid "Reading never waits for writing"
+msgstr "Yang baca nggak pernah nunggu yang nulis"
+
+#. text
+msgid "Postgres keeps old versions of a row. So a `SELECT` never waits for an `UPDATE`, and an `UPDATE` never waits for a `SELECT`. Somebody only has to wait when there are two **writers of the same row**. This is called [[MVCC]], and {ep:explain} shows what it costs."
+msgstr "Postgres nyimpen versi-versi lama dari satu baris. Jadi `SELECT` nggak pernah nunggu `UPDATE`, dan `UPDATE` nggak pernah nunggu `SELECT`. Baru ada yang harus nunggu kalau ada **dua yang nulis di baris yang sama**. Ini namanya [[MVCC]], dan {ep:explain} nunjukin ongkosnya."
+
+#. section title
+msgid "When one statement is not enough"
+msgstr "Kalau satu perintah nggak cukup"
+
+#. text
+msgid "Sometimes you have to read a row, work something out in TypeScript, and then write. `SELECT … FOR UPDATE` takes the row lock when you read, so nobody can change the row in the meantime. Whoever wants to change it has to wait for you, so keep that part short."
+msgstr "Kadang kamu harus baca satu baris, ngitung sesuatu di TypeScript, baru nulis. `SELECT … FOR UPDATE` ngambil row lock-nya waktu kamu baca, jadi selama itu nggak ada yang bisa ngubah barisnya. Siapa pun yang mau ngubahnya harus nunggu kamu, jadi bikin bagian itu sesingkat mungkin."
+
+#. example: title
+msgid "Lock while you read"
+msgstr "Lock waktu baca"
+
+#. example: tab
+msgid "FOR UPDATE"
+msgstr "FOR UPDATE"
+
+#. example: note under the result
+msgid "Another session that runs the same `SELECT … FOR UPDATE` waits here. A plain `SELECT` does not."
+msgstr "Sesi lain yang jalanin `SELECT … FOR UPDATE` yang sama bakal nunggu di sini. `SELECT` biasa nggak."
+
+#. example: tab
+msgid "Version column"
+msgstr "Kolom versi"
+
+#. example: note under the result
+msgid "A form can stay open for minutes, and you can't hold a lock that long. Save only if nobody changed the row in the meantime. If you get zero rows back, show \"this was edited by someone else\"."
+msgstr "Formulir bisa dibiarin terbuka bermenit-menit, dan kamu nggak bisa megang lock selama itu. Simpan cuma kalau selama itu belum ada yang ngubah barisnya. Kalau hasilnya nol baris, tampilin \"data ini udah diubah orang lain\"."
+
+#. section title
+msgid "Deadlock"
+msgstr "Deadlock"
+
+#. text
+msgid "One child has the scissors and waits for the glue. The other has the glue and waits for the scissors. Neither lets go, so somebody has to step in."
+msgstr "Satu anak megang gunting dan nunggu lem. Yang satunya megang lem dan nunggu gunting. Dua-duanya nggak mau ngelepas, jadi harus ada yang turun tangan."
+
+#. text
+msgid "In a deadlock, two transactions each hold a row that the other one needs, so neither can continue. After one second Postgres notices and cancels one of them. Your data stays correct, but one user sees an error."
+msgstr "Waktu deadlock, dua transaction masing-masing megang baris yang dibutuhin yang satunya, jadi dua-duanya nggak bisa lanjut. Setelah satu detik, Postgres nyadar dan ngebatalin salah satunya. Datamu tetap benar, tapi ada satu user yang lihat error."
+
+#. trace: title
+msgid "Two carts, opposite order"
+msgstr "Dua keranjang, urutannya terbalik"
+
+#. trace: text
+msgid "You avoid this by always locking rows in the same order, here by sorting the cart by `product_id` before you update the stock. For the rare deadlock that still happens, retry on error code `40P01`."
+msgstr "Cara ngehindarinnya: selalu lock baris dengan urutan yang sama. Di sini, urutin isi keranjang menurut `product_id` sebelum kamu update stoknya. Buat deadlock langka yang masih kejadian, retry kalau kode error-nya `40P01`."
+
+#. section title
+msgid "What does a transaction see?"
+msgstr "Apa yang dilihat transaction?"
+
+#. text
+msgid "While your transaction runs, others keep committing. The [[isolation level]] decides how much of that you get to see."
+msgstr "Selama transaction-mu jalan, transaction lain terus commit. [[isolation level]] yang nentuin perubahan mana aja yang bisa kamu lihat."
+
+#. table: caption
+msgid "Isolation levels in Postgres"
+msgstr "Isolation level di Postgres"
+
+#. table: head
+msgid "Level"
+msgstr "Level"
+
+#. table: head
+msgid "Each statement sees"
+msgstr "Yang dilihat tiap perintah"
+
+#. table: head
+msgid "Use it for"
+msgstr "Dipakai buat"
+
+#. table: cell
+msgid "`READ COMMITTED` (default)"
+msgstr "`READ COMMITTED` (default)"
+
+#. table: cell
+msgid "Everything committed before *that statement* started"
+msgstr "Semua yang udah di-commit sebelum *perintah itu* mulai"
+
+#. table: cell
+msgid "Nearly all web requests, together with guarded updates"
+msgstr "Hampir semua request web, bareng update yang pakai penjaga"
+
+#. table: cell
+msgid "`REPEATABLE READ`"
+msgstr "`REPEATABLE READ`"
+
+#. table: cell
+msgid "One snapshot, taken at the first statement"
+msgstr "Satu snapshot, diambil di perintah pertama"
+
+#. table: cell
+msgid "Reports whose numbers must agree with each other"
+msgstr "Laporan yang angka-angkanya harus saling cocok"
+
+#. table: cell
+msgid "`SERIALIZABLE`"
+msgstr "`SERIALIZABLE`"
+
+#. table: cell
+msgid "As if transactions ran one after another"
+msgstr "Seolah-olah semua transaction jalan satu per satu"
+
+#. table: cell
+msgid "Rules that span several rows. Be ready to retry on code `40001`."
+msgstr "Aturan yang nyakup beberapa baris. Siap-siap retry kalau dapat kode `40001`."
+
+#. trace: title
+msgid "A frozen snapshot"
+msgstr "Snapshot yang dibekuin"
+
+#. trace: text
+msgid "A higher level gives you fewer silent surprises, but in return your code has to catch these errors and retry."
+msgstr "Level yang lebih tinggi ngurangin kejutan yang lolos diam-diam, tapi gantinya kodemu harus nangkap error kayak gini dan retry."
+
+#. section title
+msgid "A job queue in one table"
+msgstr "Job queue dalam satu tabel"
+
+#. text
+msgid "Kedai sends emails from the `email_jobs` table. When several workers run at once, each job should go to one of them, and no worker should have to wait for another. That is what `FOR UPDATE SKIP LOCKED` is for."
+msgstr "Kedai ngirim email dari tabel `email_jobs`. Kalau beberapa worker jalan sekaligus, tiap job harus jatuh ke satu worker, dan nggak boleh ada worker yang harus nunggu worker lain. Itu gunanya `FOR UPDATE SKIP LOCKED`."
+
+#. trace: title
+msgid "Two workers and a crash"
+msgstr "Dua worker dan satu crash"
+
+#. trace: text
+msgid "This example uses its own jobs, not the ones in your `email_jobs` table. Both workers keep their transaction open while they send. That is the simplest way, and it is fine for work that takes a moment. No job is lost, but a job can run **twice** if a worker dies after sending and before `COMMIT`. This is called *at-least-once* delivery. Pass the job id to your email provider as an idempotency key, so that it ignores the second send."
+msgstr "Contoh ini pakai job-nya sendiri, bukan job di tabel `email_jobs` punyamu. Dua worker itu ngebiarin transaction-nya terbuka selama ngirim. Itu cara yang paling sederhana, dan cukup buat pekerjaan yang cuma sebentar. Nggak ada job yang hilang, tapi satu job bisa jalan **dua kali** kalau worker-nya mati setelah ngirim dan sebelum `COMMIT`. Ini namanya pengiriman *at-least-once*. Kasih id job-nya ke penyedia emailmu sebagai idempotency key, supaya kiriman yang kedua diabaiin."
+
+#. snippet: title
+msgid "A worker that survives a crash"
+msgstr "Worker yang tahan crash"
+
+#. snippet: text
+msgid "If the work takes longer, don't hold a lock all that time. Claim the job with one short statement, do the slow work, then mark the job as done. A crash now leaves the job in `sending`, because no lock disappears with the worker. So the claim writes the time into `claimed_at`, and it also looks for jobs that were taken more than five minutes ago. In a real queue, count the attempts as well, and set a job to `failed` after a few of them."
+msgstr "Kalau pekerjaannya lebih lama, jangan pegang lock selama itu. Ambil job-nya pakai satu perintah singkat, kerjain bagian yang lambat, baru tandain job-nya selesai. Dengan cara ini, crash ninggalin job di status `sending`, soalnya nggak ada lock yang ikut hilang bareng worker-nya. Makanya perintah yang ngambil job itu nyatet waktunya di `claimed_at`, dan sekalian nyari job yang udah diambil lebih dari lima menit yang lalu. Di job queue beneran, hitung juga percobaannya, dan ubah job jadi `failed` setelah beberapa kali percobaan."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "A post has 100 likes. Two servers each read 100, add 1 in TypeScript, and write the result back. What does the table say?"
+msgstr "Ada postingan yang punya 100 like. Dua server masing-masing baca 100, nambahin 1 di TypeScript, terus nulis balik hasilnya. Isi tabelnya jadi berapa?"
+
+#. wrong answer
+msgid "101, and the second server gets an error"
+msgstr "101, dan server kedua dapat error"
+
+#. hint after a wrong answer
+msgid "Both write a plain number into the same cell. What could Postgres object to?"
+msgstr "Dua-duanya nulis angka biasa ke sel yang sama. Apa yang bisa bikin Postgres keberatan?"
+
+#. wrong answer
+msgid "102"
+msgstr "102"
+
+#. hint after a wrong answer
+msgid "Which number does the second server write?"
+msgstr "Server kedua nulis angka berapa?"
+
+#. right answer
+msgid "101"
+msgstr "101"
+
+#. why the answer is right
+msgid "Both write 101, so one like is lost, and nobody gets an error. Let Postgres do the adding, `SET likes = likes + 1`, and the second update starts from the new number."
+msgstr "Dua-duanya nulis 101, jadi satu like hilang, dan nggak ada yang dapat error. Biar Postgres yang nambahin, `SET likes = likes + 1`, dan update yang kedua mulai dari angka yang baru."
+
+#. question
+msgid "A report reads the whole `orders` table for two minutes. What happens to the checkouts in the meantime?"
+msgstr "Ada laporan yang baca seluruh tabel `orders` selama dua menit. Sementara itu, checkout-nya gimana?"
+
+#. right answer
+msgid "They go on as usual"
+msgstr "Jalan terus kayak biasa"
+
+#. wrong answer
+msgid "They work, but the report shows half of each order"
+msgstr "Tetap jalan, tapi tiap pesanan di laporannya cuma setengah"
+
+#. hint after a wrong answer
+msgid "Postgres keeps old versions of a row. Which version does the report get to see?"
+msgstr "Postgres nyimpen versi-versi lama dari satu baris. Versi mana yang dilihat laporannya?"
+
+#. wrong answer
+msgid "They wait until the report is done"
+msgstr "Nunggu sampai laporannya selesai"
+
+#. hint after a wrong answer
+msgid "The report changes nothing. When does Postgres make one transaction wait for another?"
+msgstr "Laporannya nggak ngubah apa-apa. Kapan Postgres bikin satu transaction nunggu transaction lain?"
+
+#. why the answer is right
+msgid "Readers and writers don’t block each other. The report sees the rows as they were when it started, and the checkouts write new versions next to them."
+msgstr "Yang baca dan yang nulis nggak saling ngehalangin. Laporannya lihat isi baris kayak waktu laporan itu mulai, dan checkout nulis versi baru di sebelahnya."
+
+#. question
+msgid "Two colleagues edit the same wiki page, and each of them takes ten minutes. How do you make sure that neither overwrites the other without noticing?"
+msgstr "Dua rekan kerja ngedit halaman wiki yang sama, dan masing-masing butuh sepuluh menit. Gimana caranya supaya nggak ada yang nimpa tulisan yang lain tanpa ketahuan?"
+
+#. wrong answer
+msgid "Put the `UPDATE` into a transaction"
+msgstr "Taruh `UPDATE` di dalam transaction"
+
+#. hint after a wrong answer
+msgid "The transaction starts when they press Save. When did they read the old text?"
+msgstr "Transaction-nya baru mulai waktu mereka mencet Simpan. Kapan mereka baca teks yang lama?"
+
+#. right answer
+msgid "Store a version number and compare it when saving"
+msgstr "Simpan nomor versi, terus bandingin waktu nyimpen"
+
+#. wrong answer
+msgid "Lock the row with `FOR UPDATE` when the form opens"
+msgstr "Lock barisnya pakai `FOR UPDATE` waktu formulirnya dibuka"
+
+#. hint after a wrong answer
+msgid "How long would that lock last if one of them goes for a coffee?"
+msgstr "Berapa lama lock itu bakal bertahan kalau salah satunya pergi ngopi dulu?"
+
+#. why the answer is right
+msgid "The `UPDATE` only matches while the version is still the one you opened. If it changes zero rows, somebody saved before you, and your app can tell you."
+msgstr "`UPDATE` cuma kena kalau versinya masih sama dengan yang kamu buka. Kalau yang berubah nol baris, berarti ada yang nyimpen sebelum kamu, dan aplikasimu bisa ngasih tahu."
+
+#. question
+msgid "A bank transfer first locks the account that pays, then the one that receives. When can two transfers end in a deadlock?"
+msgstr "Transfer bank nge-lock rekening yang bayar dulu, baru rekening yang nerima. Kapan dua transfer bisa berakhir deadlock?"
+
+#. wrong answer
+msgid "When Ana pays Ben twice at the same time"
+msgstr "Waktu Ana bayar Ben dua kali di saat yang sama"
+
+#. hint after a wrong answer
+msgid "Both start with Ana’s account. Can the second transfer already hold something that the first one needs?"
+msgstr "Dua-duanya mulai dari rekening Ana. Mungkin nggak, transfer kedua udah megang sesuatu yang dibutuhin transfer pertama?"
+
+#. right answer
+msgid "When Ana pays Ben while Ben pays Ana"
+msgstr "Waktu Ana bayar Ben, sementara Ben bayar Ana"
+
+#. wrong answer
+msgid "When Ana and Ben both pay Cleo"
+msgstr "Waktu Ana dan Ben sama-sama bayar Cleo"
+
+#. hint after a wrong answer
+msgid "One of them has to wait for Cleo’s account. Is anybody waiting for the transfer that waits?"
+msgstr "Salah satunya harus nunggu rekening Cleo. Transfer yang lagi nunggu itu ada yang nungguin nggak?"
+
+#. why the answer is right
+msgid "Each transfer holds one account and waits for the other one. If you always lock the two accounts in the same order, for example the lower id first, this can’t happen."
+msgstr "Tiap transfer megang satu rekening dan nunggu rekening yang satunya. Kalau dua rekening itu selalu kamu lock dengan urutan yang sama, misalnya id yang lebih kecil dulu, ini nggak bisa terjadi."
+
+#. question
+msgid "A report runs two queries in one transaction at the default level: total revenue, then revenue per day. The days don’t add up to the total. What happened?"
+msgstr "Ada laporan yang jalanin dua query dalam satu transaction di level default: total pendapatan, terus pendapatan per hari. Kalau ditotalin, angka per harinya nggak sama dengan totalnya. Kenapa bisa begitu?"
+
+#. wrong answer
+msgid "The second query saw an order that wasn’t committed"
+msgstr "Query kedua lihat pesanan yang belum di-commit"
+
+#. hint after a wrong answer
+msgid "The level is called `READ COMMITTED`. When does each statement take its look?"
+msgstr "Nama levelnya `READ COMMITTED`. Kapan tiap perintah lihat datanya?"
+
+#. right answer
+msgid "An order was saved between the two queries"
+msgstr "Ada pesanan yang disimpan di antara dua query itu"
+
+#. wrong answer
+msgid "The sums were rounded differently"
+msgstr "Totalnya dibulatin dengan cara yang beda"
+
+#. hint after a wrong answer
+msgid "Rupiah are whole numbers here, so nothing is rounded. What could have changed after the first query?"
+msgstr "Rupiah di sini bilangan bulat, jadi nggak ada yang dibulatin. Apa yang bisa berubah setelah query pertama?"
+
+#. why the answer is right
+msgid "At `READ COMMITTED`, every statement sees what was committed before it started. With `REPEATABLE READ`, both queries read the same snapshot."
+msgstr "Di `READ COMMITTED`, tiap perintah lihat apa yang udah di-commit sebelum perintah itu mulai. Dengan `REPEATABLE READ`, dua query itu baca snapshot yang sama."
+
+#. question
+msgid "Five workers fetch the oldest queued job with `LIMIT 1 FOR UPDATE`, and somebody forgot `SKIP LOCKED`. What do you see?"
+msgstr "Lima worker ngambil job tertua yang masih antre pakai `LIMIT 1 FOR UPDATE`, dan ada yang lupa nulis `SKIP LOCKED`. Jadinya gimana?"
+
+#. wrong answer
+msgid "Each of them works on a different job"
+msgstr "Masing-masing ngerjain job yang beda"
+
+#. hint after a wrong answer
+msgid "All five look for the oldest job. Which one is that for each of them?"
+msgstr "Kelimanya nyari job tertua. Buat masing-masing worker, itu job yang mana?"
+
+#. right answer
+msgid "One of them works, and four wait"
+msgstr "Satu kerja, empat nunggu"
+
+#. wrong answer
+msgid "All five send the same email"
+msgstr "Kelimanya ngirim email yang sama"
+
+#. hint after a wrong answer
+msgid "What does the row lock do to the other four?"
+msgstr "Apa efek row lock itu ke empat worker lainnya?"
+
+#. why the answer is right
+msgid "They all want the same row, and only one of them can lock it. With `SKIP LOCKED`, the others skip that row and take the next job."
+msgstr "Semuanya mau baris yang sama, dan cuma satu yang bisa nge-lock baris itu. Dengan `SKIP LOCKED`, yang lain ngelewatin baris itu dan ngambil job berikutnya."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "A customer buys **2 bags of product 4**. Write **one** statement that takes them out of `inventory` and returns how many `bags` are left. If there are fewer than two, it changes nothing and returns no row, without an error."
+msgstr "Ada pelanggan yang beli **2 bungkus produk 4**. Tulis **satu** perintah yang ngambil dua bungkus itu dari `inventory` dan nampilin sisa `bags`. Kalau stoknya kurang dari dua, perintahnya nggak ngubah apa-apa dan hasilnya nol baris, tanpa error."
+
+#. drill: hint
+msgid "Let the database calculate: `SET bags = bags - 2`."
+msgstr "Biar database yang ngitung: `SET bags = bags - 2`."
+
+#. drill: hint
+msgid "The check belongs in the same statement, in the `WHERE`."
+msgstr "Pengecekannya ditaruh di perintah yang sama, di `WHERE`."
+
+#. drill: hint
+msgid "`RETURNING bags` gives you the new number."
+msgstr "`RETURNING bags` ngasih kamu angka yang baru."
+
+#. drill: after it is solved
+msgid "Two customers can run this at the same moment. The second one waits for the first, and then Postgres checks `bags >= 2` again on the new number. In your code, zero rows mean “sold out”."
+msgstr "Dua pelanggan bisa jalanin ini di saat yang sama. Yang kedua nunggu yang pertama, terus Postgres ngecek `bags >= 2` sekali lagi pakai angka yang baru. Di kodemu, nol baris artinya \"stok habis\"."
+
+#. drill: what the hidden dataset adds
+msgid "Only one bag is left there."
+msgstr "Di situ stoknya tinggal satu bungkus."
+
+#. drill: feedback
+msgid "Reading the stock is not enough. The statement has to change it: use `UPDATE`."
+msgstr "Baca stoknya aja nggak cukup. Perintahnya harus ngubah stok: pakai `UPDATE`."
+
+#. drill: task
+msgid "Write **one** statement for a worker: take the **oldest** `queued` email job, set its `status` to `sending` and its `claimed_at` to the current time, and return its `id` and `template`. Several workers run this at the same moment, and none of them should wait."
+msgstr "Tulis **satu** perintah buat worker: ambil job email **tertua** yang masih `queued`, ubah `status` jadi `sending` dan `claimed_at` jadi waktu sekarang, terus tampilin `id` dan `template`. Beberapa worker jalanin ini di saat yang sama, dan nggak boleh ada yang nunggu."
+
+#. drill: hint
+msgid "One `UPDATE` can set two columns: `SET status = …, claimed_at = …`."
+msgstr "Satu `UPDATE` bisa ngisi dua kolom: `SET status = …, claimed_at = …`."
+
+#. drill: hint
+msgid "Choose the id in a subquery: oldest first, `LIMIT 1`."
+msgstr "Pilih id-nya di subquery: yang tertua dulu, `LIMIT 1`."
+
+#. drill: hint
+msgid "Lock the chosen row inside the subquery with `FOR UPDATE SKIP LOCKED`."
+msgstr "Lock baris yang dipilih di dalam subquery-nya pakai `FOR UPDATE SKIP LOCKED`."
+
+#. drill: after it is solved
+msgid "`claimed_at` is what saves the job if this worker crashes. After five minutes, the query from “A worker that survives a crash” can see that nobody finished it, and hands it to another worker. Without the time, the job would stay in `sending` forever. The grader reads the text of your answer here, because a page with one session can't make two workers collide. The recorded trace above shows the same clause with two real workers."
+msgstr "`claimed_at` itu yang nyelamatin job-nya kalau worker ini crash. Setelah lima menit, query dari \"Worker yang tahan crash\" bisa lihat kalau nggak ada yang nyelesaiin job itu, terus ngasih job-nya ke worker lain. Tanpa catatan waktu itu, job-nya bakal nyangkut di `sending` selamanya. Di sini yang dinilai itu teks jawabanmu, soalnya halaman dengan satu sesi nggak bisa bikin dua worker tabrakan. Rekaman trace di atas nunjukin klausa yang sama dengan dua worker beneran."
+
+#. drill: what the hidden dataset adds
+msgid "The oldest job there is not the one with the lowest id."
+msgstr "Di situ job tertuanya bukan job dengan id paling kecil."
+
+#. drill: feedback
+msgid "The rows are right for one worker, but several workers would all wait for the same job. Which clause skips rows that somebody else has locked?"
+msgstr "Buat satu worker, barisnya udah benar, tapi kalau ada beberapa worker, semuanya bakal nunggu job yang sama. Klausa mana yang ngelewatin baris yang udah di-lock yang lain?"
+
+#. drill: feedback
+msgid "`SKIP LOCKED` belongs to a locking clause: `FOR UPDATE SKIP LOCKED`."
+msgstr "`SKIP LOCKED` itu bagian dari klausa lock: `FOR UPDATE SKIP LOCKED`."
+
+#. drill: feedback
+msgid "The worker needs to know which job it got. Add `RETURNING id, template`."
+msgstr "Worker-nya perlu tahu dapat job yang mana. Tambahin `RETURNING id, template`."
+
+#. link to the documentation
+msgid "Transaction isolation"
+msgstr "Transaction isolation"
+
+#. link to the documentation
+msgid "Explicit locking and deadlocks"
+msgstr "Lock eksplisit dan deadlock"
+
+#. link to the documentation
+msgid "SKIP LOCKED"
+msgstr "SKIP LOCKED"
+
+#. episode: goal
+msgid "Recognise a lost update"
+msgstr "Tahu ciri-ciri lost update"
+
+#. episode: goal
+msgid "Avoid deadlocks"
+msgstr "Hindarin deadlock"
+
+#. episode: goal
+msgid "Build a job queue on one table"
+msgstr "Bikin job queue di satu tabel"

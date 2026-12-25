@@ -1,0 +1,9 @@
+// The build, the other commands, the content and the tests of all three. They run in Node, which has no page.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext"],
+    "types": ["node"]
+  },
+  "include": ["content", "database", "engine/__tests__", "scripts", "*.config.ts"]
+}

@@ -1,0 +1,608 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Roles, row-level security, pooling and backups"
+msgstr "Role, row-level security, pooling, dan backup"
+
+#. episode: the question it answers
+msgid "What must be in place before real people depend on this?"
+msgstr "Apa aja yang harus udah siap sebelum orang mulai benar-benar ngandelin ini?"
+
+#. drill: title
+msgid "Customers see only their own orders"
+msgstr "Pelanggan cuma lihat pesanannya sendiri"
+
+#. message: channel and time
+msgid "#general · month 11"
+msgstr "#general · bulan ke-11"
+
+#. message from maya
+msgid "Kintamani Labs would like to log in and follow their own orders. They must **never** see the orders of another roastery, not even when we make a mistake. And something else: my phone died, and a year of photos went with it, because I had no copy. When did we last restore a backup of the shop, just to see if it works?"
+msgstr "Kintamani Labs pengin bisa login dan mantau pesanan mereka sendiri. **Jangan sampai** mereka lihat pesanan roastery lain, sekalipun kita yang bikin kesalahan. Terus satu lagi: HP-ku mati total, dan foto-foto setahun ikut hilang, soalnya aku nggak punya salinannya. Kapan terakhir kali kita nge-restore backup toko, sekadar buat ngecek backup-nya bisa dipakai atau nggak?"
+
+#. section title
+msgid "One role per program"
+msgstr "Satu role per program"
+
+#. text
+msgid "An app that connects as `postgres` may do everything, so a single injection can drop every table. Create a [[role]] for each program and grant only what it needs. Then even a program with a bug can only do what its role allows."
+msgstr "Aplikasi yang konek sebagai `postgres` boleh ngelakuin apa aja, jadi satu injection udah cukup buat nge-drop semua tabel. Bikin [[role]] buat tiap program, dan kasih hak yang dibutuhin aja. Dengan begitu, program yang punya bug pun cuma bisa ngelakuin apa yang dibolehin role-nya."
+
+#. example: title
+msgid "An analyst who can look but not touch"
+msgstr "Analis yang boleh lihat, tapi nggak boleh nyentuh"
+
+#. example: tab
+msgid "May read"
+msgstr "Boleh baca"
+
+#. example: note under the result
+msgid "This example runs `GRANT SELECT ON orders, roasteries TO analyst;` first."
+msgstr "Contoh ini jalanin `GRANT SELECT ON orders, roasteries TO analyst;` dulu."
+
+#. example: tab
+msgid "May not write"
+msgstr "Nggak boleh nulis"
+
+#. example: note under the result
+msgid "A `DELETE` without a `WHERE`, and nothing happened, because the analyst isn't allowed to delete."
+msgstr "`DELETE` tanpa `WHERE`, dan nggak terjadi apa-apa, soalnya analis memang nggak punya hak buat ngehapus."
+
+#. example: tab
+msgid "Hidden columns"
+msgstr "Kolom tersembunyi"
+
+#. example: note under the result
+msgid "You can also grant rights per column. This way the analyst can count pro customers without ever seeing an email address."
+msgstr "Hak juga bisa kamu kasih per kolom. Dengan begini, analis bisa ngitung pelanggan pro tanpa pernah lihat satu pun alamat email."
+
+#. section title
+msgid "Row-level security: a WHERE nobody can forget"
+msgstr "Row-level security: WHERE yang nggak mungkin kelupaan"
+
+#. text
+msgid "In a block of flats, everybody has a key to their own letterbox. Nobody relies on a sign that says \"please take only your own post\"."
+msgstr "Di apartemen, tiap penghuni punya kunci kotak suratnya sendiri. Nggak ada yang ngandelin tulisan \"mohon ambil surat masing-masing\"."
+
+#. text
+msgid "In a system with many tenants, that sign is `WHERE roastery_id = …`. Every query needs it, and if somebody forgets it once, you have a data leak. With [[row-level security]], the table itself adds the condition to every query, whoever wrote it."
+msgstr "Di sistem dengan banyak tenant, tulisan itu bunyinya `WHERE roastery_id = …`. Semua query butuh itu, dan sekali aja ada yang lupa, datamu bocor. Dengan [[row-level security]], tabelnya sendiri yang nambahin syarat itu ke tiap query, siapa pun yang nulis query-nya."
+
+#. example: title
+msgid "Kintamani’s dashboard"
+msgstr "Dashboard Kintamani"
+
+#. example: tab
+msgid "The policy"
+msgstr "Policy-nya"
+
+#. example: note under the result
+msgid "The app says who is asking with a setting, `app.roastery_id`. The policy compares it with each row."
+msgstr "Aplikasi ngasih tahu siapa yang lagi akses lewat setting `app.roastery_id`. Policy-nya ngebandingin nilai itu dengan tiap baris."
+
+#. example: tab
+msgid "As roastery 1"
+msgstr "Sebagai roastery 1"
+
+#. example: note under the result
+msgid "Only their eight orders, although the query asks for everything."
+msgstr "Cuma delapan pesanan mereka sendiri, padahal query-nya minta semuanya."
+
+#. example: tab
+msgid "Setting forgotten"
+msgstr "Lupa setting"
+
+#. example: question before the result
+msgid "The developer forgot to say who is asking. All orders, or none?"
+msgstr "Developer-nya lupa ngasih tahu siapa yang lagi akses. Semua pesanan muncul, atau nggak ada sama sekali?"
+
+#. example: note under the result
+msgid "None. The comparison is with `NULL`, so no row passes. That is the mistake you want here: an empty dashboard is annoying, but somebody else’s orders would be a leak."
+msgstr "Nggak ada. Yang dibandingin itu `NULL`, jadi nggak ada baris yang lolos. Di sini, justru kesalahan kayak gini yang kamu mau: dashboard kosong memang ngeselin, tapi kalau yang muncul pesanan orang lain, itu namanya kebocoran."
+
+#. example: tab
+msgid "Writing for others"
+msgstr "Nulis buat orang lain"
+
+#. example: note under the result
+msgid "The same condition also guards new rows, unless you give a separate `WITH CHECK`."
+msgstr "Syarat yang sama juga ngejaga baris baru, kecuali kamu ngasih `WITH CHECK` tersendiri."
+
+#. example: tab
+msgid "Attacker’s SET"
+msgstr "SET dari penyerang"
+
+#. example: question before the result
+msgid "Somebody finds a hole in the app and can run their own SQL. Does the policy stop them?"
+msgstr "Ada orang nemu celah di aplikasi dan bisa jalanin SQL-nya sendiri. Policy-nya bisa nahan orang itu nggak?"
+
+#. example: note under the result
+msgid "It doesn’t. The policy believes the setting, and whoever can run SQL as `app_user` can change it."
+msgstr "Nggak bisa. Policy percaya aja sama isi setting itu, dan siapa pun yang bisa jalanin SQL sebagai `app_user` bisa ngubahnya."
+
+#. idea: title
+msgid "What RLS protects you from, and what it doesn’t"
+msgstr "Yang bisa ditahan RLS, dan yang nggak"
+
+#. idea
+msgid "It protects you from the `WHERE` that a developer forgot. It doesn't protect you from an attacker who can run SQL, because they can also tell Postgres that they are somebody else. So Maya's \"never\" needs both: a policy on the table, and bind parameters in every query, as in {ep:search}."
+msgstr "RLS ngelindungin kamu dari `WHERE` yang lupa ditulis developer. RLS nggak ngelindungin kamu dari penyerang yang bisa jalanin SQL, soalnya penyerang itu juga bisa ngaku ke Postgres sebagai orang lain. Jadi \"jangan sampai\" dari Maya butuh dua-duanya: policy di tabelnya, dan bind parameter di tiap query, kayak di {ep:search}."
+
+#. idea: title
+msgid "Three ways to switch RLS off by accident"
+msgstr "Tiga cara nggak sengaja matiin RLS"
+
+#. idea
+msgid ""
+"- You connect as the table owner or a superuser, and policies don't apply to them. Give the app its own role. `FORCE ROW LEVEL SECURITY` covers the owner too.\n"
+"- You read through a view. It runs with the rights of its creator, unless you add `security_invoker = true`.\n"
+"- You leave the setting on a pooled connection, and the next request inherits it. Set it with `SET LOCAL`, inside a transaction."
+msgstr ""
+"- Kamu konek sebagai pemilik tabel atau superuser, padahal policy nggak berlaku buat mereka. Kasih aplikasimu role sendiri. `FORCE ROW LEVEL SECURITY` bikin policy berlaku buat pemiliknya juga.\n"
+"- Kamu baca lewat view. View jalan dengan hak pembuatnya, kecuali kamu tambahin `security_invoker = true`.\n"
+"- Kamu ninggalin setting-nya di koneksi dari pool, dan request berikutnya kebagian setting itu. Atur pakai `SET LOCAL`, di dalam transaction."
+
+#. snippet: title
+msgid "Say who is asking, for one transaction only"
+msgstr "Kasih tahu siapa yang lagi akses, buat satu transaction aja"
+
+#. snippet: text
+msgid "`set_config(…, true)` is `SET LOCAL` with a bind parameter. The setting ends with the transaction, so the next request on that connection starts without it."
+msgstr "`set_config(…, true)` itu `SET LOCAL` dengan bind parameter. Setting-nya berakhir bareng transaction-nya, jadi request berikutnya di koneksi itu mulai tanpa setting tadi."
+
+#. section title
+msgid "Connections are expensive"
+msgstr "Koneksi itu mahal"
+
+#. text
+msgid "Each connection is a process on the server with its own memory, and between two queries it sits idle. A few hundred serverless functions with one connection each can exhaust a database that is doing almost no work. A [[connection pooler|pooler]] such as PgBouncer lets thousands of clients share a few dozen real connections."
+msgstr "Tiap koneksi itu satu proses di server dengan memorinya sendiri, dan di antara dua query, proses itu nganggur. Beberapa ratus serverless function dengan satu koneksi masing-masing bisa bikin database kewalahan, padahal hampir nggak ada yang dikerjain. Dengan [[connection pooler|pooler]] kayak PgBouncer, ribuan client bisa berbagi beberapa puluh koneksi asli."
+
+#. table: caption
+msgid "What changes behind a pooler in transaction mode"
+msgstr "Yang berubah di belakang pooler dalam transaction mode"
+
+#. table: head
+msgid "Feature"
+msgstr "Fitur"
+
+#. table: head
+msgid "Works?"
+msgstr "Bisa dipakai?"
+
+#. table: head
+msgid "Do this"
+msgstr "Lakuin ini"
+
+#. table: cell
+msgid "Transactions"
+msgstr "Transaction"
+
+#. table: cell
+msgid "Yes"
+msgstr "Bisa"
+
+#. table: cell
+msgid "You keep one connection from `BEGIN` to `COMMIT`."
+msgstr "Kamu megang satu koneksi dari `BEGIN` sampai `COMMIT`."
+
+#. table: cell
+msgid "`SET`"
+msgstr "`SET`"
+
+#. table: cell
+msgid "No"
+msgstr "Nggak"
+
+#. table: cell
+msgid "`SET LOCAL` inside a transaction, or a setting on the role."
+msgstr "`SET LOCAL` di dalam transaction, atau setting di role-nya."
+
+#. table: cell
+msgid "Named prepared statements"
+msgstr "Named prepared statement"
+
+#. table: cell
+msgid "Since PgBouncer 1.21"
+msgstr "Sejak PgBouncer 1.21"
+
+#. table: cell
+msgid "From 1.24 on, they work by default. For 1.21 to 1.23, set `max_prepared_statements` above 0. With older versions, switch them off in the driver."
+msgstr "Mulai 1.24, default-nya udah bisa. Di 1.21 sampai 1.23, isi `max_prepared_statements` dengan angka di atas 0. Di versi yang lebih lama, matiin fitur ini di driver."
+
+#. table: cell
+msgid "`LISTEN`, session advisory locks"
+msgstr "`LISTEN`, session advisory lock"
+
+#. table: cell
+msgid "Give these a direct connection of their own."
+msgstr "Kasih koneksi langsung yang khusus buat ini."
+
+#. table: cell
+msgid "Migrations"
+msgstr "Migrasi"
+
+#. table: cell
+msgid "Risky"
+msgstr "Berisiko"
+
+#. table: cell
+msgid "Use the direct connection."
+msgstr "Pakai koneksi langsung."
+
+#. code: title
+msgid "Time limits for one bad query"
+msgstr "Batas waktu buat satu query yang bermasalah"
+
+#. code: text
+msgid "Set them on the role, so they apply to every connection, also behind a pooler."
+msgstr "Pasang di role-nya, jadi berlaku buat semua koneksi, termasuk yang di belakang pooler."
+
+#. section title
+msgid "Test your backups"
+msgstr "Tes backup-mu"
+
+#. text
+msgid "Until you have restored a backup, you don't know whether it works. There are two kinds, and they help in different situations."
+msgstr "Selama backup-nya belum pernah kamu restore, kamu nggak tahu itu bisa dipakai atau nggak. Ada dua jenis, dan masing-masing ngebantu di situasi yang beda."
+
+#. table: caption
+msgid "Two kinds of backup"
+msgstr "Dua jenis backup"
+
+#. table: head
+msgid "Kind"
+msgstr "Jenis"
+
+#. table: head
+msgid "Gives you"
+msgstr "Kamu dapat"
+
+#. table: head
+msgid "Good for"
+msgstr "Cocok buat"
+
+#. table: cell
+msgid "`pg_dump`"
+msgstr "`pg_dump`"
+
+#. table: cell
+msgid "The database as it was at one moment, in a file"
+msgstr "Isi database di satu waktu tertentu, dalam satu file"
+
+#. table: cell
+msgid "Copies for staging, moving to a new version, small databases"
+msgstr "Salinan buat staging, pindah ke versi baru, database kecil"
+
+#. table: cell
+msgid "Base backup + [[WAL]] archive"
+msgstr "Base backup + arsip [[WAL]]"
+
+#. table: cell
+msgid "Any second of the last days (*point-in-time recovery*)"
+msgstr "Detik mana pun dari beberapa hari terakhir (*point-in-time recovery*)"
+
+#. table: cell
+msgid "\"Somebody ran `DELETE` at 14:32. Take us back to 14:31.\""
+msgstr "\"Ada yang jalanin `DELETE` jam 14.32. Balikin ke jam 14.31.\""
+
+#. text
+msgid ""
+"- Your host probably offers point-in-time recovery. Check that it is **on**, and how many days it keeps.\n"
+"- Don't count a replica as a backup. It repeats your `DELETE` within milliseconds.\n"
+"- Once a quarter, restore into a new database, count some rows, and write down how long it took. That number is your real recovery time."
+msgstr ""
+"- Hosting-mu kemungkinan besar nyediain point-in-time recovery. Pastiin fiturnya **nyala**, dan cek berapa hari yang disimpan.\n"
+"- Jangan anggap replica sebagai backup. `DELETE` yang kamu jalanin ikut diulang di situ dalam beberapa milidetik.\n"
+"- Tiap tiga bulan sekali, restore ke database baru, coba hitung barisnya, dan catat butuh berapa lama. Angka itu waktu recovery-mu yang sebenarnya."
+
+#. section title
+msgid "Watch these five numbers"
+msgstr "Pantau lima angka ini"
+
+#. text
+msgid "These five numbers tell you early that something is going wrong. Put them on a dashboard, with an alert on each."
+msgstr "Lima angka ini ngasih tahu dari awal kalau ada yang mulai nggak beres. Taruh di dashboard, dan pasang alert di masing-masing."
+
+#. table: caption
+msgid "A small dashboard that catches most problems"
+msgstr "Dashboard kecil yang nangkap sebagian besar masalah"
+
+#. table: head
+msgid "Watch"
+msgstr "Pantau"
+
+#. table: head
+msgid "Where"
+msgstr "Di mana"
+
+#. table: head
+msgid "Worry when"
+msgstr "Waspada kalau"
+
+#. table: cell
+msgid "Total time per query"
+msgstr "Total waktu per query"
+
+#. table: cell
+msgid "`pg_stat_statements`"
+msgstr "`pg_stat_statements`"
+
+#. table: cell
+msgid "One query takes more than a third of all time"
+msgstr "Satu query makan lebih dari sepertiga seluruh waktu"
+
+#. table: cell
+msgid "Oldest open transaction"
+msgstr "Transaction terbuka paling lama"
+
+#. table: cell
+msgid "`pg_stat_activity.xact_start`"
+msgstr "`pg_stat_activity.xact_start`"
+
+#. table: cell
+msgid "Older than a few minutes"
+msgstr "Lebih dari beberapa menit"
+
+#. table: cell
+msgid "Connections in use"
+msgstr "Koneksi yang lagi dipakai"
+
+#. table: cell
+msgid "`pg_stat_activity`"
+msgstr "`pg_stat_activity`"
+
+#. table: cell
+msgid "Above 80% of `max_connections`"
+msgstr "Di atas 80% dari `max_connections`"
+
+#. table: cell
+msgid "Dead rows"
+msgstr "Baris mati"
+
+#. table: cell
+msgid "`pg_stat_user_tables.n_dead_tup`"
+msgstr "`pg_stat_user_tables.n_dead_tup`"
+
+#. table: cell
+msgid "Growing, with an old `last_autovacuum`"
+msgstr "Terus bertambah, dan `last_autovacuum` udah lama"
+
+#. table: cell
+msgid "Free disk space"
+msgstr "Sisa ruang disk"
+
+#. table: cell
+msgid "Your host"
+msgstr "Hosting-mu"
+
+#. table: cell
+msgid "Below 20%. A full disk stops all writes."
+msgstr "Di bawah 20%. Kalau disk penuh, semua yang mau nulis berhenti."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "A reporting tool lets an attacker run any SQL. It connects as `analyst`, a role that may only read `orders` and `roasteries`. What can the attacker do?"
+msgstr "Ada tool laporan yang bikin penyerang bisa jalanin SQL apa aja. Tool itu konek sebagai `analyst`, role yang cuma boleh baca `orders` dan `roasteries`. Penyerangnya bisa ngapain?"
+
+#. wrong answer
+msgid "Everything, because the hole is in the tool"
+msgstr "Semuanya, karena celahnya ada di tool itu"
+
+#. hint after a wrong answer
+msgid "The tool lets the SQL through. In whose name does Postgres run it?"
+msgstr "Tool itu memang ngelolosin SQL-nya. Tapi Postgres jalaninnya atas nama siapa?"
+
+#. right answer
+msgid "Read these two tables"
+msgstr "Baca dua tabel itu"
+
+#. wrong answer
+msgid "Nothing, the role stops the attack"
+msgstr "Nggak bisa apa-apa, serangannya ditahan role itu"
+
+#. hint after a wrong answer
+msgid "The SQL does reach Postgres. What is this role allowed to do?"
+msgstr "SQL-nya tetap sampai ke Postgres. Role ini boleh ngapain aja?"
+
+#. why the answer is right
+msgid "The role doesn’t close the hole, but it limits the damage. As `postgres`, the same attacker could read every table and drop them all."
+msgstr "Role-nya nggak nutup celah itu, tapi ngebatasin kerusakannya. Sebagai `postgres`, penyerang yang sama bisa baca semua tabel dan nge-drop semuanya."
+
+#. question
+msgid "Row-level security protects `orders`. A developer adds a new page and forgets the `WHERE roastery_id = …`. What does Kintamani Labs see on it?"
+msgstr "`orders` dilindungin row-level security. Seorang developer nambah halaman baru dan lupa nulis `WHERE roastery_id = …`. Di halaman itu, Kintamani Labs lihat apa?"
+
+#. right answer
+msgid "Their own orders"
+msgstr "Pesanan mereka sendiri"
+
+#. wrong answer
+msgid "The orders of every roastery"
+msgstr "Pesanan semua roastery"
+
+#. hint after a wrong answer
+msgid "The query doesn’t have the condition. Who adds it now?"
+msgstr "Di query-nya nggak ada syarat itu. Sekarang siapa yang nambahin?"
+
+#. wrong answer
+msgid "An error message"
+msgstr "Pesan error"
+
+#. hint after a wrong answer
+msgid "The query is valid SQL. What does the table do before it hands out any rows?"
+msgstr "Query-nya SQL yang valid. Tabelnya ngapain dulu sebelum ngasih baris?"
+
+#. why the answer is right
+msgid "The policy belongs to the table, so it applies to every query, even when the developer forgets the condition."
+msgstr "Policy itu nempel di tabelnya, jadi berlaku buat semua query, termasuk waktu developer-nya lupa nulis syaratnya."
+
+#. question
+msgid "You switched on row-level security and wrote a policy, but your app still sees every order. What is the most likely reason?"
+msgstr "Row-level security udah kamu nyalain dan policy-nya udah kamu tulis, tapi aplikasimu masih bisa lihat semua pesanan. Alasan yang paling mungkin apa?"
+
+#. wrong answer
+msgid "A policy only works after a restart"
+msgstr "Policy baru jalan setelah restart"
+
+#. hint after a wrong answer
+msgid "It works at once. For whom does it not apply?"
+msgstr "Policy langsung jalan. Buat siapa policy nggak berlaku?"
+
+#. wrong answer
+msgid "`SELECT *` goes around the policy"
+msgstr "`SELECT *` ngelewatin policy-nya"
+
+#. hint after a wrong answer
+msgid "`*` chooses columns, and a policy chooses rows. Does it matter who is asking?"
+msgstr "`*` milih kolom, sedangkan policy milih baris. Ngaruh nggak, siapa yang lagi akses?"
+
+#. right answer
+msgid "It connects as the owner of the table"
+msgstr "Aplikasinya konek sebagai pemilik tabel"
+
+#. why the answer is right
+msgid "Policies don’t apply to the owner of the table or to a superuser. Give the app a role of its own. If it has to be the owner, add `FORCE ROW LEVEL SECURITY`."
+msgstr "Policy nggak berlaku buat pemilik tabel atau superuser. Kasih aplikasimu role sendiri. Kalau aplikasinya memang harus jadi pemilik tabel, tambahin `FORCE ROW LEVEL SECURITY`."
+
+#. question
+msgid "A request runs `SET app.roastery_id = '1'` on a connection from the pool, and finishes. The next request gets the same connection and forgets to set anything. What does it see?"
+msgstr "Satu request jalanin `SET app.roastery_id = '1'` di koneksi dari pool, terus selesai. Request berikutnya dapat koneksi yang sama dan lupa ngatur setting apa pun. Yang kelihatan apa?"
+
+#. right answer
+msgid "Orders of roastery 1, because the setting is still there"
+msgstr "Pesanan roastery 1, karena setting-nya masih ada"
+
+#. wrong answer
+msgid "All orders, because nothing is set"
+msgstr "Semua pesanan, karena nggak ada setting apa pun"
+
+#. hint after a wrong answer
+msgid "Is nothing set? What did the last request leave behind?"
+msgstr "Benar-benar nggak ada? Request sebelumnya ninggalin apa?"
+
+#. wrong answer
+msgid "No orders, because the setting is gone"
+msgstr "Nggak ada pesanan, karena setting-nya udah hilang"
+
+#. hint after a wrong answer
+msgid "`SET LOCAL` would be gone. How long does a plain `SET` last?"
+msgstr "Kalau `SET LOCAL`, memang udah hilang. `SET` biasa bertahan sampai kapan?"
+
+#. why the answer is right
+msgid "A plain `SET` lasts until the connection closes, and a pool keeps its connections open. `SET LOCAL` ends together with the transaction."
+msgstr "`SET` biasa bertahan sampai koneksinya ditutup, sedangkan pool ngebiarin koneksinya tetap terbuka. `SET LOCAL` berakhir bareng transaction-nya."
+
+#. question
+msgid "400 serverless functions each open a connection. Postgres refuses new ones, although its CPU is nearly idle. What helps?"
+msgstr "Ada 400 serverless function, dan masing-masing buka satu koneksi. Postgres nolak koneksi baru, padahal CPU-nya hampir nganggur. Apa yang ngebantu?"
+
+#. wrong answer
+msgid "A server with a faster CPU"
+msgstr "Server dengan CPU yang lebih kencang"
+
+#. hint after a wrong answer
+msgid "The CPU has nothing to do. What has run out?"
+msgstr "CPU-nya nggak ada kerjaan. Terus apa yang habis?"
+
+#. wrong answer
+msgid "An index for the slowest query"
+msgstr "Index buat query yang paling lambat"
+
+#. hint after a wrong answer
+msgid "The queries are fast enough. What do most of the 400 connections do between two queries?"
+msgstr "Query-nya udah cukup cepat. Di antara dua query, sebagian besar dari 400 koneksi itu ngapain?"
+
+#. right answer
+msgid "A pooler between the functions and Postgres"
+msgstr "Pooler di antara semua function itu dan Postgres"
+
+#. why the answer is right
+msgid "Most of the connections sit idle. With a pooler, the functions share a few dozen real ones, and each function only holds one for a short time."
+msgstr "Sebagian besar koneksi itu nganggur. Dengan pooler, semua function berbagi beberapa puluh koneksi asli, dan tiap function cuma megang satu koneksi sebentar aja."
+
+#. question
+msgid "At 14:32, somebody deleted all orders. Which of these brings back **every** order?"
+msgstr "Jam 14.32 ada yang ngehapus semua pesanan. Mana yang bisa ngembaliin **semua** pesanan itu?"
+
+#. right answer
+msgid "A base backup with the WAL archive"
+msgstr "Base backup dengan arsip WAL"
+
+#. wrong answer
+msgid "A replica in another data centre"
+msgstr "Replica di data center lain"
+
+#. hint after a wrong answer
+msgid "What did the replica do at 14:32?"
+msgstr "Jam 14.32 tadi, replica itu ngapain?"
+
+#. wrong answer
+msgid "A `pg_dump` from last night"
+msgstr "`pg_dump` dari tadi malam"
+
+#. hint after a wrong answer
+msgid "What about the orders that came in this morning?"
+msgstr "Terus pesanan yang masuk tadi pagi gimana?"
+
+#. why the answer is right
+msgid "With the archive, you can go back to 14:31. The dump only knows last night, and the replica has repeated the `DELETE`."
+msgstr "Dengan arsip itu, kamu bisa balik ke jam 14.31. Dump cuma tahu keadaan tadi malam, dan replica udah ngulang `DELETE` itu."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "The mobile app connects as `app_user` and sets `app.customer_id` for each request. Protect `orders` so that `app_user` can `SELECT` **only the rows of that customer**. The setting may be missing, and then nothing must be visible."
+msgstr "Aplikasi mobile konek sebagai `app_user` dan ngisi `app.customer_id` di tiap request. Lindungin `orders` supaya `app_user` cuma bisa `SELECT` **baris milik pelanggan itu**. Setting itu bisa aja nggak ada, dan kalau begitu nggak boleh ada baris yang kelihatan."
+
+#. drill: hint
+msgid "Three steps: grant, enable row-level security on the table, create a policy."
+msgstr "Tiga langkah: grant, nyalain row-level security di tabelnya, bikin policy."
+
+#. drill: hint
+msgid "`CREATE POLICY name ON orders FOR SELECT TO app_user USING (condition);`"
+msgstr "`CREATE POLICY name ON orders FOR SELECT TO app_user USING (condition);`"
+
+#. drill: after it is solved
+msgid "With row security enabled and no policy, `app_user` sees nothing at all. That is a safe default. It is also the most common reason why somebody says \"my table is suddenly empty\"."
+msgstr "Kalau row security nyala dan nggak ada policy, `app_user` nggak lihat apa-apa sama sekali. Itu default yang aman. Itu juga alasan paling umum kenapa ada yang bilang \"tabelku tiba-tiba kosong\"."
+
+#. drill: what the hidden dataset adds
+msgid "Customer 104 has an order there."
+msgstr "Di situ pelanggan 104 punya pesanan."
+
+#. link to the documentation
+msgid "Row security policies"
+msgstr "Row security policy"
+
+#. link to the documentation
+msgid "Privileges"
+msgstr "Hak akses"
+
+#. link to the documentation
+msgid "PgBouncer features by pool mode"
+msgstr "Fitur PgBouncer per mode pool"
+
+#. link to the documentation
+msgid "Backup and point-in-time recovery"
+msgstr "Backup dan point-in-time recovery"
+
+#. episode: goal
+msgid "Give each program only the rights it needs"
+msgstr "Kasih tiap program hak yang dibutuhin aja"
+
+#. episode: goal
+msgid "Separate tenants inside the database"
+msgstr "Pisahin tenant di dalam database"
+
+#. episode: goal
+msgid "Cope with traffic peaks and accidents"
+msgstr "Siap ngadepin lonjakan traffic dan insiden"

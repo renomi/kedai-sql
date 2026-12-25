@@ -1,0 +1,436 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Grouping, and the order SQL really runs in"
+msgstr "Grouping, dan urutan kerja SQL yang sebenarnya"
+
+#. episode: the question it answers
+msgid "How do many rows become one number, and why can’t WHERE see my alias?"
+msgstr "Gimana banyak baris bisa jadi satu angka, dan kenapa WHERE nggak kenal aliasku?"
+
+#. drill: title
+msgid "The menu at a glance"
+msgstr "Menu dalam sekali lihat"
+
+#. drill: title
+msgid "Loyal customers"
+msgstr "Pelanggan setia"
+
+#. message: channel and time
+msgid "#general · Monday, 9:05 AM"
+msgstr "#general · Senin, 09.05"
+
+#. message from maya
+msgid "Good morning! Rafi's baby was born last night, so the database is yours now. I'm going to order more beans today, and I'd like to start with the roasteries that sell best. What are our **top roasteries by money collected**? Only the ones above Rp 250.000, please. The database writes that as 250000, without the dots."
+msgstr "Pagi! Bayinya Rafi lahir tadi malam, jadi mulai sekarang database-nya kamu yang pegang. Hari ini aku mau pesan biji kopi lagi, mulai dari roastery yang paling laris. **Roastery mana aja yang uang masuknya paling banyak**? Yang di atas Rp 250.000 aja, ya. Di database, angka itu ditulis 250000, tanpa titik."
+
+#. text
+msgid "First we have to agree on what \"money collected\" means. At Kedai, a `paid` order becomes `shipped` when it leaves the warehouse, so both count. `pending` and `refunded` don't."
+msgstr "Kita sepakati dulu apa yang dimaksud \"uang masuk\". Di Kedai, pesanan `paid` berubah jadi `shipped` begitu keluar dari gudang, jadi dua-duanya dihitung. `pending` dan `refunded` nggak."
+
+#. section title
+msgid "Turn rows into groups"
+msgstr "Ubah baris jadi grup"
+
+#. text
+msgid "After a trip with friends, you sort the receipts by who paid and add up each pile. `GROUP BY` does the sorting, so rows with the same value end up in one bucket. An [[aggregate]] such as `sum()` or `count()` then turns each bucket into one row."
+msgstr "Habis liburan bareng teman, kamu misahin struk menurut siapa yang bayar, terus totalin tiap tumpukan. Bagian misahin itu tugasnya `GROUP BY`, jadi baris yang nilainya sama masuk ke satu bucket. Setelah itu, [[aggregate]] kayak `sum()` atau `count()` ngubah tiap bucket jadi satu baris."
+
+#. example: title
+msgid "Orders per roastery"
+msgstr "Pesanan per roastery"
+
+#. example: tab
+msgid "One total"
+msgstr "Satu total"
+
+#. example: note under the result
+msgid "There is no `GROUP BY` here, so the whole table is one bucket and you get one row."
+msgstr "Di sini nggak ada `GROUP BY`, jadi seluruh tabel masuk ke satu bucket dan kamu dapat satu baris."
+
+#. example: tab
+msgid "One row per roastery"
+msgstr "Satu baris per roastery"
+
+#. example: note under the result
+msgid "This does what `Object.groupBy()` and a `reduce()` per group would do, except that the rows never leave the database."
+msgstr "Hasilnya sama kayak `Object.groupBy()` ditambah `reduce()` per grup, bedanya baris-barisnya nggak pernah keluar dari database."
+
+#. example: tab
+msgid "Only the values"
+msgstr "Nilainya aja"
+
+#. example: note under the result
+msgid "`DISTINCT` leaves out repeated rows, so you see each status once. Use it when you only want to know which values exist. As soon as you also want a count or a sum per value, you need `GROUP BY`."
+msgstr "`DISTINCT` ngebuang baris yang berulang, jadi tiap status cuma muncul sekali. Pakai ini kalau kamu cuma mau tahu nilai apa aja yang ada. Begitu kamu juga mau jumlah baris atau total per nilai, kamu butuh `GROUP BY`."
+
+#. example: tab
+msgid "Which bean?"
+msgstr "Kopi yang mana?"
+
+#. example: question before the result
+msgid "Kintamani Labs sold more than one bean. Which one should appear on its single row?"
+msgstr "Kintamani Labs jual lebih dari satu jenis kopi, padahal barisnya cuma satu. Kopi mana yang harus muncul di situ?"
+
+#. example: note under the result
+msgid "Postgres won't guess, so you get an error. Every column you select has to be in `GROUP BY` or inside an aggregate."
+msgstr "Postgres nggak mau nebak, jadi kamu dapat error. Tiap kolom yang kamu pilih harus ada di `GROUP BY` atau di dalam aggregate."
+
+#. section title
+msgid "Which clause runs first"
+msgstr "Klausa mana yang jalan duluan"
+
+#. text
+msgid "You tell a taxi driver where you want to go before anything else, although that is the last place you get to see. A query starts with its destination, too. You write `SELECT` first, but Postgres evaluates it almost last. Step through Maya's query and watch the rows change shape."
+msgstr "Begitu naik taksi, yang pertama kamu sebutin ke sopirnya itu tujuan, padahal tempat itu baru kamu lihat paling akhir. Query juga dimulai dari tujuannya. `SELECT` kamu tulis paling awal, tapi Postgres baru ngerjainnya hampir paling akhir. Ikutin query Maya selangkah demi selangkah, dan perhatiin gimana baris-barisnya berubah bentuk."
+
+#. walkthrough: title
+msgid "Maya’s query, one clause at a time"
+msgstr "Query Maya, klausa demi klausa"
+
+#. walkthrough: step
+msgid "FROM"
+msgstr "FROM"
+
+#. walkthrough: note
+msgid "Start with every row of the table: 20 orders."
+msgstr "Mulai dari semua baris di tabel: 20 pesanan."
+
+#. walkthrough: step
+msgid "WHERE"
+msgstr "WHERE"
+
+#. walkthrough: note
+msgid "Drop single rows. There are no groups yet, so `WHERE sum(…)` is an error, and there are no aliases yet either."
+msgstr "Yang dibuang di sini baris satuan. Grupnya belum ada, jadi `WHERE sum(…)` bikin error, dan alias juga belum ada."
+
+#. walkthrough: step
+msgid "GROUP BY"
+msgstr "GROUP BY"
+
+#. walkthrough: note
+msgid "The fifteen rows that are left fall into four buckets. From here on, you can no longer get at the single rows."
+msgstr "Lima belas baris yang tersisa terbagi ke empat bucket. Mulai dari sini, baris satuannya udah nggak bisa kamu ambil lagi."
+
+#. walkthrough: step
+msgid "HAVING"
+msgstr "HAVING"
+
+#. walkthrough: note
+msgid "Drop whole buckets. This filter runs after the grouping, so it can use the totals."
+msgstr "Buang bucket utuh. Filter ini jalan setelah barisnya dikelompokin, jadi bisa pakai totalnya."
+
+#. walkthrough: step
+msgid "SELECT"
+msgstr "SELECT"
+
+#. walkthrough: note
+msgid "Compute the output columns. The name `collected` is created here, which is why `WHERE` and `HAVING` can't use it."
+msgstr "Hitung kolom-kolom hasilnya. Nama `collected` baru dibuat di sini, makanya `WHERE` dan `HAVING` nggak bisa pakai nama itu."
+
+#. walkthrough: step
+msgid "ORDER BY"
+msgstr "ORDER BY"
+
+#. walkthrough: note
+msgid "Sort the finished rows. By now `collected` exists, so you can sort by it. A `LIMIT` would run after this, as the very last step."
+msgstr "Urutin baris yang udah jadi. Sekarang `collected` udah ada, jadi kamu bisa ngurutin pakai kolom itu. Kalau ada `LIMIT`, jalannya setelah ini, sebagai langkah paling akhir."
+
+#. comparison: title
+msgid "Using an alias before it exists"
+msgstr "Pakai alias sebelum aliasnya ada"
+
+#. comparison: label
+msgid "Column does not exist"
+msgstr "Kolomnya nggak ada"
+
+#. comparison: label
+msgid "Filter on the real column"
+msgstr "Filter pakai kolom aslinya"
+
+#. comparison: why
+msgid "`WHERE` runs before `SELECT` has created the alias, and `HAVING` can't see it either. `ORDER BY` can, and Postgres also allows it in `GROUP BY`."
+msgstr "`WHERE` jalan sebelum `SELECT` bikin aliasnya, dan `HAVING` juga belum kenal alias itu. `ORDER BY` udah kenal, dan di `GROUP BY` pun Postgres ngebolehin alias."
+
+#. section title
+msgid "Money math"
+msgstr "Hitung-hitungan uang"
+
+#. text
+msgid "Three friends split a lunch of Rp 100.000. Each of them pays Rp 33.333, and one rupiah is left over. In code, a rupiah like that gets lost easily."
+msgstr "Tiga orang teman patungan makan siang Rp 100.000. Masing-masing bayar Rp 33.333, dan masih ada sisa satu rupiah. Di kode, satu rupiah kayak gitu gampang hilang."
+
+#. text
+msgid "Floating point can't hold 0.1 exactly, so small errors creep into your totals. That is why you store money as a whole number of the smallest unit you use. For rupiah, that is the amount without the dots. For dollars, it would be cents."
+msgstr "Floating point nggak bisa nyimpen 0.1 dengan persis, jadi selisih kecil-kecil nyusup ke totalmu. Makanya uang disimpan sebagai bilangan bulat, dalam satuan terkecil yang kamu pakai. Buat rupiah, itu nominalnya tanpa titik. Kalau dolar, berarti dalam sen."
+
+#. text
+msgid "The catch, if you come from JavaScript, is that dividing two integers in SQL gives you an **integer** back. `100000 / 3` is 33333, and Postgres doesn't mention the rupiah that is left."
+msgstr "Jebakannya kalau kamu biasa pakai JavaScript: di SQL, integer dibagi integer hasilnya **integer** juga. `100000 / 3` itu 33333, dan Postgres diam aja soal satu rupiah yang tersisa."
+
+#. example: title
+msgid "From Rp 62.500 to 62.5K"
+msgstr "Dari Rp 62.500 ke 62.5K"
+
+#. example: tab
+msgid "Integer ÷ integer"
+msgstr "Integer ÷ integer"
+
+#. example: question before the result
+msgid "A café menu would show Rp 62.500 as 62.5K, and JavaScript also gives you 62.5. What does Postgres say?"
+msgstr "Di menu kafe, Rp 62.500 biasa ditulis 62.5K, dan di JavaScript hasilnya juga 62.5. Kalau di Postgres, hasilnya berapa?"
+
+#. example: note under the result
+msgid "It says 62. Both sides are integers, so Postgres cuts off the fraction without telling you."
+msgstr "Hasilnya 62. Dua-duanya integer, jadi Postgres motong pecahannya tanpa bilang-bilang."
+
+#. example: tab
+msgid "Make one side numeric"
+msgstr "Satu sisi jadi numeric"
+
+#. example: note under the result
+msgid "With `1000.0` it becomes a `NUMERIC` division, which keeps the fraction. Use `round(x, 1)` when you show the number to somebody."
+msgstr "Karena ada `1000.0`, pembagiannya jadi `NUMERIC` dan pecahannya nggak hilang. Pakai `round(x, 1)` kalau angkanya mau kamu tampilin ke orang."
+
+#. example: tab
+msgid "Floats drift"
+msgstr "Float meleset"
+
+#. example: note under the result
+msgid "The same `0.30000000000000004` you know from the browser console. `NUMERIC` calculates in decimals, so it gets this right."
+msgstr "Ini `0.30000000000000004` yang udah kamu kenal dari console browser. `NUMERIC` ngitungnya dalam desimal, jadi hasilnya benar."
+
+#. snippet: title
+msgid "count(*) arrives as \"15\""
+msgstr "count(*) diterima sebagai \"15\""
+
+#. snippet: text
+msgid "`count()`, and `sum()` over integers, return `BIGINT`. The driver hands you those as strings, and `\"12\" + \"3\"` is `\"123\"`. Cast to `int` in SQL if you are sure the number stays small, or parse the row as soon as it arrives in your code."
+msgstr "`count()`, dan `sum()` dari integer, hasilnya `BIGINT`. Driver ngasih nilai itu ke kamu sebagai string, dan `\"12\" + \"3\"` itu `\"123\"`. Cast ke `int` di SQL kalau kamu yakin angkanya bakal tetap kecil, atau parse barisnya begitu sampai di kodemu."
+
+#. idea: title
+msgid "WHERE or HAVING?"
+msgstr "WHERE atau HAVING?"
+
+#. idea
+msgid "When you sort the receipts from a trip, you can throw out a stray one right away. Whose pile is above Rp 500.000, you only know after adding up. So a condition about one order goes in `WHERE`, and a condition about a total goes in `HAVING`. When both would work, use `WHERE`, because then Postgres has fewer rows to group."
+msgstr "Waktu misahin struk liburan, struk yang nyasar bisa langsung kamu buang. Tapi tumpukan siapa yang di atas Rp 500.000, itu baru ketahuan setelah ditotalin. Jadi syarat soal satu pesanan ditaruh di `WHERE`, dan syarat soal total ditaruh di `HAVING`. Kalau dua-duanya bisa, pakai `WHERE`, soalnya baris yang harus dikelompokin Postgres jadi lebih sedikit."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Three of the 20 orders are pending. How many rows does this return?"
+msgstr "Dari 20 pesanan, tiga masih pending. Query ini hasilnya berapa baris?"
+
+#. wrong answer
+msgid "One per customer"
+msgstr "Satu per pelanggan"
+
+#. hint after a wrong answer
+msgid "Which clause would sort the rows into buckets per customer? Is it there?"
+msgstr "Klausa mana yang bakal misahin baris ke bucket per pelanggan? Di sini ada nggak?"
+
+#. right answer
+msgid "One"
+msgstr "Satu"
+
+#. wrong answer
+msgid "Three"
+msgstr "Tiga"
+
+#. hint after a wrong answer
+msgid "Three rows pass the `WHERE`. What does `max()` do with a whole bucket of rows?"
+msgstr "Ada tiga baris yang lolos `WHERE`. Kalau dikasih satu bucket penuh baris, `max()` ngapain?"
+
+#. why the answer is right
+msgid "Without `GROUP BY`, all the rows that pass the `WHERE` go into one bucket, and `max()` gives you one row for it."
+msgstr "Tanpa `GROUP BY`, semua baris yang lolos `WHERE` masuk ke satu bucket, dan `max()` ngasih satu baris buat bucket itu."
+
+#. question
+msgid "`created_at` is not in the `GROUP BY`. Does Postgres accept this query?"
+msgstr "`created_at` nggak ada di `GROUP BY`. Postgres mau nerima query ini nggak?"
+
+#. right answer
+msgid "Yes, it returns one row per status"
+msgstr "Mau, hasilnya satu baris per status"
+
+#. wrong answer
+msgid "No, a query can have only one aggregate"
+msgstr "Nggak, satu query cuma boleh punya satu aggregate"
+
+#. hint after a wrong answer
+msgid "You have seen `count` and `sum` side by side. How many values does each of them give per bucket?"
+msgstr "Kamu udah lihat `count` dan `sum` dipakai bareng. Masing-masing ngasih berapa nilai per bucket?"
+
+#. wrong answer
+msgid "No, every column has to be in `GROUP BY`"
+msgstr "Nggak, semua kolom harus ada di `GROUP BY`"
+
+#. hint after a wrong answer
+msgid "That is only true for columns that stand on their own. What is wrapped around `created_at`?"
+msgstr "Itu cuma berlaku buat kolom yang berdiri sendiri. Di sini, `created_at` dibungkus apa?"
+
+#. why the answer is right
+msgid "A bucket has many dates but only one latest date. `max()` picks that one, so Postgres knows what to put into the row."
+msgstr "Satu bucket punya banyak tanggal, tapi tanggal terbarunya cuma satu. `max()` ngambil yang itu, jadi Postgres tahu apa yang harus ditaruh di barisnya."
+
+#. question
+msgid "Which roasteries collected more than Rp 500.000? Only `paid` and `shipped` orders count. Where do the two conditions go?"
+msgstr "Roastery mana aja yang uang masuknya lebih dari Rp 500.000? Yang dihitung cuma pesanan `paid` dan `shipped`. Dua syarat itu ditaruh di mana?"
+
+#. right answer
+msgid "The status in `WHERE`, the total in `HAVING`"
+msgstr "Status di `WHERE`, total di `HAVING`"
+
+#. wrong answer
+msgid "Both in `WHERE`"
+msgstr "Dua-duanya di `WHERE`"
+
+#. hint after a wrong answer
+msgid "When `WHERE` looks at an order, has anything been added up yet?"
+msgstr "Waktu `WHERE` ngecek satu pesanan, udah ada yang ditotalin belum?"
+
+#. wrong answer
+msgid "Both in `HAVING`"
+msgstr "Dua-duanya di `HAVING`"
+
+#. hint after a wrong answer
+msgid "After the grouping, can you still see the status of a single order?"
+msgstr "Setelah barisnya dikelompokin, status satu pesanan masih kelihatan nggak?"
+
+#. why the answer is right
+msgid "The status belongs to a single order, so you can filter by it before you group. The total only exists after the grouping, so it goes into `HAVING`."
+msgstr "Status itu milik satu pesanan, jadi bisa kamu filter sebelum barisnya dikelompokin. Totalnya baru ada setelah dikelompokin, jadi tempatnya di `HAVING`."
+
+#. question
+msgid "Postgres says that the column `rupiah` does not exist. Why not?"
+msgstr "Kata Postgres, kolom `rupiah` nggak ada. Kenapa?"
+
+#. wrong answer
+msgid "`HAVING` only works together with `count(*)`"
+msgstr "`HAVING` cuma bisa dipakai bareng `count(*)`"
+
+#. hint after a wrong answer
+msgid "`HAVING sum(total_idr) > 500000` works. What is different when you write only the name?"
+msgstr "`HAVING sum(total_idr) > 500000` bisa jalan. Apa bedanya kalau yang kamu tulis cuma namanya?"
+
+#. right answer
+msgid "`SELECT` gives it that name after `HAVING` has run"
+msgstr "`SELECT` baru ngasih nama itu setelah `HAVING` jalan"
+
+#. wrong answer
+msgid "The name needs double quotes"
+msgstr "Namanya harus pakai kutip dua"
+
+#. hint after a wrong answer
+msgid "The name itself is fine, and `ORDER BY rupiah` would work. What sets `ORDER BY` apart from `HAVING`?"
+msgstr "Namanya sendiri nggak masalah, dan `ORDER BY rupiah` bakal jalan. Apa yang bikin `ORDER BY` beda dari `HAVING`?"
+
+#. why the answer is right
+msgid "Postgres evaluates `SELECT` almost last, and that is where the name is created. Repeat the sum in the condition: `HAVING sum(total_idr) > 500000`."
+msgstr "Postgres ngerjain `SELECT` hampir paling akhir, dan baru di situ namanya dibuat. Di syaratnya, tulis lagi totalnya: `HAVING sum(total_idr) > 500000`."
+
+#. question
+msgid "3 of 20 orders are pending, which is 15%. What does this query say?"
+msgstr "3 dari 20 pesanan masih pending, berarti 15%. Kalau pakai query ini, hasilnya berapa?"
+
+#. wrong answer
+msgid "0.15"
+msgstr "0.15"
+
+#. hint after a wrong answer
+msgid "Can the division of two integers give you a fraction in Postgres?"
+msgstr "Di Postgres, integer dibagi integer hasilnya bisa pecahan nggak?"
+
+#. wrong answer
+msgid "15"
+msgstr "15"
+
+#. hint after a wrong answer
+msgid "Work it out from left to right. What is `3 / 20` when both numbers are integers?"
+msgstr "Hitung dari kiri ke kanan. `3 / 20` itu berapa kalau dua-duanya integer?"
+
+#. right answer
+msgid "0"
+msgstr "0"
+
+#. why the answer is right
+msgid "`3 / 20` is cut off to 0, and 0 times 100 stays 0. Start with a decimal number and you get 15: `100.0 * 3 / 20`."
+msgstr "`3 / 20` dipotong jadi 0, dan 0 kali 100 tetap 0. Kalau mulai dengan angka desimal, hasilnya 15: `100.0 * 3 / 20`."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "Maya is planning a page that lists the roasteries. For each roastery, return its `roastery_id`, how many products it has, its lowest price and its highest price. It is all in `products`. You write the whole query."
+msgstr "Maya mau bikin halaman yang isinya daftar roastery. Buat tiap roastery, tampilin `roastery_id`, jumlah produknya, harga termurahnya, dan harga termahalnya. Semuanya ada di `products`. Seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "One row per roastery means `GROUP BY roastery_id`."
+msgstr "Satu baris per roastery berarti `GROUP BY roastery_id`."
+
+#. drill: hint
+msgid "`min()` and `max()` work like `sum()`: they turn a group into one value."
+msgstr "`min()` dan `max()` cara kerjanya kayak `sum()`: satu grup diubah jadi satu nilai."
+
+#. drill: after it is solved
+msgid "Every column in this `SELECT` is either in `GROUP BY` or inside an aggregate, which is what Postgres asks for. There is one exception to the rule, and you will meet it in {ep:joins}."
+msgstr "Semua kolom di `SELECT` ini ada di `GROUP BY` atau di dalam aggregate, dan itu memang yang diminta Postgres. Aturan ini punya satu pengecualian, dan kamu bakal ketemu di {ep:joins}."
+
+#. drill: what the hidden dataset adds
+msgid "It has one more roastery and a few more products."
+msgstr "Di situ ada satu roastery lagi dan beberapa produk tambahan."
+
+#. drill: task
+msgid "Ayu wants customers with **three or more** collected orders (`paid` or `shipped`). Return `customer_id`, the number of orders, and the total in thousands of rupiah, so that 92500 becomes 92.5. Biggest spender first."
+msgstr "Ayu nyari pelanggan dengan **tiga pesanan atau lebih** yang uangnya udah masuk (`paid` atau `shipped`). Tampilin `customer_id`, jumlah pesanannya, dan totalnya dalam ribuan rupiah, jadi 92500 ditulis 92.5. Urutin dari yang belanjanya paling banyak."
+
+#. drill: hint
+msgid "Filter the statuses first, then group by customer."
+msgstr "Filter statusnya dulu, baru kelompokin per pelanggan."
+
+#. drill: hint
+msgid "\"Three or more orders\" is a condition on the group: `HAVING count(*) >= 3`."
+msgstr "\"Tiga pesanan atau lebih\" itu syarat buat grupnya: `HAVING count(*) >= 3`."
+
+#. drill: hint
+msgid "Divide by `1000.0`, not `1000`."
+msgstr "Baginya pakai `1000.0`, jangan `1000`."
+
+#. drill: after it is solved
+msgid "The status describes one order, so you filter it in `WHERE`. The number of orders describes the whole group, so that condition goes in `HAVING`."
+msgstr "Status itu soal satu pesanan, jadi kamu filter di `WHERE`. Jumlah pesanan itu soal satu grup utuh, jadi syaratnya ditaruh di `HAVING`."
+
+#. drill: what the hidden dataset adds
+msgid "A third customer qualifies there, and some totals are not whole thousands."
+msgstr "Di situ ada pelanggan ketiga yang masuk syarat, dan beberapa totalnya bukan kelipatan seribu."
+
+#. link to the documentation
+msgid "Aggregate functions"
+msgstr "Fungsi aggregate"
+
+#. link to the documentation
+msgid "GROUP BY and HAVING"
+msgstr "GROUP BY dan HAVING"
+
+#. link to the documentation
+msgid "Numeric types"
+msgstr "Tipe data angka"
+
+#. episode: goal
+msgid "Total rows per group"
+msgstr "Totalin baris per grup"
+
+#. episode: goal
+msgid "Know which clause runs when"
+msgstr "Tahu urutan jalannya klausa"
+
+#. episode: goal
+msgid "Do money math without surprises"
+msgstr "Hitung uang tanpa kejutan"

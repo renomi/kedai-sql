@@ -1,0 +1,90 @@
+/* Scroll-driven edge fade widths indicating horizontal overflow at the start and end. */
+@property --fade-start {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@layer components {
+  .scroller {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    border-radius: 0.5rem;
+  }
+
+  /* Fade overflowing horizontal edges; each fade clears once scrolled to that end. */
+  @supports (animation-timeline: scroll()) {
+    .fade-edges {
+      --fade: 2.75rem;
+      mask:
+        linear-gradient(#000, #000) no-clip subtract,
+        linear-gradient(to right, #000, transparent) 0 0 / var(--fade-start) 100% no-repeat padding-box,
+        linear-gradient(to left, #000, transparent) 100% 0 / var(--fade-end) 100% no-repeat padding-box;
+      /* An explicit duration is required even for scroll-driven timelines; without one, the build emits `0s` and the
+         fades never move. */
+      animation:
+        fade-start 1s linear both,
+        fade-end 1s linear both;
+      animation-timeline: scroll(self inline);
+      animation-range:
+        0 var(--fade),
+        calc(100% - var(--fade)) 100%;
+    }
+  }
+
+  @keyframes fade-start {
+    to {
+      --fade-start: var(--fade);
+    }
+  }
+
+  @keyframes fade-end {
+    from {
+      --fade-end: var(--fade);
+    }
+  }
+
+  /* Read-only code block container. */
+  .code {
+    background: var(--code-paper);
+    border: 1px solid var(--hair);
+    border-radius: 0.55rem;
+
+    & pre {
+      width: max-content;
+      min-width: 100%;
+      padding: 0.85rem 1rem;
+      font-size: var(--code);
+      line-height: 1.6;
+
+      @media (max-width: 40rem) {
+        padding-inline: 0.75rem;
+      }
+    }
+  }
+
+  /* Disable edge fades and wrap long lines for print. */
+  @media print {
+    .fade-edges {
+      mask: none;
+      animation: none;
+    }
+
+    .code {
+      break-inside: avoid;
+    }
+
+    .code pre {
+      width: auto;
+      white-space: pre-wrap;
+    }
+  }
+}

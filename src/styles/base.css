@@ -1,0 +1,196 @@
+/* Disable code ligatures (`<>`, `>=`, `->>`) so beginners don't hunt for nonexistent keys; isolated in a top layer because
+   every `font` shorthand resets `font-variant-ligatures`. */
+@layer letters {
+  *,
+  ::before,
+  ::after {
+    font-variant-ligatures: no-contextual;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--top) + 1.25rem);
+    scrollbar-color: var(--soft) transparent;
+    scrollbar-gutter: stable;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    /* Ensures dialog backdrops span the full page in Safari on iOS 26. */
+    position: relative;
+    min-height: 100dvh;
+    background: var(--paper) radial-gradient(var(--dots) 1px, transparent 1.4px) 0 0 / 1.375rem 1.375rem;
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--sans);
+    /* Break words only when they exceed the line width (e.g. at very large font sizes). */
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--hand);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: 0.003em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    /* Cap at `14vw` so titles don't overflow for readers with larger base font settings. */
+    font-size: clamp(min(2.25rem, 14vw), 1.6rem + 2.6vw, min(3.5rem, 14vw));
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--sky);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  code,
+  pre,
+  textarea {
+    font-family: var(--mono);
+    tab-size: 2;
+  }
+
+  :not(pre) > code {
+    padding: 0.08em 0.32em;
+    background: var(--well);
+    border: 1px solid var(--hair);
+    border-radius: 0.3rem;
+    font-size: 0.86em;
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+  }
+
+  button {
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sky);
+    outline-offset: 2px;
+    border-radius: 0.3rem;
+  }
+
+  /* Suppress focus rings on targets focused programmatically after link navigation; keep rings for Tab navigation. */
+  :is(h1, h2, li, section, article, legend, div)[tabindex='-1']:focus {
+    outline: none;
+  }
+
+  ::selection {
+    background: var(--crema-tint);
+    color: var(--ink);
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 0.18s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  /* Running prose typography and list spacing. */
+  .prose {
+    max-width: 41rem;
+
+    & > * + * {
+      margin-block-start: 1rem;
+    }
+
+    & :is(ul, ol) {
+      padding-inline-start: 1.4em;
+    }
+
+    & ul {
+      list-style: disc;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li + li {
+      margin-block-start: 0.35em;
+    }
+
+    & li::marker {
+      color: var(--soft);
+    }
+  }
+
+  .lead {
+    max-width: 40rem;
+    color: var(--soft);
+    font-size: 1.1875rem;
+  }
+}
+
+@media print {
+  @layer base {
+    /* Print dark ink on white paper regardless of screen theme. */
+    :root,
+    :root[data-theme] {
+      color-scheme: light;
+    }
+
+    body {
+      background: none;
+      font-size: 10.5pt;
+    }
+
+    /* Draw complete borders on both halves when a box splits across printed pages. */
+    main * {
+      box-decoration-break: clone;
+    }
+
+    /* Keep each paragraph and list item intact across page breaks; Chrome ignores `widows` on short paragraphs. */
+    :is(p, li) {
+      break-inside: avoid;
+    }
+
+    h2 {
+      break-after: avoid;
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@layer theme, base, components, utilities, letters;
+
+/* Dims the rest of the plan while a note is active; `data-shows` selects which marked line stays opaque, counted from the top. */
+@layer components {
+  .plan-lines pre > span {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.15s;
+    }
+  }
+
+  .plan-lines[data-shows] pre > span {
+    opacity: 0.6;
+  }
+
+  .plan-lines[data-shows='1'] pre > :nth-child(1 of :has(> b)),
+  .plan-lines[data-shows='2'] pre > :nth-child(2 of :has(> b)),
+  .plan-lines[data-shows='3'] pre > :nth-child(3 of :has(> b)),
+  .plan-lines[data-shows='4'] pre > :nth-child(4 of :has(> b)),
+  .plan-lines[data-shows='5'] pre > :nth-child(5 of :has(> b)),
+  .plan-lines[data-shows='6'] pre > :nth-child(6 of :has(> b)) {
+    opacity: 1;
+  }
+}

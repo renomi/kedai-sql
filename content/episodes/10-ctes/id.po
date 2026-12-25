@@ -1,0 +1,440 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Readable queries: CTEs, DISTINCT ON and recursion"
+msgstr "Query yang enak dibaca: CTE, DISTINCT ON, dan rekursi"
+
+#. episode: the question it answers
+msgid "How do I keep a long query readable?"
+msgstr "Gimana caranya query yang panjang tetap enak dibaca?"
+
+#. drill: title
+msgid "Latest sale per roastery"
+msgstr "Penjualan terbaru per roastery"
+
+#. drill: title
+msgid "Who invited Lukman?"
+msgstr "Siapa yang ngajak Lukman?"
+
+#. message: channel and time
+msgid "Code review · Wednesday, 3:20 PM"
+msgstr "Code review · Rabu, 15.20"
+
+#. message from bima
+msgid "Hi, I'm Bima, and I started here this morning. Your query for Maya gives the right numbers, but I had to read it from the inside out, because every step sits inside another one. Could you give each step a name? In SQL, that's a CTE. And for \"the latest order of each customer\", Postgres has `DISTINCT ON`."
+msgstr "Hai, aku Bima, baru mulai kerja di sini tadi pagi. Angka dari query-mu buat Maya udah benar, tapi aku harus bacanya dari dalam ke luar, soalnya tiap langkah ada di dalam langkah yang lain. Bisa nggak tiap langkahnya kamu kasih nama? Di SQL, itu namanya CTE. Terus buat \"pesanan terbaru tiap pelanggan\", Postgres punya `DISTINCT ON`."
+
+#. section title
+msgid "Give every step a name"
+msgstr "Kasih nama ke tiap langkah"
+
+#. text
+msgid "In the manual of a flat-pack desk, step 1 builds a drawer. Step 2 can then say \"slide in the drawer\", and you know what it means."
+msgstr "Di buku panduan meja rakitan, langkah 1 bikin laci. Langkah 2 tinggal bilang \"masukin lacinya\", dan kamu langsung tahu maksudnya."
+
+#. text
+msgid "A query can work in steps, too. The result of a `SELECT` is a table, so another `SELECT` can read from it. A [[CTE]] gives the first one a name. The query then reads from top to bottom, like `const` lines in a function."
+msgstr "Query juga bisa kerja per langkah. Hasil `SELECT` itu tabel, jadi `SELECT` lain bisa baca dari situ. [[CTE]] ngasih nama ke `SELECT` yang pertama. Query-nya jadi bisa dibaca dari atas ke bawah, kayak baris-baris `const` di dalam fungsi."
+
+#. comparison: title
+msgid "The same query, inside-out and top-down"
+msgstr "Query yang sama, dari dalam ke luar dan dari atas ke bawah"
+
+#. comparison: label
+msgid "Read from the middle"
+msgstr "Dibaca dari tengah"
+
+#. comparison: label
+msgid "Read from the top"
+msgstr "Dibaca dari atas"
+
+#. comparison: why
+msgid "Both return the same rows, and Postgres plans both the same way. It folds a CTE that is used once into the main query, so the readable version isn't slower. A CTE that is used twice is computed once and kept, unless you write `NOT MATERIALIZED`."
+msgstr "Dua-duanya ngasih baris yang sama, dan Postgres bikin plan yang sama. CTE yang cuma dipakai sekali digabungin Postgres ke query utamanya, jadi versi yang enak dibaca ini nggak lebih lambat. CTE yang dipakai dua kali dihitung sekali dan hasilnya disimpan, kecuali kamu tulis `NOT MATERIALIZED`."
+
+#. section title
+msgid "DISTINCT ON: one row per group"
+msgstr "DISTINCT ON: satu baris per grup"
+
+#. text
+msgid "From a stack of old magazines, you want to keep only the latest issue of each. So you sort them by title, with the newest issue first, and take the first one of every title."
+msgstr "Dari setumpuk majalah lama, kamu cuma mau nyimpen edisi terbaru dari tiap majalah. Jadi kamu urutin menurut judul, dengan edisi terbaru paling depan, terus ambil yang pertama dari tiap judul."
+
+#. text
+msgid "In {ep:windows}, you needed a numbered window to get the latest order of each customer. When you want exactly one row per group, Postgres has a shorter way, and it works like the magazines: sort the rows, then keep the first of each group."
+msgstr "Di {ep:windows}, kamu butuh window yang dikasih nomor buat dapat pesanan terbaru tiap pelanggan. Kalau kamu mau persis satu baris per grup, Postgres punya cara yang lebih singkat, dan cara kerjanya kayak majalah tadi: urutin barisnya, terus ambil yang pertama dari tiap grup."
+
+#. example: title
+msgid "Latest order per customer"
+msgstr "Pesanan terbaru per pelanggan"
+
+#. example: tab
+msgid "DISTINCT ON"
+msgstr "DISTINCT ON"
+
+#. example: note under the result
+msgid "The sort decides which row is \"first\", so `created_at DESC` keeps the newest."
+msgstr "Urutannya yang nentuin baris mana yang \"pertama\", jadi dengan `created_at DESC`, yang diambil itu yang terbaru."
+
+#. example: tab
+msgid "Wrong sort"
+msgstr "Urutan yang salah"
+
+#. example: note under the result
+msgid "The sort has to start with the `DISTINCT ON` columns. If you want the final list in a different order, wrap the query in a CTE and sort outside."
+msgstr "Urutannya harus dimulai dari kolom `DISTINCT ON`. Kalau daftar akhirnya mau kamu urutin dengan cara lain, bungkus query-nya dalam CTE dan urutin di luar."
+
+#. example: tab
+msgid "Sorted by date"
+msgstr "Urut tanggal"
+
+#. example: note under the result
+msgid "The CTE picks the rows, and the query below it sorts them."
+msgstr "CTE-nya milih baris, dan query di bawahnya ngurutin."
+
+#. section title
+msgid "Stack results on top of each other"
+msgstr "Tumpuk hasil atas-bawah"
+
+#. text
+msgid "You give a party with a friend, and each of you has a guest list. You can put the two together, look for the names on both, or see whom only you invited. Set operators answer questions like these about two results. A join puts tables side by side, and set operators put them on top of each other, so both queries need the same number of columns with matching types."
+msgstr "Kamu bikin pesta bareng teman, dan masing-masing punya daftar tamu. Dua daftar itu bisa kamu gabungin, bisa kamu cari nama yang ada di dua-duanya, atau kamu cek siapa yang cuma ada di daftarmu. Set operator ngejawab pertanyaan kayak gitu soal dua hasil query. Join naruh tabel berdampingan, sedangkan set operator numpuk hasilnya atas-bawah, jadi kedua query harus punya jumlah kolom yang sama dengan tipe yang cocok."
+
+#. example: title
+msgid "Two lists of customers"
+msgstr "Dua daftar pelanggan"
+
+#. example: tab
+msgid "UNION ALL"
+msgstr "UNION ALL"
+
+#. example: note under the result
+msgid "Everything from both lists, duplicates included, so Dimas (102) shows up twice. In JavaScript you would write `[...a, ...b]`."
+msgstr "Semua isi dari dua daftar itu, termasuk duplikatnya, jadi Dimas (102) muncul dua kali. Di JavaScript, kamu bakal nulis `[...a, ...b]`."
+
+#. example: tab
+msgid "UNION"
+msgstr "UNION"
+
+#. example: note under the result
+msgid "Removes duplicates, and for that Postgres has to sort or hash everything. If you don't need it, write `UNION ALL`."
+msgstr "Duplikatnya dibuang, dan buat itu Postgres harus ngurutin atau nge-hash semuanya. Kalau nggak perlu buang duplikat, tulis `UNION ALL`."
+
+#. example: tab
+msgid "INTERSECT"
+msgstr "INTERSECT"
+
+#. example: note under the result
+msgid "In both lists: a customer who got a refund *and* unsubscribed. Somebody should call Dimas."
+msgstr "Yang ada di dua daftar: pelanggan yang dapat refund *dan* unsubscribe. Harus ada yang nelepon Dimas."
+
+#. example: tab
+msgid "EXCEPT"
+msgstr "EXCEPT"
+
+#. example: note under the result
+msgid "Customers in the first list who are missing from the second. Set operators treat two `NULL`s as equal, so you don't run into the `NOT IN` problem here."
+msgstr "Pelanggan di daftar pertama yang nggak ada di daftar kedua. Set operator nganggap dua `NULL` itu sama, jadi kamu nggak ketemu masalah `NOT IN` di sini."
+
+#. section title
+msgid "Walk a tree with WITH RECURSIVE"
+msgstr "Telusurin tree pakai WITH RECURSIVE"
+
+#. text
+msgid "To draw a family tree, you write down one person, then their children, then the children of those, and you stop when a generation has none."
+msgstr "Kalau mau gambar pohon keluarga, kamu tulis satu orang, terus anak-anaknya, terus cucu-cucunya, dan kamu berhenti kalau satu generasi nggak punya anak lagi."
+
+#. text
+msgid "Who joined because of Nadia, directly or through a friend of a friend? That is a tree as well, and you can't know in advance how many joins it takes. A recursive CTE starts with one row and keeps adding the next level until a round finds nothing new."
+msgstr "Siapa aja yang gabung gara-gara Nadia, langsung atau lewat temannya teman? Itu juga bentuknya pohon, atau *tree*, dan kamu nggak bisa tahu dari awal bakal butuh berapa join. CTE rekursif mulai dari satu baris, dan terus nambahin level berikutnya sampai ada putaran yang nggak nemu apa-apa lagi."
+
+#. walkthrough: title
+msgid "Nadia’s friends, round by round"
+msgstr "Teman-teman Nadia, putaran demi putaran"
+
+#. walkthrough: step
+msgid "Start"
+msgstr "Mulai"
+
+#. walkthrough: note
+msgid "Nadia is where the tree begins."
+msgstr "Tree-nya mulai dari Nadia."
+
+#. walkthrough: step
+msgid "One level down"
+msgstr "Turun satu level"
+
+#. walkthrough: note
+msgid "Give that row a name, so that the next query can look for everybody Nadia has referred. For their friends, you would have to write the same join again, and again for the friends of those."
+msgstr "Kasih nama ke baris itu, supaya query berikutnya bisa nyari semua orang yang diajak Nadia. Buat teman-teman mereka, kamu harus nulis ulang join yang sama, terus nulis ulang lagi buat teman dari teman-teman itu."
+
+#. walkthrough: step
+msgid "RECURSIVE"
+msgstr "RECURSIVE"
+
+#. walkthrough: note
+msgid "Move the join into the CTE, and `tree` reads from itself. Postgres repeats the part below `UNION ALL`, and every round starts from the rows that the round before has found. The last `WHERE` stops it after one round, so that you can watch."
+msgstr "Pindahin join-nya ke dalam CTE, dan `tree` jadi baca dari dirinya sendiri. Postgres ngulang bagian di bawah `UNION ALL`, dan tiap putaran mulai dari baris-baris yang ditemuin di putaran sebelumnya. `WHERE` yang terakhir ngehentiin query-nya setelah satu putaran, supaya kamu bisa ngikutin."
+
+#. walkthrough: step
+msgid "Round 2"
+msgstr "Putaran 2"
+
+#. walkthrough: note
+msgid "The second round looks for friends of 102 and 103. It finds two new customers, both referred by Dimas (102)."
+msgstr "Putaran kedua nyari teman dari 102 dan 103. Ketemu dua pelanggan baru, dua-duanya diajak Dimas (102)."
+
+#. walkthrough: step
+msgid "Let it run"
+msgstr "Biarin jalan"
+
+#. walkthrough: note
+msgid "Without the limit, a third round finds Lukman (106). He hasn’t referred anybody, so the next round comes back empty, and that is the end."
+msgstr "Tanpa batas itu, putaran ketiga nemu Lukman (106). Dia belum ngajak siapa-siapa, jadi putaran berikutnya kosong, dan selesai sampai di situ."
+
+#. example: title
+msgid "The referral tree"
+msgstr "Tree referral"
+
+#. example: tab
+msgid "Nadia’s tree"
+msgstr "Tree dari Nadia"
+
+#. example: note under the result
+msgid "Categories, comment threads and folders work the same way."
+msgstr "Kategori, thread komentar, dan folder cara kerjanya sama."
+
+#. example: tab
+msgid "Guard against loops"
+msgstr "Jaga-jaga dari loop"
+
+#. example: note under the result
+msgid "If bad data points back to the start, the query would never end. `CYCLE` marks the repeated row and stops there."
+msgstr "Kalau ada data salah yang nunjuk balik ke awal, query-nya nggak bakal pernah selesai. `CYCLE` nandain baris yang terulang dan berhenti di situ."
+
+#. idea: title
+msgid "How much goes into one CTE"
+msgstr "Seberapa banyak isi satu CTE"
+
+#. idea
+msgid "Try to describe the step in one short sentence. If you need an \"and then\", it is probably two steps. To see what a step returns, change the last line to `SELECT * FROM that_step`."
+msgstr "Coba jelasin langkahnya dalam satu kalimat pendek. Kalau kamu butuh kata \"habis itu\", kemungkinan besar itu dua langkah. Buat lihat hasil dari satu langkah, ganti baris terakhirnya jadi `SELECT * FROM that_step`."
+
+#. snippet: title
+msgid "The same on a JavaScript Set"
+msgstr "Hal yang sama dengan Set di JavaScript"
+
+#. snippet: text
+msgid "`Set` now has the methods `union`, `intersection` and `difference`, which match `UNION`, `INTERSECT` and `EXCEPT`."
+msgstr "`Set` sekarang punya method `union`, `intersection`, dan `difference`, yang setara dengan `UNION`, `INTERSECT`, dan `EXCEPT`."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "In a code review, somebody says that your CTEs make the query slower. Each of them is used once. Are they right?"
+msgstr "Waktu code review, ada yang bilang CTE-mu bikin query-nya lebih lambat. Tiap CTE cuma dipakai sekali. Dia benar nggak?"
+
+#. wrong answer
+msgid "Yes, because each result is stored first"
+msgstr "Benar, karena tiap hasilnya disimpan dulu"
+
+#. hint after a wrong answer
+msgid "When would it pay off to store a result: when it is read once, or more often?"
+msgstr "Kapan nyimpen hasil itu ada untungnya: kalau dibaca sekali, atau lebih sering?"
+
+#. wrong answer
+msgid "No, because stored results make it faster"
+msgstr "Nggak, karena hasil yang disimpan bikin query-nya lebih cepat"
+
+#. hint after a wrong answer
+msgid "A stored result only helps when it is read again. How often is each of these read?"
+msgstr "Hasil yang disimpan cuma ngebantu kalau dibaca lagi. Di sini, masing-masing dibaca berapa kali?"
+
+#. right answer
+msgid "No, because Postgres folds them into the query"
+msgstr "Nggak, karena Postgres ngegabungin CTE-nya ke query utama"
+
+#. why the answer is right
+msgid "Postgres plans a CTE that is used once just like the nested version. If you use one twice, it computes the CTE once and keeps the result."
+msgstr "Postgres bikin plan buat CTE yang dipakai sekali persis kayak versi nested-nya. Kalau satu CTE kamu pakai dua kali, Postgres ngitungnya sekali dan nyimpen hasilnya."
+
+#. question
+msgid "Which order does this return for each customer?"
+msgstr "Buat tiap pelanggan, query ini ngasih pesanan yang mana?"
+
+#. right answer
+msgid "The oldest one"
+msgstr "Yang paling lama"
+
+#. wrong answer
+msgid "Any one of them"
+msgstr "Salah satu, yang mana aja"
+
+#. hint after a wrong answer
+msgid "That is what you get without an `ORDER BY`. What does the second sort column decide here?"
+msgstr "Itu yang kamu dapat kalau nggak ada `ORDER BY`. Di sini, kolom kedua di urutannya nentuin apa?"
+
+#. wrong answer
+msgid "The latest one"
+msgstr "Yang paling baru"
+
+#. hint after a wrong answer
+msgid "Postgres keeps the first row of each group. With this sort, which order comes first?"
+msgstr "Postgres ngambil baris pertama dari tiap grup. Dengan urutan ini, pesanan mana yang paling depan?"
+
+#. why the answer is right
+msgid "The dates go up, so the oldest order comes first in each group, and that is the one Postgres keeps. Add `DESC` after `created_at` to get the latest."
+msgstr "Tanggalnya naik, jadi di tiap grup pesanan yang paling lama ada paling depan, dan itu yang diambil Postgres. Tambahin `DESC` setelah `created_at` buat dapat yang terbaru."
+
+#. question
+msgid "One list has 3 customers, the other has 4, and 2 customers are on both. How many rows do `UNION ALL` and `UNION` return?"
+msgstr "Satu daftar isinya 3 pelanggan, yang satunya 4, dan 2 pelanggan ada di dua-duanya. `UNION ALL` dan `UNION` hasilnya berapa baris?"
+
+#. wrong answer
+msgid "5 and 7"
+msgstr "5 dan 7"
+
+#. hint after a wrong answer
+msgid "Which of the two does extra work to find duplicates?"
+msgstr "Mana dari keduanya yang kerja ekstra buat nyari duplikat?"
+
+#. right answer
+msgid "7 and 5"
+msgstr "7 dan 5"
+
+#. wrong answer
+msgid "7 and 2"
+msgstr "7 dan 2"
+
+#. hint after a wrong answer
+msgid "The customers on both lists are what `INTERSECT` returns. What does `UNION` leave out?"
+msgstr "Pelanggan yang ada di dua daftar itu hasil `INTERSECT`. Kalau `UNION`, apa yang dibuang?"
+
+#. why the answer is right
+msgid "`UNION ALL` puts one list below the other, so 3 + 4 = 7. `UNION` keeps the two shared customers only once, which leaves 5."
+msgstr "`UNION ALL` naruh satu daftar di bawah daftar lainnya, jadi 3 + 4 = 7. Di `UNION`, dua pelanggan yang sama itu cuma muncul sekali, jadi tinggal 5."
+
+#. question
+msgid "The opt-out list has three entries: Dimas, Lukman and a guest whose `customer_id` is `NULL`. Dimas and Lukman have both ordered. What comes back?"
+msgstr "Daftar opt-out punya tiga entri: Dimas, Lukman, dan seorang tamu dengan `customer_id` yang isinya `NULL`. Dimas dan Lukman udah pernah pesan. Hasilnya apa?"
+
+#. wrong answer
+msgid "Three rows, the whole list"
+msgstr "Tiga baris, seluruh daftarnya"
+
+#. hint after a wrong answer
+msgid "What does `EXCEPT` do with a customer who is on both lists?"
+msgstr "Kalau ada pelanggan di dua daftar sekaligus, `EXCEPT` ngapain?"
+
+#. right answer
+msgid "One row, the guest"
+msgstr "Satu baris, si tamu"
+
+#. wrong answer
+msgid "No rows, because of the `NULL`"
+msgstr "Nol baris, gara-gara `NULL`"
+
+#. hint after a wrong answer
+msgid "`NOT IN` would do that. How do set operators compare a `NULL` with the other list?"
+msgstr "Kalau `NOT IN`, memang begitu. Gimana cara set operator ngebandingin `NULL` dengan daftar satunya?"
+
+#. why the answer is right
+msgid "`EXCEPT` removes the two who have ordered. There is no `NULL` in `orders`, so the guest stays. With `NOT IN`, that `NULL` would have made trouble."
+msgstr "`EXCEPT` ngebuang dua orang yang udah pernah pesan. Di `orders` nggak ada `NULL`, jadi si tamu tetap ada. Kalau pakai `NOT IN`, `NULL` itu bakal bikin masalah."
+
+#. question
+msgid "What makes the recursive query for the referral tree stop?"
+msgstr "Apa yang bikin query rekursif buat tree referral ini berhenti?"
+
+#. wrong answer
+msgid "The `depth` column, when it reaches the last level"
+msgstr "Kolom `depth`, begitu sampai di level terakhir"
+
+#. hint after a wrong answer
+msgid "`depth` is only a number that the query counts up. Does anything compare it with a limit?"
+msgstr "`depth` cuma angka yang dinaikin terus di tiap putaran. Ada nggak yang ngebandingin angka itu dengan batas tertentu?"
+
+#. right answer
+msgid "A round that finds no new rows"
+msgstr "Putaran yang nggak nemu baris baru"
+
+#. wrong answer
+msgid "Postgres, after a fixed number of rounds"
+msgstr "Postgres, setelah jumlah putaran tertentu"
+
+#. hint after a wrong answer
+msgid "There is no such limit. So what could happen if the data points back to the start?"
+msgstr "Batas kayak gitu nggak ada. Jadi bakal gimana kalau datanya nunjuk balik ke awal?"
+
+#. why the answer is right
+msgid "Each round looks for people who were invited by the ones from the round before. When it finds nobody, the query is done. If the data goes round in a circle, it always finds somebody, and you need `CYCLE` to stop it."
+msgstr "Tiap putaran nyari siapa yang diajak orang dari putaran sebelumnya. Kalau nggak ketemu siapa-siapa, query-nya selesai. Kalau datanya muter balik ke awal, selalu ada yang ketemu, dan kamu butuh `CYCLE` buat ngehentiinnya."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "For each roastery, return its `name`, the `id` of its latest collected order (`paid` or `shipped`) and that order's `total_idr`. Newest sale first. On equal times, the higher id is newer."
+msgstr "Buat tiap roastery, tampilin `name`, `id` dari pesanan terbarunya yang uangnya udah masuk (`paid` atau `shipped`), dan `total_idr` pesanan itu. Urutin dari penjualan terbaru. Kalau waktunya sama, id yang lebih besar itu yang lebih baru."
+
+#. drill: hint
+msgid "First pick the row per roastery in a CTE, then join and sort."
+msgstr "Pilih dulu barisnya per roastery di dalam CTE, baru join dan urutin."
+
+#. drill: hint
+msgid "Inside the CTE: `ORDER BY roastery_id, created_at DESC, id DESC`."
+msgstr "Di dalam CTE: `ORDER BY roastery_id, created_at DESC, id DESC`."
+
+#. drill: after it is solved
+msgid "You needed one sort to choose the row and another one for the final list. That is the usual reason to put `DISTINCT ON` in its own step."
+msgstr "Kamu butuh satu urutan buat milih barisnya dan satu lagi buat daftar akhirnya. Biasanya itu alasannya `DISTINCT ON` ditaruh di langkah tersendiri."
+
+#. drill: what the hidden dataset adds
+msgid "The order ids there no longer follow the dates."
+msgstr "Di situ id pesanannya udah nggak ngikutin urutan tanggal."
+
+#. drill: task
+msgid "Go the other way: start from Lukman (`106`) and walk **up** to the first person in the chain. Return `handle` and `steps` (Lukman is step 0)."
+msgstr "Sekarang arah sebaliknya: mulai dari Lukman (`106`) dan telusurin **ke atas** sampai orang pertama di rantainya. Tampilin `handle` dan `steps` (Lukman itu langkah 0)."
+
+#. drill: hint
+msgid "Each step up joins `customers.id` to the `referred_by` of the previous row."
+msgstr "Tiap langkah ke atas nge-join `customers.id` dengan `referred_by` dari baris sebelumnya."
+
+#. drill: hint
+msgid "Carry `referred_by` along in the CTE, so that the next round can use it."
+msgstr "Bawa terus `referred_by` di dalam CTE, supaya putaran berikutnya bisa pakai."
+
+#. drill: after it is solved
+msgid "Going down the tree, you join on `c.referred_by = tree.id`. Going up, you swap the two sides, and the rest of the query stays the same."
+msgstr "Waktu turun di tree, join-nya di `c.referred_by = tree.id`. Waktu naik, kedua sisinya kamu tukar, dan sisa query-nya tetap sama."
+
+#. drill: what the hidden dataset adds
+msgid "The chain is one person longer there."
+msgstr "Di situ rantainya lebih panjang satu orang."
+
+#. link to the documentation
+msgid "WITH queries (CTEs)"
+msgstr "Query WITH (CTE)"
+
+#. link to the documentation
+msgid "UNION, INTERSECT, EXCEPT"
+msgstr "UNION, INTERSECT, EXCEPT"
+
+#. episode: goal
+msgid "Name the steps of a query"
+msgstr "Kasih nama ke langkah-langkah query"
+
+#. episode: goal
+msgid "Pick one row per group"
+msgstr "Ambil satu baris per grup"
+
+#. episode: goal
+msgid "Combine lists and walk a tree"
+msgstr "Gabungin daftar dan telusurin tree"

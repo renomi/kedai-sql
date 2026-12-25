@@ -1,0 +1,448 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Window functions: totals that keep every row"
+msgstr "Window function: totalnya dapat, barisnya tetap ada"
+
+#. episode: the question it answers
+msgid "How can a row look at the rows around it?"
+msgstr "Gimana caranya satu baris bisa lihat baris-baris di sekitarnya?"
+
+#. drill: title
+msgid "The two latest orders"
+msgstr "Dua pesanan terbaru"
+
+#. drill: title
+msgid "The bestseller of each roastery"
+msgstr "Produk terlaris tiap roastery"
+
+#. message: channel and time
+msgid "#customers · one month in"
+msgstr "#customers · sebulan kemudian"
+
+#. message from ayu
+msgid "I'd like to remind people shortly before their coffee runs out. How many days pass **between** a customer's orders, and how much have they spent so far? I need that next to every order. Please don't squash the rows this time."
+msgstr "Aku mau ngingatin pelanggan nggak lama sebelum kopi mereka habis. Ada jeda berapa hari **di antara** pesanan tiap pelanggan, dan sejauh ini dia udah belanja berapa? Aku butuh data itu di sebelah tiap pesanan. Kali ini barisnya jangan dilebur, ya."
+
+#. text
+msgid "A bank statement lists every payment, and next to each one it prints the balance so far. You see the sum and you still see all the payments."
+msgstr "Mutasi rekening nyatet semua pembayaran, dan di sebelah tiap pembayaran ada saldo sampai saat itu. Kamu lihat totalnya, dan semua pembayarannya juga masih kelihatan."
+
+#. text
+msgid "`GROUP BY` can't do that, because it gives you one row per group. A [[window function]] also computes over a group of rows, but it writes the answer next to **each** row and keeps them all."
+msgstr "`GROUP BY` nggak bisa begitu, soalnya hasilnya satu baris per grup. [[window function]] juga ngitung dari satu grup baris, tapi jawabannya ditulis di sebelah **tiap** baris, dan semua barisnya tetap ada."
+
+#. text
+msgid "You may know this from `array.map((row, i, all) => …)`, where the callback returns one value per row but can look at the whole array."
+msgstr "Mungkin kamu udah kenal cara ini dari `array.map((row, i, all) => …)`: callback-nya ngasih satu nilai per baris, tapi bisa lihat seluruh array."
+
+#. section title
+msgid "OVER opens the window"
+msgstr "OVER ngebuka window"
+
+#. text
+msgid "Five orders of two customers are enough to see how it works. After a plain `GROUP BY` for comparison, each step puts one more thing between the parentheses of `OVER`."
+msgstr "Lima pesanan dari dua pelanggan udah cukup buat lihat cara kerjanya. Setelah `GROUP BY` biasa sebagai pembanding, tiap langkah nambahin satu hal lagi ke dalam kurung `OVER`."
+
+#. walkthrough: title
+msgid "What goes into the parentheses"
+msgstr "Apa aja yang masuk ke dalam kurung"
+
+#. walkthrough: step
+msgid "The rows"
+msgstr "Barisnya"
+
+#. walkthrough: note
+msgid "Three orders from Anisa (105) and two from Sinta (107)."
+msgstr "Tiga pesanan dari Anisa (105) dan dua dari Sinta (107)."
+
+#. walkthrough: step
+msgid "GROUP BY"
+msgstr "GROUP BY"
+
+#. walkthrough: note
+msgid "The sums are right, but the orders are gone. This is what Ayu means by squashing the rows."
+msgstr "Totalnya benar, tapi pesanannya hilang. Ini yang Ayu maksud dengan baris yang dilebur."
+
+#. walkthrough: step
+msgid "OVER ()"
+msgstr "OVER ()"
+
+#. walkthrough: note
+msgid "With `OVER`, all five rows are back. The parentheses are empty, so the window holds every row, and each of them gets the same sum."
+msgstr "Begitu ada `OVER`, kelima barisnya balik lagi. Kurungnya kosong, jadi window-nya berisi semua baris, dan tiap baris dapat total yang sama."
+
+#. walkthrough: step
+msgid "PARTITION BY"
+msgstr "PARTITION BY"
+
+#. walkthrough: note
+msgid "Now there is one window per customer. Anisa’s orders only see each other, and so do Sinta’s."
+msgstr "Sekarang ada satu window per pelanggan. Pesanan Anisa cuma bisa lihat sesama pesanan Anisa, begitu juga pesanan Sinta."
+
+#. walkthrough: step
+msgid "ORDER BY"
+msgstr "ORDER BY"
+
+#. walkthrough: note
+msgid "Put the window in order, and each row only adds up what came before it, plus itself. That is the balance on the bank statement, and half of what Ayu asked for."
+msgstr "Kalau window-nya diurutin, tiap baris cuma ngejumlahin baris-baris sebelumnya ditambah dirinya sendiri. Itu persis saldo di mutasi rekening, dan udah setengah dari yang Ayu minta."
+
+#. example: title
+msgid "Spending per customer, row by row"
+msgstr "Belanja per pelanggan, baris demi baris"
+
+#. example: tab
+msgid "Total beside each row"
+msgstr "Total di tiap baris"
+
+#. example: note under the result
+msgid "`PARTITION BY` splits the rows by customer, so Nadia’s total never mixes with Dimas’s. Open and refunded orders are in these totals too."
+msgstr "`PARTITION BY` misahin baris per pelanggan, jadi total Nadia nggak pernah kecampur dengan total Dimas. Pesanan yang masih pending dan yang di-refund juga ikut masuk ke total ini."
+
+#. example: tab
+msgid "Running total"
+msgstr "Total berjalan"
+
+#. example: question before the result
+msgid "Only `ORDER BY` was added inside the parentheses. What changes?"
+msgstr "Yang ditambahin di dalam kurung cuma `ORDER BY`. Apa yang berubah?"
+
+#. example: note under the result
+msgid "With an order, the window runs from the first row up to this one, so the sum grows line by line."
+msgstr "Kalau ada urutannya, window-nya mulai dari baris pertama sampai baris ini, jadi totalnya nambah terus baris demi baris."
+
+#. example: tab
+msgid "Previous row"
+msgstr "Baris sebelumnya"
+
+#. example: note under the result
+msgid "`lag()` reads the row before and `lead()` the row after. The first order has nothing before it, so it gets `NULL`. With `WINDOW w AS …` you name the window, so you don't have to repeat it for every column."
+msgstr "`lag()` baca baris sebelumnya, `lead()` baca baris setelahnya. Sebelum pesanan pertama nggak ada apa-apa, jadi hasilnya `NULL`. Dengan `WINDOW w AS …`, window-nya kamu kasih nama, jadi nggak perlu ditulis ulang di tiap kolom."
+
+#. section title
+msgid "Rank rows"
+msgstr "Bikin peringkat"
+
+#. text
+msgid "`row_number()`, `rank()` and `dense_rank()` all number your rows, and they only differ when two rows tie. Picture two runners who finish side by side, right behind the winner. `row_number()` puts one of them second and the other third. `rank()` makes both of them second and the next runner fourth. `dense_rank()` also makes both second, but calls the next runner third."
+msgstr "`row_number()`, `rank()`, dan `dense_rank()` semuanya ngasih nomor ke barismu, dan bedanya baru kelihatan kalau ada dua baris yang seri. Bayangin dua pelari yang masuk garis finis barengan, tepat di belakang pemenangnya. Dengan `row_number()`, yang satu jadi nomor dua dan yang lain nomor tiga. Dengan `rank()`, dua-duanya nomor dua dan pelari berikutnya nomor empat. Dengan `dense_rank()`, dua-duanya juga nomor dua, tapi pelari berikutnya nomor tiga."
+
+#. text
+msgid "Both queries start with `WITH name AS (…)`. That runs the query in the parentheses first and gives its result a name, so that the query below can read from it like from a table. {ep:ctes} has more about it."
+msgstr "Dua query di bawah ini dimulai dengan `WITH name AS (…)`. Query di dalam kurungnya jalan duluan dan hasilnya dikasih nama, jadi query di bawahnya bisa baca hasil itu kayak baca tabel. Lebih lengkapnya ada di {ep:ctes}."
+
+#. example: title
+msgid "Three ways to be second"
+msgstr "Tiga cara jadi nomor dua"
+
+#. example: tab
+msgid "Side by side"
+msgstr "Berdampingan"
+
+#. example: note under the result
+msgid "Gayo and Bandung both sold 6 bags. `rank` skips third place after them, like a sports table, and `dense_rank` doesn’t. Only `row_number` tells the two apart, and nothing in this query says which of them comes first. If that matters, add a second column to the sort."
+msgstr "Gayo dan Bandung sama-sama jual 6 bungkus. Setelah mereka, `rank` ngelewatin peringkat tiga, kayak di klasemen olahraga, sedangkan `dense_rank` nggak. Cuma `row_number` yang ngasih nomor beda ke keduanya, dan di query ini nggak ada yang nentuin mana yang duluan. Kalau itu penting, tambahin kolom kedua ke urutannya."
+
+#. example: tab
+msgid "Best order per roastery"
+msgstr "Pesanan terbesar per roastery"
+
+#. example: note under the result
+msgid "You will use this pattern a lot: number the rows inside each group, then keep the first N. Because `id` is part of the sort, you get the same row every time, even when two totals are equal."
+msgstr "Pola ini bakal sering kamu pakai: kasih nomor ke baris-baris di dalam tiap grup, terus ambil N baris pertama. Karena `id` ikut dipakai buat ngurutin, kamu selalu dapat baris yang sama, meski ada dua total yang sama besar."
+
+#. comparison: title
+msgid "WHERE cannot see a window"
+msgstr "WHERE nggak bisa lihat window"
+
+#. comparison: label
+msgid "Not allowed in WHERE"
+msgstr "Nggak boleh di WHERE"
+
+#. comparison: label
+msgid "Compute first, filter outside"
+msgstr "Hitung dulu, filter di luar"
+
+#. comparison: why
+msgid "Windows are computed in the `SELECT` step, and by then `WHERE` has already run. Give the query a name with `WITH`, and filter its result one level up."
+msgstr "Window dihitung di langkah `SELECT`, dan saat itu `WHERE` udah selesai jalan. Kasih nama ke query-nya pakai `WITH`, terus filter hasilnya di query luarnya."
+
+#. section title
+msgid "The frame: how far the window reaches"
+msgstr "Frame: seberapa jauh jangkauan window"
+
+#. text
+msgid "The balance on a bank statement covers every line from the top down to the current one, and nothing below it. The rows that a window covers are called its **frame**. In a sorted window, they go just as far by default: from the start of the partition up to the current row. That has two odd effects: `last_value()` returns the current row, and rows that tie in the sort are added together."
+msgstr "Saldo di mutasi rekening nyakup semua baris dari paling atas sampai baris itu, dan nggak ngitung apa pun di bawahnya. Baris-baris yang dicakup window itu namanya **frame**. Kalau window-nya diurutin, jangkauan default-nya juga segitu: dari awal partition sampai baris yang lagi dihitung. Ada dua efek anehnya: `last_value()` malah ngasih baris yang lagi dihitung, dan baris-baris yang seri di urutannya ikut ditotalin bareng."
+
+#. example: title
+msgid "Move the frame"
+msgstr "Geser frame-nya"
+
+#. example: tab
+msgid "Moving average"
+msgstr "Rata-rata bergerak"
+
+#. example: note under the result
+msgid "The average of this row and the two before it. The first two rows have fewer rows before them, so their average covers whatever is there."
+msgstr "Rata-rata dari baris ini dan dua baris sebelumnya. Di dua baris pertama, baris sebelumnya belum sampai dua, jadi rata-ratanya dihitung dari yang ada aja."
+
+#. example: tab
+msgid "last_value surprise"
+msgstr "Kejutan last_value"
+
+#. example: question before the result
+msgid "Nadia’s last order is 5020. What does the default frame say on her first row?"
+msgstr "Pesanan terakhir Nadia itu 5020. Kalau pakai frame default, yang muncul di baris pertamanya apa?"
+
+#. example: note under the result
+msgid "It says 5001, because the default frame ends at the current row, and then the \"last\" row is always the row itself. Widen the frame, or use `first_value()` with the sort reversed."
+msgstr "Yang muncul 5001, soalnya frame default berhenti di baris yang lagi dihitung, jadi baris yang \"terakhir\" selalu baris itu sendiri. Lebarin frame-nya, atau pakai `first_value()` dengan urutan yang dibalik."
+
+#. example: tab
+msgid "Ties in the sort"
+msgstr "Kalau urutannya seri"
+
+#. example: note under the result
+msgid "The default frame is `RANGE`: both rows of day 2 count as \"current\" and show 300. Write `ROWS`, or sort by something unique."
+msgstr "Frame default itu `RANGE`: kedua baris hari ke-2 sama-sama dianggap \"yang lagi dihitung\", jadi dua-duanya nampilin 300. Tulis `ROWS`, atau urutin menurut nilai yang unik."
+
+#. idea: title
+msgid "How to write a window"
+msgstr "Cara nulis window"
+
+#. idea
+msgid "Start with the rows that belong together, and put that in `PARTITION BY`. Then decide on their order, which goes in `ORDER BY`. You only need a frame if the default, everything up to the current row, is not what you want."
+msgstr "Mulai dari baris-baris yang satu grup, terus taruh itu di `PARTITION BY`. Setelah itu tentuin urutannya di `ORDER BY`. Frame baru kamu butuhin kalau default-nya (semua baris sampai baris yang lagi dihitung) bukan yang kamu mau."
+
+#. snippet: title
+msgid "lag() and a running total in TypeScript"
+msgstr "lag() dan total berjalan di TypeScript"
+
+#. snippet: text
+msgid "The same logic with arrays. Most of this code is grouping and sorting, which the window clause does in one line."
+msgstr "Logikanya sama, tapi pakai array. Sebagian besar kode ini isinya ngelompokin dan ngurutin, padahal di klausa window itu cukup satu baris."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "`orders` has 20 rows with four different statuses. How many rows does this return?"
+msgstr "`orders` punya 20 baris dengan empat status yang berbeda. Query ini hasilnya berapa baris?"
+
+#. wrong answer
+msgid "1"
+msgstr "1"
+
+#. hint after a wrong answer
+msgid "That is `count(*)` on its own. What changes when `OVER` follows it?"
+msgstr "Itu hasil `count(*)` kalau berdiri sendiri. Apa yang berubah kalau di belakangnya ada `OVER`?"
+
+#. wrong answer
+msgid "4"
+msgstr "4"
+
+#. hint after a wrong answer
+msgid "`GROUP BY status` would give you four. What does a window do with the rows it has counted?"
+msgstr "`GROUP BY status` memang bakal ngasih empat. Kalau window, baris-baris yang udah dihitung diapain?"
+
+#. right answer
+msgid "20"
+msgstr "20"
+
+#. why the answer is right
+msgid "A window function writes its answer next to every row and keeps all the rows. `PARTITION BY` only decides which ones are counted together."
+msgstr "Window function nulis jawabannya di sebelah tiap baris, dan semua barisnya tetap ada. `PARTITION BY` cuma nentuin baris mana aja yang dihitung bareng."
+
+#. question
+msgid "You want to see how long each customer waited between two orders. What does `previous` show for Dimas’s first order?"
+msgstr "Kamu mau lihat berapa lama tiap pelanggan nunggu di antara dua pesanan. Di pesanan pertama Dimas, `previous` nampilin apa?"
+
+#. wrong answer
+msgid "`NULL`"
+msgstr "`NULL`"
+
+#. hint after a wrong answer
+msgid "Dimas has no earlier order, but look at the window. Whose orders are in it when nothing splits it up?"
+msgstr "Dimas memang nggak punya pesanan yang lebih awal, tapi coba lihat window-nya. Kalau nggak ada yang misahin, pesanan siapa aja yang ada di situ?"
+
+#. wrong answer
+msgid "The time of his own second order"
+msgstr "Waktu pesanan kedua Dimas sendiri"
+
+#. hint after a wrong answer
+msgid "`lag` looks backwards. If the window holds everybody’s orders, which row comes just before Dimas’s?"
+msgstr "`lag` lihatnya ke belakang. Kalau window-nya berisi pesanan semua orang, baris mana yang ada tepat sebelum pesanan Dimas?"
+
+#. right answer
+msgid "The time of somebody else’s order"
+msgstr "Waktu pesanan orang lain"
+
+#. why the answer is right
+msgid "Without `PARTITION BY customer_id`, all orders are in one window. The row before Dimas’s first order belongs to Nadia."
+msgstr "Tanpa `PARTITION BY customer_id`, semua pesanan ada di satu window. Baris sebelum pesanan pertama Dimas itu punya Nadia."
+
+#. question
+msgid "Four roasteries sold 9, 9, 7 and 5 bags. Which function gives the one with 7 bags the number **2**?"
+msgstr "Empat roastery jual 9, 9, 7, dan 5 bungkus. Fungsi mana yang ngasih nomor **2** ke roastery yang jual 7 bungkus?"
+
+#. right answer
+msgid "`dense_rank()`"
+msgstr "`dense_rank()`"
+
+#. wrong answer
+msgid "`row_number()`"
+msgstr "`row_number()`"
+
+#. hint after a wrong answer
+msgid "It never gives the same number twice. Which numbers do the two with 9 bags get?"
+msgstr "Fungsi ini nggak pernah ngasih nomor yang sama dua kali. Dua roastery yang jual 9 bungkus dapat nomor berapa aja?"
+
+#. wrong answer
+msgid "`rank()`"
+msgstr "`rank()`"
+
+#. hint after a wrong answer
+msgid "Two roasteries share first place. Does `rank()` leave a gap after that?"
+msgstr "Dua roastery sama-sama di peringkat pertama. Setelah itu, `rank()` ngelewatin nomor nggak?"
+
+#. why the answer is right
+msgid "`dense_rank()` lets the first two share place 1 and carries on with 2. The other two functions both give the third roastery a 3."
+msgstr "`dense_rank()` naruh dua roastery teratas bareng di peringkat 1, terus lanjut ke 2. Dua fungsi lainnya sama-sama ngasih 3 ke roastery ketiga."
+
+#. question
+msgid "You want the most expensive product of each roastery, with its name. What works?"
+msgstr "Kamu mau produk termahal dari tiap roastery, lengkap dengan namanya. Cara mana yang bisa?"
+
+#. right answer
+msgid "Number the products per roastery, then filter one level up"
+msgstr "Kasih nomor ke produk per roastery, terus filter di query luarnya"
+
+#. wrong answer
+msgid "`GROUP BY roastery_id`, then select `max(price_idr)` and `name`"
+msgstr "`GROUP BY roastery_id`, terus pilih `max(price_idr)` dan `name`"
+
+#. hint after a wrong answer
+msgid "The price would be right. Which `name` should Postgres show for the whole group?"
+msgstr "Harganya bakal benar. Tapi buat satu grup utuh, Postgres harus nampilin `name` yang mana?"
+
+#. wrong answer
+msgid "Put `row_number() OVER (…) = 1` into the `WHERE`"
+msgstr "Taruh `row_number() OVER (…) = 1` di `WHERE`"
+
+#. hint after a wrong answer
+msgid "When `WHERE` runs, have the windows been computed yet?"
+msgstr "Waktu `WHERE` jalan, window-nya udah dihitung belum?"
+
+#. why the answer is right
+msgid "The numbers have to exist before you can filter by them. So number the rows in an inner query, and write `WHERE place = 1` in the query around it."
+msgstr "Nomornya harus ada dulu, baru bisa kamu pakai buat nge-filter. Jadi kasih nomor ke barisnya di query dalam, terus tulis `WHERE place = 1` di query luarnya."
+
+#. question
+msgid "You wanted the customer’s newest order next to every order, but each row shows its own id. Why?"
+msgstr "Kamu mau pesanan terbaru si pelanggan muncul di sebelah tiap pesanan, tapi tiap baris malah nampilin id-nya sendiri. Kenapa?"
+
+#. right answer
+msgid "The window ends at the current row"
+msgstr "Window-nya berhenti di baris yang lagi dihitung"
+
+#. wrong answer
+msgid "The ids should be sorted with `DESC`"
+msgstr "Id-nya harusnya diurutin pakai `DESC`"
+
+#. hint after a wrong answer
+msgid "Then the \"last\" one would be the oldest. Where does the window stop if you don’t set that yourself?"
+msgstr "Kalau begitu, yang \"terakhir\" malah jadi yang paling lama. Kalau nggak kamu atur sendiri, window-nya berhenti di mana?"
+
+#. wrong answer
+msgid "The partition holds only one order"
+msgstr "Partition-nya cuma berisi satu pesanan"
+
+#. hint after a wrong answer
+msgid "Nadia’s partition has five orders. How many of them can `last_value` see on her first row?"
+msgstr "Partition Nadia berisi lima pesanan. Di baris pertamanya, `last_value` bisa lihat berapa pesanan?"
+
+#. why the answer is right
+msgid "With an `ORDER BY`, the default frame runs from the start to the current row, so the last row it sees is the current one. Widen the frame, or use `first_value()` with the sort reversed."
+msgstr "Kalau ada `ORDER BY`, frame default-nya mulai dari awal sampai baris yang lagi dihitung, jadi baris terakhir yang kelihatan ya baris itu sendiri. Lebarin frame-nya, atau pakai `first_value()` dengan urutan yang dibalik."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "For each customer, return their **two most recent** orders: `customer_id`, `id` and `total_idr`. When two orders have the same time, the higher `id` is newer."
+msgstr "Buat tiap pelanggan, tampilin **dua pesanan terbarunya**: `customer_id`, `id`, dan `total_idr`. Kalau ada dua pesanan yang waktunya sama, pesanan dengan `id` lebih besar itu yang lebih baru."
+
+#. drill: hint
+msgid "`row_number() OVER (PARTITION BY … ORDER BY … DESC)` numbers each customer’s orders from newest to oldest."
+msgstr "`row_number() OVER (PARTITION BY … ORDER BY … DESC)` ngasih nomor ke pesanan tiap pelanggan, dari yang terbaru sampai yang terlama."
+
+#. drill: hint
+msgid "Filter `rn <= 2` in the outer query."
+msgstr "Filter `rn <= 2` di query luarnya."
+
+#. drill: hint
+msgid "Add `id DESC` to the sort to settle ties."
+msgstr "Tambahin `id DESC` ke urutannya, supaya yang seri juga jelas mana yang duluan."
+
+#. drill: after it is solved
+msgid "With `rank()`, three tied orders would all be \"first\", and you would return three rows. If you need an exact number of rows, use `row_number()` and add a unique column to the sort."
+msgstr "Kalau pakai `rank()`, tiga pesanan yang seri semuanya jadi \"pertama\", dan hasilmu jadi tiga baris. Kalau jumlah barisnya harus pas, pakai `row_number()` dan tambahin kolom yang unik ke urutannya."
+
+#. drill: what the hidden dataset adds
+msgid "Three of Nadia’s orders have the same timestamp there."
+msgstr "Di situ ada tiga pesanan Nadia yang timestamp-nya sama."
+
+#. drill: task
+msgid "Return the best-selling product of each roastery, by units: `roastery_id`, `name` and `units`. If two products share first place, show **both**. The draft already counts the units of every product."
+msgstr "Tampilin produk terlaris dari tiap roastery, dihitung dari unitnya: `roastery_id`, `name`, dan `units`. Kalau ada dua produk yang sama-sama di peringkat pertama, tampilin **dua-duanya**. Drafnya udah ngitung unit tiap produk."
+
+#. drill: hint
+msgid "Give every product a place within its roastery, and then keep the first places."
+msgstr "Kasih peringkat ke tiap produk di dalam roastery-nya, terus ambil yang peringkat pertama."
+
+#. drill: hint
+msgid "Which of `row_number()`, `rank()` and `dense_rank()` gives two equal products the same place?"
+msgstr "Dari `row_number()`, `rank()`, dan `dense_rank()`, mana yang ngasih peringkat yang sama ke dua produk yang nilainya sama?"
+
+#. drill: hint
+msgid "You can’t use a window function in `WHERE`. Calculate the place inside `sold`, and filter in the query below it."
+msgstr "Window function nggak bisa dipakai di `WHERE`. Hitung peringkatnya di dalam `sold`, terus filter di query di bawahnya."
+
+#. drill: after it is solved
+msgid "Two products of Gayo Highlands sold three units each. `row_number()` would have kept one of them, and which one is a matter of luck. A window function may contain an aggregate, because it runs after `GROUP BY`."
+msgstr "Dua produk Gayo Highlands sama-sama terjual tiga unit. `row_number()` cuma bakal nyisain satu, dan mana yang kepilih itu untung-untungan. Window function boleh berisi aggregate, soalnya jalannya setelah `GROUP BY`."
+
+#. drill: what the hidden dataset adds
+msgid "Other products share first place there."
+msgstr "Di situ ada produk lain yang sama-sama di peringkat pertama."
+
+#. link to the documentation
+msgid "Tutorial: window functions"
+msgstr "Tutorial: window function"
+
+#. link to the documentation
+msgid "Window function reference"
+msgstr "Referensi window function"
+
+#. link to the documentation
+msgid "Frame clauses"
+msgstr "Klausa frame"
+
+#. episode: goal
+msgid "Compare a row with the previous one"
+msgstr "Bandingin satu baris dengan baris sebelumnya"
+
+#. episode: goal
+msgid "Build running totals"
+msgstr "Bikin total berjalan"
+
+#. episode: goal
+msgid "Rank rows, with ties"
+msgstr "Bikin peringkat, termasuk kalau ada yang seri"

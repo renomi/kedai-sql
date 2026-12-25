@@ -1,0 +1,587 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "site_title": "Kedai SQL: SQL and Postgres, learned on the job",
+  "site_skip": "Skip to the content",
+  "site_cheatsheet": "Cheat sheet",
+  "site_playground": "Playground",
+  "site_practice": "Practice",
+  "site_glossary": "Glossary",
+  "site_no_script": "You can read everything here without JavaScript. Running queries, answering questions and keeping your progress need it, because Postgres runs in your browser.",
+  "site_lost_title": "There is no page here",
+  "site_lost_text": "The address may have a typo, or the page has moved. The menu on the home page has all the episodes.",
+  "site_lost_home": "Go to the menu",
+  "site_broken_title": "This page could not be shown",
+  "site_broken_text": "Something went wrong while loading it. Your progress is safe.",
+  "site_broken_again": "Try again",
+  "site_outdated": "A new version of the guide is out, and this only works after a reload. Your progress is safe, but examples and tables that you have changed go back to the start. Reload the page now?",
+  "engine_running": "Running…",
+  "engine_starting_first": "Starting Postgres. The first time, this loads about 6 MB…",
+  "engine_timeout": "This took longer than 8 seconds, so it was stopped.",
+  "engine_crashed": "Postgres crashed on this query. It starts again with your next one.",
+  "engine_cannot_start": "Postgres could not start in this browser. The device may be low on memory. Close other tabs or apps, and try again.",
+  "engine_offline": "Postgres could not be loaded. Check your connection and try again.",
+  "engine_stale": "A new version of the guide is out. Reload the page to run queries.",
+  "ui_copy": "Copy {what}",
+  "ui_copied": "Copied",
+  "ui_copy_refused": "Not allowed here. Select the text instead.",
+  "ui_close": "Close",
+  "ui_done": "Done:",
+  "ui_run": "Run",
+  "ui_open_in_playground": "Open {what} in the playground",
+  "ui_tip_playground": "Open in the playground",
+  "ui_tip_copy": "Copy",
+  "playground_setup": "this example needs some preparation first",
+  "ui_roast_light": "Light roast",
+  "ui_roast_medium": "Medium roast",
+  "ui_roast_dark": "Dark roast",
+  "ui_roast_espresso": "Espresso roast",
+  "ui_result": "Result",
+  "ui_query_plan": "Query plan",
+  "ui_empty_text": "empty text",
+  "ui_no_rows": "No rows returned.",
+  "ui_nothing_to_run": "Nothing to run.",
+  "ui_rows": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} row",
+        "many=other": "{n} rows"
+      }
+    }
+  ],
+  "ui_rows_cut": [
+    {
+      "declarations": [
+        "input count",
+        "input shown",
+        "local n = count: number",
+        "local shownN = shown: number",
+        "local many = count: plural"
+      ],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} row, first {shownN} shown",
+        "many=other": "{n} rows, first {shownN} shown"
+      }
+    }
+  ],
+  "ui_errors": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} error",
+        "many=other": "{n} errors"
+      }
+    }
+  ],
+  "ui_finished": "Done",
+  "ui_ran_in": "{what}\u00a0· {ms}\u00a0ms in your browser",
+  "ui_receipt_quantity": "Quantity",
+  "ui_receipt_item": "Item",
+  "ui_receipt_price": "Price",
+  "ui_error": "ERROR",
+  "ui_error_at": "ERROR, line {line}",
+  "ui_error_detail": "Detail",
+  "ui_error_hint": "Hint",
+  "site_description": "A hands-on SQL and PostgreSQL guide for TypeScript developers. You look after the database of an online coffee shop for a year, and every query runs on a real Postgres in your browser.",
+  "site_cheatsheet_description": "SQL and PostgreSQL syntax on one page, with queries you can copy and run.",
+  "site_glossary_description": "The database words this guide uses, each explained in a sentence or two.",
+  "site_playground_description": "A real Postgres in your browser, with the data of a small coffee shop. Write any SQL and run it.",
+  "site_practice_description": "SQL drills that come back after 1, 3, 7, 21 and 60 days, so that you remember them.",
+  "site_questions_title": "Practice: questions you missed",
+  "site_drill_title": "Practice: {title}",
+
+  "shell_tools": "Tools",
+  "shell_open_episodes": "Open the episode list",
+  "shell_episodes": "Episodes",
+  "shell_due": "{count} to review today",
+  "shell_on_this_page": "On this page",
+  "shell_engine_booting": "Starting Postgres…",
+  "shell_engine_ready": "Postgres {version} is running",
+  "shell_engine_failed": "Postgres is not available",
+  "shell_colophon_by": "Brewed by",
+
+  "episode_number": "Episode {n}.",
+  "episode_goals": "In this episode",
+  "episode_untranslated": "This episode has not been translated yet, so it is in English.",
+  "episode_partly_translated": "Some parts of this episode have not been translated yet. They are in English.",
+
+  "example_sql_of": "the SQL of “{title}”",
+  "example_editor": "SQL: {title}",
+  "example_result_of": "Result of “{title}”",
+  "example_recorded": "Recorded on Postgres {version}",
+  "example_undo": "Undo my changes",
+  "example_guess_first": "Guess first.",
+  "example_show_result": "Show the result",
+  "example_better_version": "the better version",
+
+  "playground_title": "Playground",
+  "playground_lead": "A real Postgres {version} in this tab, with the Kedai tables loaded. Try anything you like. If you break something, reset the data. If you write {#code}BEGIN{/code}, put the {#code}COMMIT{/code} in the same run. Otherwise your changes are undone when the run ends.",
+  "playground_start": "Your own copy of the Kedai data.\nChanges stay until you reset it or reload the page.",
+  "playground_label": "SQL playground",
+  "playground_editor": "SQL",
+  "playground_the_sql": "the SQL",
+  "playground_reset": "Reset the data",
+  "playground_resetting": "Loading fresh data…",
+  "playground_reset_done": "The data is back to the start.",
+  "playground_stopped": "This took longer than 8 seconds, so Postgres was stopped. The data is back to the start.",
+  "playground_crashed": "Postgres crashed on this query, so the data is back to the start.",
+  "playground_restarted": "Postgres had to start again after your last query, so the data is back to the start.",
+  "playground_bring_back": "Bring back my last SQL",
+  "playground_tables": "Tables",
+  "playground_tables_hint": "Select a table to look inside.",
+
+  "question_section": "Questions",
+  "question_count": "Question {number} of {total}",
+  "question_count_from": "Question {number} of {total}, from episode {episode}",
+  "question_query": "The query in this question",
+  "question_mark_right": "right",
+  "question_mark_wrong": "no",
+  "question_right": "Right.",
+  "question_wrong": "Not quite.",
+  "question_wrong_again": "Not that one either.",
+  "question_read_again": "Read again:",
+  "question_place": "“{#title/}”",
+  "question_place_elsewhere": "“{#title/}”, episode {episode}",
+  "question_place_start": "the start of episode {episode}",
+  "question_next": "Next question",
+  "question_finish": "See how it went",
+  "question_ask_again": "Ask me again",
+  "question_repeat_all": "Go through them again",
+  "question_end_answered": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Answered",
+        "many=other": "All {n} questions answered"
+      }
+    }
+  ],
+  "question_end_late": "{right} of {total} right on the first try",
+  "question_end_perfect": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Right on the first try",
+        "many=other": "All {n} right on the first try"
+      }
+    }
+  ],
+  "question_missed_tomorrow": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "The one you missed comes back on the {#link}practice page{/link} tomorrow.",
+        "many=other": "The {n} you missed come back on the {#link}practice page{/link} tomorrow."
+      }
+    }
+  ],
+  "question_missed_come_back": "The ones you missed come back on the {#link}practice page{/link}.",
+  "question_review_missed": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "The one you missed comes back tomorrow.",
+        "many=other": "The {n} you missed come back tomorrow."
+      }
+    }
+  ],
+  "question_review_passed": [
+    {
+      "declarations": ["input count", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "It comes back after a longer break.",
+        "many=other": "They come back after a longer break."
+      }
+    }
+  ],
+
+  "drill_kicker": "Drill",
+  "drill_solved": "Solved",
+  "drill_editor": "Your SQL: {title}",
+  "drill_your_sql": "your SQL",
+  "drill_check": "Check",
+  "drill_hint": "Hint",
+  "drill_solution": "Solution",
+  "drill_start_over": "Start over",
+  "drill_one_way": "One way to write it",
+  "drill_checking": "Checking on two datasets…",
+  "drill_your_result": "Your result",
+  "drill_ran": "This is what your query returns. Press Check when it looks right.",
+  "drill_ran_nothing": "There is nothing to run yet. Write a query first.",
+  "drill_ran_with_error": "Postgres couldn’t run this. Read the error below, change your query and try again.",
+  "drill_missing_rows": "Missing from your result",
+  "drill_extra_rows": "Should not be there",
+  "drill_correct": "Correct, on both datasets.",
+  "drill_not_yet": "Not yet.",
+  "drill_almost": "Almost.",
+  "drill_reordered": "Your columns are in a different order than in the task. That makes no difference here.",
+  "drill_comes_back": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "It comes back on the practice page in {n} day.",
+        "many=other": "It comes back on the practice page in {n} days."
+      }
+    }
+  ],
+  "drill_comes_back_soon": "You looked at the solution, so it comes back tomorrow.",
+  "drill_empty": "Write a query first, then check it.",
+  "drill_rejected": "Postgres rejected this: {#english}{error}{/english}",
+  "drill_rejected_at": "Postgres rejected this (line {line}): {#english}{error}{/english}",
+  "drill_rejected_there": "There, Postgres rejected it: {#english}{error}{/english}",
+  "drill_error_more": "{label}: {#english}{text}{/english}",
+  "drill_only_visible": "This fits the rows you can see, but not a second dataset.",
+  "drill_no_result": "This ran, but it returned no result set.",
+  "drill_column_count": [
+    {
+      "declarations": [
+        "input count",
+        "input names",
+        "input got",
+        "local n = count: number",
+        "local many = count: plural"
+      ],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Expected {n} column ({#code}{names}{/code}), got {got}.",
+        "many=other": "Expected {n} columns ({#code}{names}{/code}), got {got}."
+      }
+    }
+  ],
+  "drill_columns_should_be": "The columns should be {#code}{names}{/code}.",
+  "drill_order": "The rows are right, but the order is not.",
+  "drill_missing": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} row missing",
+        "many=other": "{n} rows missing"
+      }
+    }
+  ],
+  "drill_extra": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} row that should not be there",
+        "many=other": "{n} rows that should not be there"
+      }
+    }
+  ],
+  "drill_missing_and_extra": "{missing} and {extra}",
+  "drill_rows_here": "{what}.",
+  "drill_rows_there": "There you have {what}.",
+  "drill_half_done": "The result is right, as long as nothing goes wrong on the way. If the server stops after statement {after}, only a part is saved. Write one statement, or put them all between {#code}BEGIN{/code} and {#code}COMMIT{/code}.",
+
+  "progress_card": "Stamp card",
+  "progress_count": "{done} of {total}",
+  "progress_episode": "Episode {number}, {title}",
+  "progress_episode_done": "Episode {number}, {title}, done",
+  "progress_full": "Your card is full.\nRafi owes you a coffee.",
+  "progress_stamp": "Stamp this episode as done",
+  "progress_stamped": "Stamped as done",
+  "progress_ready": "You have finished everything in this episode.",
+  "progress_still_to_do": "Still to do:",
+  "progress_still_open": "You keep the stamp. Not answered or solved yet:",
+  "progress_questions": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} question",
+        "many=other": "{n} questions"
+      }
+    }
+  ],
+  "progress_drills": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} drill",
+        "many=other": "{n} drills"
+      }
+    }
+  ],
+  "progress_and": "and",
+  "progress_neighbours": "Previous and next episode",
+  "progress_back": "Back: episode {n}",
+  "progress_next": "Next: episode {n}",
+  "progress_year_print": "Print my receipt",
+  "progress_year_failed": "The printer could not be loaded. Check your connection and try again.",
+  "progress_year_title": "Your year on a receipt",
+  "progress_year_of": "your year until {date}",
+  "progress_year_beans": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} bean",
+        "many=other": "{n} beans"
+      }
+    }
+  ],
+  "progress_year_total": "Total",
+  "progress_year_questions": "Questions",
+  "progress_year_first_try": "right on the first try",
+  "progress_year_drills": "Drills",
+  "progress_year_left": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} more episode, and it’s paid.",
+        "many=other": "{n} more episodes, and it’s paid."
+      }
+    }
+  ],
+  "progress_year_coffee": "Good for one coffee from Rafi.",
+  "progress_year_paid": "Paid",
+  "progress_year_printed": "Printed by Postgres {version} in this tab",
+  "progress_year_about": "This is a real query on your own progress. The table is called {#code}my_year{/code}, and in the playground you can ask it anything else. Which episode took you the most second tries, for example?",
+  "progress_year_comment": "your own progress as a table, and the query from your receipt",
+  "progress_year_on_paper": "Print it on paper",
+
+  "practice_lead": "A drill you solve comes back after 1, 3, 7, 21 and 60 days, and you start it from scratch each time. The gaps grow because practice helps most when you have almost forgotten the answer. Questions you miss at the end of an episode come back in the same way.",
+  "practice_none_solved": "You have not solved a drill yet. Pick any of them, or start with {#link}episode 0{/link}.",
+  "practice_solved": "You have solved {solved} of {total}.",
+  "practice_questions_waiting": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} question you missed comes back later.",
+        "many=other": "{n} questions you missed come back later."
+      }
+    }
+  ],
+  "practice_review_questions": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Review {n} question",
+        "many=other": "Review {n} questions"
+      }
+    }
+  ],
+  "practice_review_drills": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Review {n} drill",
+        "many=other": "Review {n} drills"
+      }
+    }
+  ],
+  "practice_all_drills": "All drills",
+  "practice_new": "New",
+  "practice_due": "Due today",
+  "practice_back_in": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "Back in {n} day",
+        "many=other": "Back in {n} days"
+      }
+    }
+  ],
+  "practice_backup": "Keep a backup",
+  "practice_backup_why": "Your progress is only saved in this browser, and Safari deletes it when you browse for seven days without using this guide. With a backup, you can get it back, or go on in another browser or on another device.",
+  "practice_backup_download": "Download a backup",
+  "practice_backup_restore": "Restore a backup",
+  "practice_backup_sure": "Replace your progress?",
+  "practice_backup_what": "All stamps, answers, solved drills and drafts in this browser will be replaced with the ones in your backup from {date}.",
+  "practice_backup_replace": "Replace my progress",
+  "practice_backup_restored": "Your progress has been restored.",
+  "practice_backup_unsaved": "This page now shows your backup, but the browser could not save all of it. Its storage may be full or blocked. What it could not save will be gone when you close the page.",
+  "practice_backup_unreadable": "This file is not a backup from this page. Nothing has changed.",
+  "practice_start_over": "Start over",
+  "practice_what_goes": "This deletes your stamps, answers, solved drills and drafts in this browser.",
+  "practice_delete": "Delete my progress",
+  "practice_delete_sure": "Delete all of it?",
+  "practice_delete_what": "All stamps, answers, solved drills and drafts in this browser will be gone.",
+  "practice_keep": "Keep it",
+  "practice_deleted": "Your progress has been deleted.",
+  "practice_all": "All practice",
+  "practice_drill_title": "Practice: {#title/}",
+  "practice_drill_lead": "Try it from memory first. If you get stuck, look it up in {#link}episode {n}, {#title/}{/link}.",
+  "practice_next_review": "Next review",
+  "practice_nothing_else": "Nothing else is due today.",
+  "practice_questions_title": "Questions you missed",
+  "practice_questions_lead": "Try to answer them from memory first. If you pick a wrong answer, you get a hint and a link to the place where it was explained.",
+  "practice_questions_loading": "Loading the questions…",
+  "practice_no_questions": "No questions are due today.",
+  "practice_drills_to_review": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} drill to review",
+        "many=other": "{n} drills to review"
+      }
+    }
+  ],
+
+  "walkthrough_sql_of": "the SQL of “{title}”, step {step}",
+  "walkthrough_query": "The query",
+  "walkthrough_rows": "Rows after {step}",
+  "walkthrough_step": "Step {n} of {count}, {step}:",
+  "walkthrough_back": "Back",
+  "walkthrough_next": "Next step",
+
+  "home_title": "Rafi is on leave, so the database is {#swipe}yours now{/swipe}",
+  "home_lead": "Learn SQL and Postgres by looking after the database of Kedai, a small online coffee shop. For one year, your colleagues send you messages about things that are missing, wrong or slow, and you fix them.",
+  "home_start": "Start with episode {n}",
+  "home_continue": "Continue with episode {n}",
+  "home_due": "{count} to review today",
+  "home_practice": "Practice what you learned",
+  "home_playground": "Open the playground",
+  "home_receipt_order": "order {order}",
+  "home_receipt_total": "Total",
+  "home_receipt_next": "Print the next order",
+  "home_receipt_printed": "Order {order}, from Postgres {version} in this tab",
+  "home_fact_postgres": "{#strong}Real Postgres {version}{/strong} runs in this tab. Edit any query and run it.",
+  "home_fact_practice": "{#strong}{questions} questions and {drills} drills.{/strong} Drills are checked by what your query returns, on two datasets.",
+  "home_fact_account": "{#strong}No account.{/strong} Your progress stays in this browser.",
+  "home_for_whom": "The guide is made for frontend developers who know some TypeScript. You don’t need any SQL, because the first two episodes start from zero.",
+  "home_where": "Not sure where to begin? {#start}Choose a starting point{/start} that fits what you already know. To look something up while you work, use the {#sheet}cheat sheet{/sheet}. It has a table with the syntax and {cards} cards with SQL you can copy.",
+  "home_menu": "The menu",
+  "home_menu_beans": "The beans show how hard an episode is. One bean is easy, and four are hard.",
+
+  "story_quoted": "“{title}”",
+  "story_code": "Code: {title}",
+  "story_debt_planted": "On the tab",
+  "story_debt_paid": "Tab paid",
+  "story_in_typescript": "In TypeScript",
+  "story_docs": "Documentation",
+  "story_read_more": "Read more",
+  "story_plan_copy": "the query",
+  "story_plan_query": "The query: {title}",
+  "story_plan_lines": "The plan: {title}",
+  "story_plan_show": "{n}, show the line “{line}”",
+  "story_trace_recorded": "Recorded trace",
+  "story_trace_session": "Session {name}",
+  "story_trace_continues": "…continues",
+
+  "widget_anatomy_title": "What the parts are called",
+  "widget_anatomy_parts": "Parts of a table",
+  "widget_anatomy_rows": "The first orders",
+  "widget_sentence_title": "One question, in English and in SQL",
+  "widget_sentence_words": "The question in English",
+  "widget_sentence_sql": "The question in SQL",
+  "widget_erd_title": "The Kedai tables",
+  "widget_erd_tables": "Tables",
+  "widget_erd_up": "pointed to",
+  "widget_erd_down": "points here",
+  "widget_erd_itself": "points to itself",
+  "widget_erd_says_up": "{table} points to {others}.",
+  "widget_erd_says_down": [
+    {
+      "declarations": ["input count", "input table", "input others", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{others} points back to {table}.",
+        "many=other": "{others} point back to {table}."
+      }
+    }
+  ],
+  "widget_erd_says_itself": "{table} points to itself.",
+  "widget_erd_says_alone": "{table} is not connected to any other table.",
+  "widget_erd_columns": "Columns of {table}",
+  "widget_erd_type": "Type",
+  "widget_erd_rules": "Rules",
+  "widget_erd_primary": "primary key",
+  "widget_erd_unique": "unique",
+  "widget_erd_cascade": "deleted with it",
+  "widget_erd_nullable": "may be NULL",
+  "widget_erd_default": "default {value}",
+  "widget_erd_next_number": "next number",
+  "widget_erd_checks": "Also checked:",
+  "widget_pages_title": "Find the 50 orders of customer 4242",
+  "widget_pages_ways": "Way to search",
+  "widget_pages_none": "Without an index",
+  "widget_pages_index": "With an index on customer_id",
+  "widget_pages_picture_none": "A grid of {squares} squares. All of them are filled, because Postgres reads the whole table.",
+  "widget_pages_picture_index": "The same grid of {squares} squares. Only {hits} of them are filled, spread over the whole table.",
+  "widget_trips_title": "What the waiting costs",
+  "widget_trips_customers": "Customers on the page",
+  "widget_trips_network": "Network trip, app to database",
+  "widget_trips_ms": "{ms} ms",
+  "widget_trips_each": "One query per customer",
+  "widget_trips_two": "Two queries, joined in TypeScript",
+  "widget_trips_one": "One query with jsonb_agg",
+  "widget_trips_cost": [
+    {
+      "declarations": ["input count", "input ms", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{count} trip, {ms} ms",
+        "many=other": "{count} trips, {ms} ms"
+      }
+    }
+  ],
+
+  "cheatsheet_lead": "The table shows the syntax for everyday tasks in Postgres {version}. A “…” is a part that is left out. Each name in the table links to a card further down, which has a complete query on the Kedai tables and explains it.",
+  "cheatsheet_filter": "Filter",
+  "cheatsheet_filter_examples": "upsert, null, serial, offset…",
+  "cheatsheet_cards": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=one": "{n} card",
+        "many=other": "{n} cards"
+      }
+    }
+  ],
+  "cheatsheet_found": "{count} of {total}",
+  "cheatsheet_about_cards": "You can open most cards in the playground to change the SQL and run it. A line that starts with “Instead of” names the older or riskier habit that the card replaces.",
+  "cheatsheet_instead": "Instead of",
+  "cheatsheet_nothing": "No card matches this. Try a shorter word.",
+
+  "glossary_lead": "The {count} database words this guide uses, each explained in a sentence or two.",
+
+  "welcome_title": "A database guide for frontend developers",
+  "welcome_about": "You know how to build the screen. This guide is about the database behind it: SQL, relational databases (RDBMS) and Postgres, explained with everyday examples and with the TypeScript you already write.",
+  "welcome_no_sql": "{#strong}No SQL yet? That’s fine.{/strong} The first two episodes start from zero, and the database you practice on runs inside this tab, so you can’t break anybody’s data.",
+  "welcome_where": "Where do you want to start?",
+  "welcome_new": "I have never written SQL",
+  "welcome_new_what": "Episode {number}: what a table is, and your first query",
+  "welcome_simple": "I can write a simple SELECT",
+  "welcome_simple_what": "Episode {number}: grouping, joins, and why a total can be wrong",
+  "welcome_work": "I use SQL at work",
+  "welcome_work_what": "Episode {number}: transactions, locks, indexes and migrations",
+  "welcome_aside": "If you don’t know TypeScript, you can skip the parts marked “In TypeScript”, because all drills are plain SQL. If you only want to look up some syntax, open the {#link}cheat sheet{/link}.",
+  "welcome_look_around": "Just look around",
+
+  "settings_theme": "Switch between light and dark",
+  "settings_to_light": "Switch to the light theme",
+  "settings_to_dark": "Switch to the dark theme",
+  "settings_sound": "Sound",
+  "settings_sound_off": "Sound: off",
+  "settings_sound_at": "Sound: {volume}%",
+  "settings_sound_note": "Short sounds for your answers, solved drills and stamps.",
+  "settings_volume": "Volume",
+  "settings_off": "Off",
+  "settings_turn_on": "Turn the sound on",
+  "settings_turn_off": "Turn the sound off",
+  "settings_language": "English",
+  "settings_offer": "This guide is also available in English.",
+  "settings_offer_yes": "Switch language",
+  "settings_offer_no": "No, thanks"
+}

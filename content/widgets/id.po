@@ -1,0 +1,88 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. widget: part of a table
+msgid "Table"
+msgstr "Tabel"
+
+#. widget: explanation
+msgid "A named list of rows with the same columns. This one is called `orders`, and here you see its first six rows and some of its ten columns."
+msgstr "Daftar yang punya nama, isinya baris-baris dengan kolom yang sama. Yang ini namanya `orders`, dan di sini kamu lihat enam baris pertamanya dan beberapa dari sepuluh kolomnya."
+
+#. widget: part of a table
+msgid "Row"
+msgstr "Baris"
+
+#. widget: explanation
+msgid "One order, here number 5001. Its bean is Bali Kintamani, and it is already paid."
+msgstr "Satu pesanan, di sini nomor 5001. Kopinya Bali Kintamani, dan pesanannya udah dibayar."
+
+#. widget: part of a table
+msgid "Column"
+msgstr "Kolom"
+
+#. widget: explanation
+msgid "One property that every row has. Its type is fixed, here `TEXT`, and so are its rules: only four values are allowed."
+msgstr "Satu properti yang ada di tiap baris. Tipenya udah ditentuin, di sini `TEXT`, begitu juga aturannya: cuma ada empat nilai yang boleh dipakai."
+
+#. widget: part of a table
+msgid "Primary key"
+msgstr "Primary key"
+
+#. widget: explanation
+msgid "The `id` tells rows apart. Postgres makes sure that it is never empty and never used twice."
+msgstr "`id` ngebedain satu baris dari baris lainnya. Postgres mastiin isinya nggak pernah kosong dan nggak pernah dipakai dua kali."
+
+#. widget: part of a table
+msgid "Foreign key"
+msgstr "Foreign key"
+
+#. widget: explanation
+msgid "`customer_id` points to a row in `customers`. Orders 5001, 5002 and 5005 all belong to customer 101, Nadia. Postgres refuses a number that does not exist there."
+msgstr "`customer_id` nunjuk ke satu baris di `customers`. Pesanan 5001, 5002, dan 5005 semuanya milik pelanggan 101, Nadia. Nomor yang nggak ada di situ ditolak Postgres."
+
+#. widget: part of a table
+msgid "NULL"
+msgstr "NULL"
+
+#. widget: explanation
+msgid "Nobody wrote down the bean of order 5006. `NULL` means *unknown*, which is different from an empty text or a zero."
+msgstr "Nggak ada yang nyatet kopi buat pesanan 5006. `NULL` artinya *nggak diketahui*, dan itu beda dari teks kosong atau nol."
+
+#. widget: explanation
+msgid "`SELECT` lists the columns you want to see. Put a comma between them, but not after the last one."
+msgstr "`SELECT` isinya daftar kolom yang mau kamu lihat. Kasih koma di antaranya, tapi jangan setelah kolom terakhir."
+
+#. widget: explanation
+msgid "`FROM` says which table to look in."
+msgstr "`FROM` nyebutin datanya dicari di tabel mana."
+
+#. widget: explanation
+msgid "`WHERE` keeps the rows that match and skips the rest. `'paid'` is a piece of text, so it goes in single quotes."
+msgstr "`WHERE` cuma ngambil baris yang cocok, sisanya dilewatin. `'paid'` itu teks, jadi ditulis di dalam kutip satu."
+
+#. widget: explanation
+msgid "`ORDER BY` sorts the rows. `DESC` is short for *descending*, so the highest price comes first. Without it, the lowest does."
+msgstr "`ORDER BY` ngurutin baris. `DESC` itu singkatan dari *descending*, alias menurun, jadi harga tertinggi muncul duluan. Tanpa itu, yang muncul duluan harga terendah."
+
+#. widget: explanation
+msgid "`LIMIT` stops after that many rows. The semicolon marks the end of the query, like the full stop after a sentence."
+msgstr "`LIMIT` berhenti setelah dapat baris sebanyak itu. Titik koma nandain akhir query, kayak titik di akhir kalimat."
+
+#. widget: note
+msgid "Calculated as trips × (network + 0.2 ms of work), one after the other. Two milliseconds is common between two machines in one data centre region."
+msgstr "Dihitung dari jumlah bolak-balik × (jaringan + 0.2 ms kerja), satu demi satu. Dua milidetik itu wajar antara dua mesin di satu region data center."
+
+#. widget: note, keep the words in braces
+msgid "**{pages} pages** read, **{ms} ms**, with three processes working at once."
+msgstr "**{pages} page** dibaca, **{ms} ms**, dengan tiga proses yang kerja bareng."
+
+#. widget: note, keep the words in braces
+msgid "**{pages} pages** read, **{ms} ms**: 3 of the index, then the 50 pages that hold the rows."
+msgstr "**{pages} page** dibaca, **{ms} ms**: 3 page index, terus 50 page tempat baris-barisnya disimpan."
+
+#. widget: note, keep the words in braces
+msgid "Each square stands for {perSquare} pages of 8 KB. The table has {pages} of them."
+msgstr "Tiap kotak mewakili {perSquare} page berukuran 8 KB. Tabelnya punya {pages} page."
