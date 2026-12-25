@@ -1,0 +1,22 @@
+// The pages: everything in src/ and what it imports. They run in a browser, so nothing here may use Node.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM"],
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "paths": {
+      // The short names for imports. Vite, Vitest and Playwright read them from here too.
+      "@/*": ["./src/*"],
+      "@engine/*": ["./engine/*"],
+      "@generated": ["./generated/index.ts"],
+      "@generated/*": ["./generated/*"],
+      // The React part of Paraglide only needs these types. The main file of Paraglide also has its Vite plugin in it.
+      // That one loads the types of Node, and then TypeScript wouldn't complain about `node:fs` in a component.
+      "@inlang/paraglide-js": ["./node_modules/@inlang/paraglide-js/dist/compiler/types.d.ts"]
+    }
+  },
+  "include": ["src"],
+  // These run in Node: see tsconfig.tests.json.
+  "exclude": ["src/**/__tests__"]
+}

@@ -1,0 +1,11 @@
+// The tests of the pages. They run in Node, but they also use what a page has: a browser test sends functions into the
+// page, and a unit test imports code of the app. So they get the short names for imports from the config of the app.
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "types": ["node", "vite/client"]
+  },
+  "include": ["e2e", "src/**/__tests__"],
+  // Without this line, the one from the config of the app would leave out the unit tests.
+  "exclude": []
+}

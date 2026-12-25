@@ -1,0 +1,578 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Triggers and stored procedures: rules inside the database"
+msgstr "Trigger dan stored procedure: aturan di dalam database"
+
+#. episode: the question it answers
+msgid "How does the database enforce a rule no matter who writes to it?"
+msgstr "Gimana caranya database ngejaga aturan, siapa pun yang nulis datanya?"
+
+#. drill: title
+msgid "A log for every new price"
+msgstr "Log buat tiap harga baru"
+
+#. drill: title
+msgid "No bag without a reason"
+msgstr "Nggak ada bungkus tanpa alasan"
+
+#. message: channel and time
+msgid "#general · month 7"
+msgstr "#general · bulan ke-7"
+
+#. message from maya
+msgid "The price of *Bali Kintamani* has changed **twice** this week, and nobody can tell me who did it or what it was before. I change prices on the admin page, Bima's import script does it when a roastery sends a new list, and now and then one of us fixes one by hand in SQL. Bima's refund script also put two bags back into the stock and forgot to write it down. Can't the database keep track of this by itself, whoever writes to it?"
+msgstr "Harga *Bali Kintamani* udah berubah **dua kali** minggu ini, dan nggak ada yang bisa bilang siapa yang ngubah, atau berapa harga sebelumnya. Aku ngubah harga lewat halaman admin, script impor punya Bima ngubahnya waktu ada roastery yang ngirim daftar baru, dan kadang salah satu dari kita ngubahnya manual lewat SQL. Script refund punya Bima juga ngembaliin dua bungkus ke stok, tapi lupa nyatet. Database-nya bisa nyatet sendiri nggak, siapa pun yang nulis ke situ?"
+
+#. section title
+msgid "Functions: a small helper inside SQL"
+msgstr "Fungsi: helper kecil di dalam SQL"
+
+#. text
+msgid "A [[Function|function]] is like a button on a calculator: you put values in, and a result comes out. You have used many that come with Postgres, such as `count` and `now`. With `CREATE FUNCTION` you add your own, and then you can use it wherever a value may stand: in `SELECT`, in `WHERE`, or in the access rules of {ep:operations}."
+msgstr "[[Function|Fungsi]] itu kayak tombol di kalkulator: kamu masukin nilai, terus keluar hasilnya. Kamu udah sering pakai fungsi bawaan Postgres, misalnya `count` dan `now`. Dengan `CREATE FUNCTION`, kamu nambahin fungsi buatanmu sendiri, dan fungsi itu bisa kamu pakai di semua tempat yang nerima nilai: di `SELECT`, di `WHERE`, atau di aturan akses dari {ep:operations}."
+
+#. text
+msgid "You can write the body in two languages. `LANGUAGE sql` holds a normal query. `LANGUAGE plpgsql` is PL/pgSQL, the small programming language of Postgres, and adds variables, `IF`, loops and error handling. Start with SQL and change to PL/pgSQL when you need one of these."
+msgstr "Isinya bisa kamu tulis dalam dua bahasa. `LANGUAGE sql` isinya query biasa. `LANGUAGE plpgsql` itu PL/pgSQL, bahasa pemrograman kecil bawaan Postgres, yang nambahin variabel, `IF`, loop, dan penanganan error. Mulai dari SQL, dan pindah ke PL/pgSQL kalau kamu butuh salah satu dari itu."
+
+#. example: title
+msgid "Write your own function"
+msgstr "Tulis fungsimu sendiri"
+
+#. example: tab
+msgid "LANGUAGE sql"
+msgstr "LANGUAGE sql"
+
+#. example: note under the result
+msgid "`$$` marks where the body starts and ends, so you can use normal quotes inside it. Write `EXPLAIN (VERBOSE, COSTS off)` in front of the `SELECT`, and the plan shows `qty * unit_idr` and no function. Postgres has copied the formula into the query. This is called inlining, and it works for many short SQL functions."
+msgstr "`$$` nandain awal dan akhir isi fungsinya, jadi di dalamnya kamu bisa pakai kutip biasa. Tulis `EXPLAIN (VERBOSE, COSTS off)` di depan `SELECT`, dan plan-nya nunjukin `qty * unit_idr`, tanpa fungsi apa pun. Postgres udah nyalin rumusnya ke dalam query. Ini namanya inlining, dan ini jalan di banyak fungsi SQL yang pendek."
+
+#. example: tab
+msgid "LANGUAGE plpgsql"
+msgstr "LANGUAGE plpgsql"
+
+#. example: note under the result
+msgid "`DECLARE` lists the variables, `SELECT … INTO` fills one, and `FOUND` says whether there was a row. Without the `IF`, product 99 would quietly cost `NULL`. The `p_` keeps parameters and columns apart, because Postgres refuses a name that could mean both."
+msgstr "`DECLARE` isinya daftar variabel, `SELECT … INTO` ngisi salah satunya, dan `FOUND` ngasih tahu barisnya ada atau nggak. Tanpa `IF` itu, harga produk 99 diam-diam jadi `NULL`. Awalan `p_` ngebedain parameter dari kolom, soalnya Postgres nolak nama yang bisa berarti dua-duanya."
+
+#. example: tab
+msgid "STABLE or IMMUTABLE"
+msgstr "STABLE atau IMMUTABLE"
+
+#. example: question before the result
+msgid "This index should remember which orders are recent. Does Postgres build it?"
+msgstr "Index ini harusnya ingat pesanan mana yang masih baru. Postgres mau bikin index-nya nggak?"
+
+#. example: note under the result
+msgid "No. An index keeps the answers, so Postgres asks for `IMMUTABLE`: the same input gives the same answer forever. An order that is recent today isn’t recent in two months. With `now()` inside, a function can only be `STABLE`, which promises the same answer within one query. Postgres believes what you write, so a false `IMMUTABLE` gets you an index with outdated answers."
+msgstr "Nggak. Index nyimpen jawabannya, jadi Postgres minta `IMMUTABLE`: input yang sama selamanya ngasih jawaban yang sama. Pesanan yang hari ini masih baru, dua bulan lagi udah nggak baru. Kalau di dalamnya ada `now()`, fungsinya cuma bisa `STABLE`, yang janjinya jawaban yang sama selama satu query. Postgres percaya aja apa yang kamu tulis, jadi `IMMUTABLE` yang nggak benar bikin kamu punya index dengan jawaban yang udah basi."
+
+#. section title
+msgid "Triggers: the register that always prints a receipt"
+msgstr "Trigger: mesin kasir yang selalu nyetak struk"
+
+#. text
+msgid "The cash register in a shop prints a receipt every time the drawer opens. It makes no difference whether Maya opened it, or Tari, or somebody on their first day. A [[Trigger|trigger]] does the same for a table: when a row is inserted, updated or deleted, Postgres runs a function of yours, whoever sent the statement."
+msgstr "Mesin kasir di toko nyetak struk tiap kali lacinya dibuka. Nggak ada bedanya yang buka itu Maya, Tari, atau orang yang baru masuk kerja hari ini. [[Trigger]] ngelakuin hal yang sama buat tabel: waktu ada baris yang di-insert, di-update, atau dihapus, Postgres jalanin fungsi buatanmu, siapa pun yang ngirim perintahnya."
+
+#. text
+msgid "You write two things. The **trigger function** says what to do. It takes no parameters, returns the type `trigger`, and knows the row before the change as `OLD` and after it as `NEW`. `CREATE TRIGGER` then ties the function to a table and says when it runs:"
+msgstr "Ada dua hal yang kamu tulis. **Fungsi trigger** berisi apa yang harus dikerjain. Fungsi ini nggak punya parameter, tipe hasilnya `trigger`, dan dia kenal baris sebelum diubah sebagai `OLD` dan setelah diubah sebagai `NEW`. Terus `CREATE TRIGGER` masang fungsi itu di satu tabel dan nentuin kapan jalannya:"
+
+#. text
+msgid ""
+"- `BEFORE` runs before the row is written. Here you can still refuse the change, or correct `NEW`.\n"
+"- `AFTER` runs once the row is written. This is the place to note in another table what has happened."
+msgstr ""
+"- `BEFORE` jalan sebelum barisnya ditulis. Di sini kamu masih bisa nolak perubahannya, atau ngoreksi `NEW`.\n"
+"- `AFTER` jalan begitu barisnya udah ditulis. Di sini tempatnya nyatet ke tabel lain apa yang barusan terjadi."
+
+#. text
+msgid "Both run in the transaction of the statement. If it is rolled back, the note in the other table disappears too."
+msgstr "Dua-duanya jalan di dalam transaction dari perintah itu. Kalau transaction-nya di-rollback, catatan di tabel lain itu ikut hilang."
+
+#. example: title
+msgid "Watch the prices"
+msgstr "Pantau harganya"
+
+#. example: tab
+msgid "Log with AFTER"
+msgstr "Catat pakai AFTER"
+
+#. example: question before the result
+msgid "The trigger runs for both updates. How many rows are in `price_history`?"
+msgstr "Trigger-nya jalan buat dua update itu. Ada berapa baris di `price_history`?"
+
+#. example: note under the result
+msgid "One. The first `UPDATE` only changed the name, so the `IF` skipped it. `IS DISTINCT FROM` works like `<>`, but also notices a change from or to `NULL`. (This example first creates the empty table `price_history`.)"
+msgstr "Satu. `UPDATE` yang pertama cuma ngubah nama, jadi ketahan di `IF`. `IS DISTINCT FROM` cara kerjanya kayak `<>`, tapi perubahan dari atau ke `NULL` juga ketahuan. (Contoh ini bikin tabel kosong `price_history` dulu.)"
+
+#. example: tab
+msgid "Refuse with BEFORE"
+msgstr "Tolak pakai BEFORE"
+
+#. example: note under the result
+msgid "Somebody forgot a zero. The error stops the `UPDATE`, and the old price stays. A `CHECK` can’t compare the two prices, because it only sees the new row. If a rule does fit into a `CHECK`, use that. And don’t forget `RETURN NEW`: when a `BEFORE` trigger returns `NULL`, Postgres skips the row without an error."
+msgstr "Ada yang kurang ngetik satu nol. Error-nya ngehentiin `UPDATE` itu, dan harga lamanya tetap. `CHECK` nggak bisa ngebandingin dua harga itu, soalnya yang dia lihat cuma baris barunya. Kalau aturannya memang muat di `CHECK`, pakai itu aja. Dan jangan lupa `RETURN NEW`: kalau trigger `BEFORE` ngasih `NULL`, Postgres ngelewatin barisnya tanpa error."
+
+#. text
+msgid "Maya also asked who it was. Give `price_history` a column with `DEFAULT current_user`, and Postgres notes the role that made the change. That tells you something once every program has a role of its own, as in {ep:operations}."
+msgstr "Maya juga nanya siapa yang ngubah. Kasih `price_history` kolom dengan `DEFAULT current_user`, dan Postgres nyatet role yang ngelakuin perubahannya. Ini baru berguna kalau tiap program udah punya role sendiri, kayak di {ep:operations}."
+
+#. comparison: title
+msgid "Who keeps the log?"
+msgstr "Siapa yang ngisi log-nya?"
+
+#. comparison: label
+msgid "Every program, if it remembers"
+msgstr "Tiap program, kalau ingat"
+
+#. comparison: label
+msgid "The table itself"
+msgstr "Tabelnya sendiri"
+
+#. comparison: why
+msgid "The price changes twice in both versions. In the first one, only the admin page knows about the log, so nobody can see where Rp 85.000 came from. In the second one, the import script is logged without knowing it, and so is every program that somebody writes next year. The function here is the one from above without its `IF`, because `WHEN` asks the question before Postgres even calls it."
+msgstr "Di dua versi ini, harganya berubah dua kali. Di versi pertama, cuma halaman admin yang tahu soal log-nya, jadi nggak ada yang bisa lihat Rp 85.000 itu datang dari mana. Di versi kedua, script impornya ikut tercatat tanpa perlu tahu apa-apa, begitu juga semua program yang baru ditulis tahun depan. Fungsinya sama kayak yang di atas, cuma tanpa `IF`, soalnya `WHEN` udah nanya duluan, bahkan sebelum Postgres manggil fungsinya."
+
+#. idea: title
+msgid "Triggers hide work"
+msgstr "Trigger kerjanya nggak kelihatan"
+
+#. idea
+msgid "Nothing in an `UPDATE` tells you that the table has a trigger. That costs you something:"
+msgstr "Dari `UPDATE` aja, kamu nggak bisa tahu kalau tabelnya punya trigger. Itu ada ongkosnya:"
+
+#. idea
+msgid ""
+"- Somebody changes a price and wonders why a second table has changed as well. In `psql`, `\\d products` lists the triggers of a table.\n"
+"- `FOR EACH ROW` means once per row. An import that changes 50,000 prices also calls your function 50,000 times.\n"
+"- An `AFTER` trigger that updates its own table can set itself off again and again, until Postgres stops with an error. To change the row itself, set `NEW.price_idr` in a `BEFORE` trigger."
+msgstr ""
+"- Ada yang ngubah harga, terus bingung kenapa tabel lain ikut berubah. Di `psql`, `\\d products` nampilin trigger apa aja yang ada di satu tabel.\n"
+"- `FOR EACH ROW` artinya sekali per baris. Impor yang ngubah 50.000 harga juga manggil fungsimu 50.000 kali.\n"
+"- Trigger `AFTER` yang nge-update tabelnya sendiri bisa bikin dirinya jalan lagi dan lagi, sampai Postgres berhenti dengan error. Kalau yang mau kamu ubah baris itu sendiri, isi `NEW.price_idr` di trigger `BEFORE`."
+
+#. idea
+msgid "So keep trigger functions short, and use them for rules that must hold for everybody."
+msgstr "Jadi, fungsi trigger sebaiknya pendek, dan pakai cuma buat aturan yang harus berlaku buat semua orang."
+
+#. section title
+msgid "Stored procedures: multi-step work and batch commits"
+msgstr "Stored procedure: kerja beberapa langkah dan commit per batch"
+
+#. text
+msgid "When the shop closes, somebody goes through a checklist: count the cash, clean the machine, lock the door. You start it once and work from top to bottom. A [[Stored procedure|stored procedure]] is such a list for the database. You write it with `CREATE PROCEDURE` and start it with `CALL`."
+msgstr "Waktu toko tutup, ada yang ngikutin checklist: hitung uangnya, bersihin mesinnya, kunci pintunya. Mulainya sekali, terus dikerjain dari atas sampai bawah. [[Stored procedure]] itu daftar kayak gitu buat database. Kamu nulisnya pakai `CREATE PROCEDURE` dan jalaninnya pakai `CALL`."
+
+#. text
+msgid "It looks much like a function. The difference is the transaction. A function runs as a part of somebody's query, so it can't commit. A procedure runs on its own, so it may `COMMIT` between two steps."
+msgstr "Bentuknya mirip fungsi. Bedanya ada di transaction. Fungsi jalan sebagai bagian dari query yang manggil, jadi nggak bisa commit. Procedure jalan sendiri, jadi boleh `COMMIT` di antara dua langkah."
+
+#. text
+msgid "You need that for long jobs. If you change a million rows in one transaction, all of them stay locked until the end, and everybody else who wants to change one of them waits, as in {ep:locks}. With a `COMMIT` after every batch, nobody waits long."
+msgstr "Kamu butuh itu buat pekerjaan yang lama. Kalau kamu ngubah sejuta baris dalam satu transaction, semuanya tetap di-lock sampai selesai, dan siapa pun yang mau ngubah salah satunya harus nunggu, kayak di {ep:locks}. Dengan `COMMIT` setelah tiap batch, nggak ada yang nunggu lama."
+
+#. example: title
+msgid "Run a checklist with CALL"
+msgstr "Jalanin checklist pakai CALL"
+
+#. example: tab
+msgid "Two steps, one CALL"
+msgstr "Dua langkah, satu CALL"
+
+#. example: note under the result
+msgid "There is no `COMMIT` inside, so the `CALL` is a single transaction: either both tables change, or neither does. Bima’s script can’t forget the second step any more. (This example first creates the table `stock_movements` and adds 1,000 old webhook events for the next tab.)"
+msgstr "Di dalamnya nggak ada `COMMIT`, jadi `CALL` itu satu transaction: dua tabelnya berubah semua, atau nggak sama sekali. Script punya Bima nggak bisa lupa langkah kedua lagi. (Contoh ini bikin tabel `stock_movements` dulu, dan nambahin 1.000 event webhook lama buat tab berikutnya.)"
+
+#. example: tab
+msgid "COMMIT in a loop"
+msgstr "COMMIT di dalam loop"
+
+#. example: question before the result
+msgid "1,000 old events, 400 at a time. How often does the loop commit?"
+msgstr "1.000 event lama, 400 sekali jalan. Loop-nya commit berapa kali?"
+
+#. example: note under the result
+msgid "Three times: after 400, 400 and 200 rows. Each `COMMIT` releases the locks and saves what is done. If the server dies in the third round, the first 800 stay deleted, and the next `CALL` continues from there."
+msgstr "Tiga kali: setelah 400, 400, dan 200 baris. Tiap `COMMIT` ngelepas lock-nya dan nyimpen yang udah beres. Kalau server-nya mati di putaran ketiga, 800 yang pertama tetap terhapus, dan `CALL` berikutnya ngelanjutin dari situ."
+
+#. example: tab
+msgid "COMMIT in a function"
+msgstr "COMMIT di dalam fungsi"
+
+#. example: note under the result
+msgid "Postgres creates the function, but refuses the `COMMIT` when it runs: the transaction belongs to the `SELECT` around it. You get the same error if you `CALL` a procedure with a `COMMIT` between your own `BEGIN` and `COMMIT`."
+msgstr "Postgres mau bikin fungsinya, tapi nolak `COMMIT` waktu fungsinya jalan: transaction itu punya `SELECT` yang manggil. Error yang sama muncul kalau kamu `CALL` procedure yang berisi `COMMIT` di antara `BEGIN` dan `COMMIT` punyamu sendiri."
+
+#. text
+msgid "A function or a procedure normally has the rights of whoever calls it. This is `SECURITY INVOKER`, the default. With `SECURITY DEFINER`, it has the rights of its owner, so you can allow a [[role]] one single action: Tari's packing app may call `restock_product`, but can't touch `inventory` in any other way. A procedure with `SECURITY DEFINER` can't `COMMIT`."
+msgstr "Biasanya, fungsi atau procedure punya hak yang sama kayak siapa pun yang manggil. Ini `SECURITY INVOKER`, dan itu default-nya. Dengan `SECURITY DEFINER`, haknya ikut pemiliknya, jadi kamu bisa ngebolehin satu [[role]] ngelakuin satu hal aja: aplikasi packing punya Tari boleh manggil `restock_product`, tapi nggak bisa nyentuh `inventory` lewat cara lain. Procedure dengan `SECURITY DEFINER` nggak bisa `COMMIT`."
+
+#. idea: title
+msgid "Borrowed rights need a fixed search_path"
+msgstr "Hak pinjaman butuh search_path yang tetap"
+
+#. idea
+msgid "When you write `inventory`, Postgres looks for it in a list of schemas, which are like folders for tables. This list is the `search_path`, and whoever calls your procedure can change it. An attacker puts a table or a function with the same name into a schema of their own and moves that to the front. Then your procedure uses theirs, with the rights of its owner."
+msgstr "Kalau kamu nulis `inventory`, Postgres nyarinya di daftar schema, yang mirip folder buat tabel. Daftar ini namanya `search_path`, dan siapa pun yang manggil procedure-mu bisa ngubahnya. Penyerang naruh tabel atau fungsi dengan nama yang sama di schema miliknya, terus mindahin schema itu ke urutan paling depan. Akhirnya procedure-mu malah pakai punya dia, dengan hak dari pemilik procedure-nya."
+
+#. idea
+msgid "So with every `SECURITY DEFINER`, add `SET search_path = ''` and write the schema in front of each name, such as `public.inventory`. By default, everybody may call a new procedure. Take that right away with `REVOKE EXECUTE ON PROCEDURE … FROM PUBLIC`, and `GRANT` it to the role that needs it. {ep:operations} explains roles and rights."
+msgstr "Jadi di tiap `SECURITY DEFINER`, tambahin `SET search_path = ''` dan tulis schema-nya di depan tiap nama, misalnya `public.inventory`. Secara default, semua orang boleh manggil procedure baru. Cabut hak itu pakai `REVOKE EXECUTE ON PROCEDURE … FROM PUBLIC`, terus `GRANT` ke role yang butuh. Soal role dan hak dibahas di {ep:operations}."
+
+#. section title
+msgid "Keep in Postgres, or keep in TypeScript?"
+msgstr "Simpan di Postgres, atau di TypeScript?"
+
+#. text
+msgid "Code in the database holds for every writer. On the other hand, it is harder to test, and a change to it is a migration and not a normal deploy. Three questions help: does it have to hold for everybody who writes, does it have to talk to the outside world, and how often will it change?"
+msgstr "Kode di dalam database berlaku buat semua yang nulis ke situ. Di sisi lain, kode itu lebih susah dites, dan tiap perubahannya berarti migrasi, bukan deploy biasa. Ada tiga pertanyaan yang ngebantu: aturannya harus berlaku buat semua yang nulis nggak, harus ngobrol dengan dunia luar nggak, dan seberapa sering bakal berubah?"
+
+#. table: caption
+msgid "Where to put it"
+msgstr "Mana yang cocok di mana"
+
+#. table: head
+msgid "The job"
+msgstr "Pekerjaannya"
+
+#. table: head
+msgid "Put it in"
+msgstr "Taruh di"
+
+#. table: head
+msgid "Because"
+msgstr "Alasannya"
+
+#. table: cell
+msgid "An audit log, or an `updated_at` that several programs have to set"
+msgstr "Audit log, atau `updated_at` yang harus diisi beberapa program"
+
+#. table: cell
+msgid "A trigger"
+msgstr "Trigger"
+
+#. table: cell
+msgid "No writer can forget it."
+msgstr "Nggak ada program yang bisa lupa."
+
+#. table: cell
+msgid "A small calculation, or a check for a policy such as `current_customer()`"
+msgstr "Hitungan kecil, atau pengecekan buat policy, misalnya `current_customer()`"
+
+#. table: cell
+msgid "A function"
+msgstr "Fungsi"
+
+#. table: cell
+msgid "It works inside every query."
+msgstr "Bisa dipakai di dalam semua query."
+
+#. table: cell
+msgid "Cleaning up or archiving millions of rows"
+msgstr "Bersihin atau ngarsipin jutaan baris"
+
+#. table: cell
+msgid "A stored procedure"
+msgstr "Stored procedure"
+
+#. table: cell
+msgid "It can `COMMIT` after every batch."
+msgstr "Bisa `COMMIT` setelah tiap batch."
+
+#. table: cell
+msgid "Asking Midtrans, sending an email, any HTTP request"
+msgstr "Nanya ke Midtrans, ngirim email, request HTTP apa pun"
+
+#. table: cell
+msgid "TypeScript"
+msgstr "TypeScript"
+
+#. table: cell
+msgid "Inside a transaction, your locks wait for the answer, and a rollback can’t take the email back."
+msgstr "Di dalam transaction, lock-mu ikut nunggu jawabannya, dan rollback nggak bisa narik balik emailnya."
+
+#. table: cell
+msgid "Promo rules that marketing changes every week"
+msgstr "Aturan promo yang diubah tim marketing tiap minggu"
+
+#. table: cell
+msgid "They need unit tests, a review and a quick deploy."
+msgstr "Butuh unit test, review, dan deploy yang cepat."
+
+#. snippet: title
+msgid "Call a procedure from your code"
+msgstr "Panggil procedure dari kodemu"
+
+#. snippet: text
+msgid "`CALL` takes bind parameters like every other statement. This `restock_product` has a third parameter for the reason, and you write it yourself in the second drill below."
+msgstr "`CALL` nerima bind parameter, sama kayak perintah lain. `restock_product` yang ini punya parameter ketiga buat alasannya, dan kamu nulisnya sendiri di latihan kedua di bawah."
+
+#. snippet: text
+msgid "If a procedure has a `COMMIT` inside, send its `CALL` with `pool.query` and not through `withTransaction` from {ep:transactions}, because it can't commit inside your open transaction."
+msgstr "Kalau di dalam procedure-nya ada `COMMIT`, kirim `CALL` itu pakai `pool.query`, jangan lewat `withTransaction` dari {ep:transactions}, soalnya procedure itu nggak bisa commit di dalam transaction-mu yang masih terbuka."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "A function uses `now()` to tell how many days old an order is. Postgres refuses to index it, so a colleague changes `STABLE` to `IMMUTABLE`, and the index is built. What happens next?"
+msgstr "Satu fungsi pakai `now()` buat ngitung umur pesanan dalam hari. Postgres nolak bikin index dari situ, jadi rekan kerjamu ngubah `STABLE` jadi `IMMUTABLE`, dan index-nya berhasil dibuat. Setelah itu apa yang terjadi?"
+
+#. right answer
+msgid "The index returns outdated answers"
+msgstr "Index-nya ngasih jawaban yang udah basi"
+
+#. wrong answer
+msgid "Postgres updates the index every day"
+msgstr "Postgres nge-update index-nya tiap hari"
+
+#. hint after a wrong answer
+msgid "What did the colleague promise Postgres with this word?"
+msgstr "Dengan kata itu, rekanmu janji apa ke Postgres?"
+
+#. wrong answer
+msgid "Nothing bad, it is only faster now"
+msgstr "Nggak ada masalah, cuma jadi lebih cepat"
+
+#. hint after a wrong answer
+msgid "The index keeps the answer from the day the row was written. What should the function say a week later?"
+msgstr "Index-nya nyimpen jawaban dari hari waktu barisnya ditulis. Seminggu kemudian, fungsinya harusnya bilang apa?"
+
+#. why the answer is right
+msgid "`IMMUTABLE` promises the same answer forever, so Postgres calculates it once per row and keeps it. But an order gets older every day. Index `created_at` and compare that with `now()` in the query."
+msgstr "`IMMUTABLE` janji kalau jawabannya selamanya sama, jadi Postgres ngitungnya sekali per baris terus nyimpen hasilnya. Padahal umur pesanan nambah tiap hari. Kasih index ke `created_at`, dan bandingin kolom itu dengan `now()` di query-nya."
+
+#. question
+msgid "A trigger on `customers` writes to a log `IF NEW.nickname <> OLD.nickname`. Dimas has no nickname yet, and now he picks one. What happens?"
+msgstr "Satu trigger di `customers` nulis ke log `IF NEW.nickname <> OLD.nickname`. Dimas belum punya nickname, dan sekarang dia milih satu. Apa yang terjadi?"
+
+#. wrong answer
+msgid "It is saved and logged, with `NULL` as the old one"
+msgstr "Tersimpan dan tercatat, dengan `NULL` sebagai nickname lama"
+
+#. hint after a wrong answer
+msgid "What does a comparison with `NULL` give, and what does `IF` make of that?"
+msgstr "Perbandingan dengan `NULL` hasilnya apa, dan `IF` ngapain dengan hasil itu?"
+
+#. wrong answer
+msgid "The `UPDATE` fails, and nothing is saved"
+msgstr "`UPDATE` itu gagal, dan nggak ada yang tersimpan"
+
+#. hint after a wrong answer
+msgid "You can compare with `NULL` without an error. What is the result?"
+msgstr "Ngebandingin dengan `NULL` nggak bikin error. Hasilnya apa?"
+
+#. right answer
+msgid "It is saved, but not logged"
+msgstr "Tersimpan, tapi nggak tercatat di log"
+
+#. why the answer is right
+msgid "A comparison with `NULL` is *unknown*, and `IF` only goes on when its condition is true. So the first nickname is never logged, and neither is one that gets removed. `IS DISTINCT FROM` notices both."
+msgstr "Perbandingan dengan `NULL` hasilnya *unknown*, dan `IF` cuma lanjut kalau syaratnya true. Jadi nickname pertama nggak pernah tercatat, begitu juga nickname yang dihapus. `IS DISTINCT FROM` sadar dua-duanya."
+
+#. question
+msgid "Every email address has to be stored in lower case, whichever program saves it. Which trigger on `customers` does that?"
+msgstr "Semua alamat email harus disimpan dalam huruf kecil, program apa pun yang nyimpen. Trigger mana di `customers` yang bisa ngelakuin itu?"
+
+#. wrong answer
+msgid "An `AFTER` trigger that changes `NEW.email`"
+msgstr "Trigger `AFTER` yang ngubah `NEW.email`"
+
+#. hint after a wrong answer
+msgid "What has already happened to the row when `AFTER` runs?"
+msgstr "Waktu `AFTER` jalan, apa yang udah terjadi ke barisnya?"
+
+#. right answer
+msgid "A `BEFORE` trigger that changes `NEW.email`"
+msgstr "Trigger `BEFORE` yang ngubah `NEW.email`"
+
+#. wrong answer
+msgid "An `AFTER` trigger that runs an `UPDATE` on the row"
+msgstr "Trigger `AFTER` yang jalanin `UPDATE` ke baris itu"
+
+#. hint after a wrong answer
+msgid "That `UPDATE` changes `customers` as well. What does your trigger do then?"
+msgstr "`UPDATE` itu ngubah `customers` juga. Terus trigger-mu ngapain?"
+
+#. why the answer is right
+msgid "Before the row is written, you can still change `NEW`, and Postgres stores what the function returns. Afterwards it is too late for that, and an `UPDATE` on the same table sets the trigger off again."
+msgstr "Sebelum barisnya ditulis, `NEW` masih bisa kamu ubah, dan yang disimpan Postgres itu hasil dari fungsinya. Setelah itu udah telat, dan `UPDATE` ke tabel yang sama bikin trigger-nya jalan lagi."
+
+#. question
+msgid "An import changes 50,000 prices with a single `UPDATE`. Since the table has a `FOR EACH ROW` trigger that writes a log, the import takes much longer. Why?"
+msgstr "Satu impor ngubah 50.000 harga dengan satu `UPDATE`. Sejak tabelnya punya trigger `FOR EACH ROW` yang nulis log, impornya jadi jauh lebih lama. Kenapa?"
+
+#. wrong answer
+msgid "The log table has no index yet"
+msgstr "Tabel log-nya belum punya index"
+
+#. hint after a wrong answer
+msgid "An index helps you to find rows. What does the trigger do with the log?"
+msgstr "Index ngebantu buat nyari baris. Trigger-nya ngapain ke log itu?"
+
+#. wrong answer
+msgid "The trigger locks the whole table"
+msgstr "Trigger-nya nge-lock seluruh tabel"
+
+#. hint after a wrong answer
+msgid "An `UPDATE` locks the rows that it changes, with or without a trigger. What does `FOR EACH ROW` say?"
+msgstr "`UPDATE` nge-lock baris yang diubah, ada trigger atau nggak. `FOR EACH ROW` artinya apa?"
+
+#. right answer
+msgid "The trigger function runs 50,000 times"
+msgstr "Fungsi trigger-nya jalan 50.000 kali"
+
+#. why the answer is right
+msgid "It is one statement for you, but one call and one `INSERT` for every row that changes. For big imports there is `FOR EACH STATEMENT`: the function runs once, gets all old and new rows as two tables, and can log them with a single `INSERT`."
+msgstr "Buat kamu itu satu perintah, tapi tiap baris yang berubah berarti satu panggilan dan satu `INSERT`. Buat impor besar ada `FOR EACH STATEMENT`: fungsinya jalan sekali, dapat semua baris lama dan baru sebagai dua tabel, dan bisa nyatet semuanya dengan satu `INSERT`."
+
+#. question
+msgid "A nightly job deletes two million old events in batches, and each batch has to be saved right away. How do you write it?"
+msgstr "Ada job tiap malam yang ngehapus dua juta event lama per batch, dan tiap batch harus langsung disimpan. Nulisnya gimana?"
+
+#. right answer
+msgid "As a procedure"
+msgstr "Sebagai procedure"
+
+#. wrong answer
+msgid "As a function, because it can return how many rows it deleted"
+msgstr "Sebagai fungsi, soalnya bisa ngasih tahu berapa baris yang dihapus"
+
+#. hint after a wrong answer
+msgid "That would be nice to know. But whose transaction does a function run in?"
+msgstr "Memang enak kalau tahu. Tapi fungsi itu jalan di transaction punya siapa?"
+
+#. wrong answer
+msgid "As either of them, because both can have a loop"
+msgstr "Yang mana aja, soalnya dua-duanya bisa pakai loop"
+
+#. hint after a wrong answer
+msgid "The loop works in both. What has to happen after each batch?"
+msgstr "Loop-nya memang jalan di dua-duanya. Setelah tiap batch, apa yang harus terjadi?"
+
+#. why the answer is right
+msgid "Only a procedure can `COMMIT` between two batches. A function runs inside the query that calls it, so all two million rows would stay locked until the end, and an error in the last batch would bring every one of them back."
+msgstr "Cuma procedure yang bisa `COMMIT` di antara dua batch. Fungsi jalan di dalam query yang manggil, jadi dua juta baris itu tetap di-lock sampai akhir, dan satu error di batch terakhir bakal ngembaliin semuanya."
+
+#. question
+msgid "When an order becomes `refunded`, the customer should get an email. Somebody suggests a trigger that calls the email provider directly. What is wrong with that?"
+msgstr "Waktu pesanan jadi `refunded`, pelanggannya harus dapat email. Ada yang ngusulin trigger yang langsung manggil penyedia emailnya. Masalahnya di mana?"
+
+#. right answer
+msgid "The email may go out for a refund that is rolled back"
+msgstr "Emailnya bisa terkirim buat refund yang akhirnya di-rollback"
+
+#. wrong answer
+msgid "A trigger can’t tell that the status has changed"
+msgstr "Trigger nggak bisa tahu kalau statusnya berubah"
+
+#. hint after a wrong answer
+msgid "What do `OLD` and `NEW` hold?"
+msgstr "`OLD` dan `NEW` isinya apa?"
+
+#. wrong answer
+msgid "The email goes out twice, once for `OLD` and once for `NEW`"
+msgstr "Emailnya terkirim dua kali, sekali buat `OLD` dan sekali buat `NEW`"
+
+#. hint after a wrong answer
+msgid "These are two versions of one row. How often does the trigger run for it?"
+msgstr "Itu dua versi dari satu baris. Buat baris itu, trigger-nya jalan berapa kali?"
+
+#. why the answer is right
+msgid "The trigger runs inside the transaction. If that fails later, the email is already on its way, and while the provider is slow, the order stays locked. Let the trigger add a row to `email_jobs`. A worker sends it after the commit, like the labels in {ep:transactions}."
+msgstr "Trigger-nya jalan di dalam transaction. Kalau setelah itu transaction-nya gagal, emailnya udah telanjur jalan, dan selama penyedianya lambat, pesanannya tetap di-lock. Biar trigger-nya nambahin satu baris ke `email_jobs` aja. Worker ngirim emailnya setelah commit, kayak label di {ep:transactions}."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "Finish the trigger on `products`. For every price that changes, it adds a row with `product_id`, `old_price` and `new_price` to the empty table `price_history`, but **only if `price_idr` is really different**. A new name, or the same price saved again, leaves no row."
+msgstr "Selesaiin trigger di `products`. Buat tiap harga yang berubah, trigger itu nambahin satu baris dengan `product_id`, `old_price`, dan `new_price` ke tabel kosong `price_history`, tapi **cuma kalau `price_idr` benar-benar beda**. Nama baru, atau harga yang sama disimpan lagi, nggak ninggalin baris."
+
+#. drill: task
+msgid "You don't have to update a product yourself. After your SQL has run, several updates put your trigger to the test."
+msgstr "Kamu nggak perlu nge-update produk sendiri. Setelah SQL-mu jalan, ada beberapa update yang nguji trigger-mu."
+
+#. drill: hint
+msgid "The function sees the row twice. `OLD.price_idr` is the price before the `UPDATE`, and `NEW.price_idr` the one after it."
+msgstr "Fungsinya lihat baris itu dua kali. `OLD.price_idr` itu harga sebelum `UPDATE`, dan `NEW.price_idr` harga setelahnya."
+
+#. drill: hint
+msgid "In PL/pgSQL, a condition is written as `IF … THEN … END IF;`."
+msgstr "Di PL/pgSQL, syarat ditulis sebagai `IF … THEN … END IF;`."
+
+#. drill: hint
+msgid "Into the `IF` goes `INSERT INTO price_history (product_id, old_price, new_price) VALUES (OLD.id, …, …);`."
+msgstr "Di dalam `IF`, tulis `INSERT INTO price_history (product_id, old_price, new_price) VALUES (OLD.id, …, …);`."
+
+#. drill: after it is solved
+msgid "You can also give the condition to the trigger, with `WHEN (OLD.price_idr IS DISTINCT FROM NEW.price_idr)`. Then Postgres doesn’t even call the function for the other updates. `AFTER UPDATE OF price_idr` looks similar, but it also runs when somebody saves the same price again."
+msgstr "Syaratnya juga bisa kamu kasih ke trigger-nya, pakai `WHEN (OLD.price_idr IS DISTINCT FROM NEW.price_idr)`. Dengan begitu, buat update yang lain, fungsinya sama sekali nggak dipanggil Postgres. `AFTER UPDATE OF price_idr` kelihatannya mirip, tapi itu juga jalan waktu ada yang nyimpen harga yang sama lagi."
+
+#. drill: what the hidden dataset adds
+msgid "Some prices are different there, and one product already has the price that it is about to get."
+msgstr "Di situ beberapa harganya beda, dan ada satu produk yang harganya udah pas di harga barunya."
+
+#. drill: task
+msgid "Write the procedure `restock_product(p_product_id BIGINT, p_bags INT, p_reason TEXT)`. It adds the bags to `inventory`, and creates the row if the product has none yet. It also writes the product, the number of bags and the reason to `product_id`, `delta` and `reason` in `stock_movements`."
+msgstr "Tulis procedure `restock_product(p_product_id BIGINT, p_bags INT, p_reason TEXT)`. Procedure ini nambahin bungkusnya ke `inventory`, dan bikin barisnya kalau produknya belum punya. Selain itu, produk, jumlah bungkus, dan alasannya ditulis ke `product_id`, `delta`, dan `reason` di `stock_movements`."
+
+#. drill: task
+msgid "You only create the procedure. After your SQL has run, it is called for a few deliveries and a refund, also for product 9, which is new and not in `inventory` yet."
+msgstr "Kamu cuma bikin procedure-nya. Setelah SQL-mu jalan, procedure itu dipanggil buat beberapa kiriman dan satu refund, termasuk buat produk 9, yang baru dan belum ada di `inventory`."
+
+#. drill: hint
+msgid "An `UPDATE` changes nothing if the product has no row. Which statement inserts a row, or changes the one that is there?"
+msgstr "`UPDATE` nggak ngubah apa-apa kalau produknya nggak punya baris. Perintah mana yang nge-insert baris, atau ngubah baris yang udah ada?"
+
+#. drill: hint
+msgid "`ON CONFLICT (product_id) DO UPDATE SET bags = inventory.bags + EXCLUDED.bags` adds to the old number."
+msgstr "`ON CONFLICT (product_id) DO UPDATE SET bags = inventory.bags + EXCLUDED.bags` nambahin ke angka yang lama."
+
+#. drill: hint
+msgid "The second step is a normal `INSERT INTO stock_movements (product_id, delta, reason)` with the three parameters."
+msgstr "Langkah kedua itu `INSERT INTO stock_movements (product_id, delta, reason)` biasa dengan tiga parameternya."
+
+#. drill: after it is solved
+msgid "From now on, the admin page, the import and the refund script can all send the same `CALL`. To make sure that nobody goes around it, take away their right to write to `inventory`, and make the procedure `SECURITY DEFINER` with a fixed `search_path`."
+msgstr "Mulai sekarang, halaman admin, script impor, dan script refund bisa ngirim `CALL` yang sama. Supaya nggak ada yang lewat jalan lain, cabut hak mereka buat nulis ke `inventory`, dan jadiin procedure-nya `SECURITY DEFINER` dengan `search_path` yang tetap."
+
+#. drill: what the hidden dataset adds
+msgid "The stock there starts from different numbers, and product 9 already has a row."
+msgstr "Di situ stok awalnya beda, dan produk 9 udah punya baris."
+
+#. link to the documentation
+msgid "Functions"
+msgstr "Fungsi"
+
+#. link to the documentation
+msgid "Triggers"
+msgstr "Trigger"
+
+#. link to the documentation
+msgid "Stored procedures"
+msgstr "Stored procedure"
+
+#. link to the documentation
+msgid "PL/pgSQL"
+msgstr "PL/pgSQL"
+
+#. episode: goal
+msgid "Write a SQL or PL/pgSQL function"
+msgstr "Tulis fungsi SQL atau PL/pgSQL"
+
+#. episode: goal
+msgid "Log and guard changes with a trigger"
+msgstr "Catat dan jaga perubahan pakai trigger"
+
+#. episode: goal
+msgid "Know when to use a stored procedure vs TypeScript"
+msgstr "Tahu kapan pakai stored procedure, kapan pakai TypeScript"

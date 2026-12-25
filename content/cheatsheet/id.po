@@ -1,0 +1,1088 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. cheat sheet: section
+msgid "Read rows"
+msgstr "Baca baris"
+
+#. card: title
+msgid "Pick columns and rows"
+msgstr "Pilih kolom dan baris"
+
+#. card: other words people look for
+msgid "sort top newest select *"
+msgstr "urutin urutkan mengurutkan urutan ambil pilih tampilkan terbaru teratas"
+
+#. syntax table: what the reader wants
+msgid "A full query"
+msgstr "Query lengkap"
+
+#. syntax table: what the reader wants
+msgid "Some columns"
+msgstr "Beberapa kolom"
+
+#. syntax table: what the reader wants
+msgid "Sort, take ten"
+msgstr "Urutin, ambil sepuluh"
+
+#. card: note
+msgid "Name the columns you need. End the sort with a unique column such as `id`, because rows with the same time can otherwise change places between two runs. `GROUP BY` and `HAVING` go between `WHERE` and `ORDER BY`."
+msgstr "Sebutin kolom yang kamu butuhin. Tutup urutannya dengan kolom yang unik kayak `id`, soalnya kalau nggak, baris yang waktunya sama bisa tukar tempat tiap kali query-nya jalan. `GROUP BY` dan `HAVING` ditaruh di antara `WHERE` dan `ORDER BY`."
+
+#. card: what it replaces
+msgid "`SELECT *` in application code, which also fetches the columns you don’t use"
+msgstr "`SELECT *` di kode aplikasi, yang juga ngambil kolom yang nggak kamu pakai"
+
+#. card: title
+msgid "Filter by a list, a range or NULL"
+msgstr "Filter pakai daftar, rentang, atau NULL"
+
+#. card: other words people look for
+msgid "filter is null"
+msgstr "saring menyaring syarat kondisi antara kosong"
+
+#. syntax table: what the reader wants
+msgid "One of a list"
+msgstr "Salah satu dari daftar"
+
+#. syntax table: what the reader wants
+msgid "In a range"
+msgstr "Dalam rentang"
+
+#. syntax table: what the reader wants
+msgid "Has a value"
+msgstr "Ada nilainya"
+
+#. syntax table: what the reader wants
+msgid "Has no value"
+msgstr "Nggak ada nilainya"
+
+#. card: note
+msgid "`BETWEEN` includes both ends, which is fine for whole numbers. For timestamps, see “Get everything from one month”."
+msgstr "`BETWEEN` nyakup kedua ujungnya, dan itu nggak masalah buat bilangan bulat. Buat timestamp, lihat \"Ambil semua dari satu bulan\"."
+
+#. card: what it replaces
+msgid "`bean <> NULL`, which never matches a row"
+msgstr "`bean <> NULL`, yang nggak pernah cocok dengan baris mana pun"
+
+#. card: title
+msgid "Combine AND and OR"
+msgstr "Gabungin AND dan OR"
+
+#. card: other words people look for
+msgid "parentheses brackets both either not"
+msgstr "kurung dan atau keduanya dua-duanya salah satu bukan"
+
+#. syntax table: what the reader wants
+msgid "And, or"
+msgstr "Dan, atau"
+
+#. card: note
+msgid "Postgres evaluates `AND` before `OR`. Without the parentheses, you would also get every order over Rp 150.000, whatever its status."
+msgstr "Postgres ngerjain `AND` sebelum `OR`. Tanpa tanda kurungnya, kamu juga dapat semua pesanan di atas Rp 150.000, apa pun statusnya."
+
+#. card: title
+msgid "Search text, ignoring capitals"
+msgstr "Cari teks tanpa peduli huruf besar-kecil"
+
+#. card: other words people look for
+msgid "like contains autocomplete case insensitive upper lower"
+msgstr "mencari pencarian berisi mengandung kapital abaikan"
+
+#. syntax table: what the reader wants
+msgid "Contains a word"
+msgstr "Berisi satu kata"
+
+#. card: note
+msgid "`%` stands for any number of characters and `_` for exactly one. On a big table, this is slow without the index from “Speed up a search inside a word”."
+msgstr "`%` mewakili berapa pun karakter, dan `_` persis satu karakter. Di tabel besar, ini lambat tanpa index dari \"Percepat pencarian di dalam kata\"."
+
+#. card: title
+msgid "Put user input into a query"
+msgstr "Masukin input user ke query"
+
+#. card: other words people look for
+msgid "sql injection placeholder prepared statement"
+msgstr "masukan pengguna parameter variabel aman injeksi"
+
+#. syntax table: what the reader wants
+msgid "User input"
+msgstr "Input user"
+
+#. card: note
+msgid "Your driver sends the value separately, so it can never run as SQL. `$1` can only stand for a value. If visitors choose a column or a sort direction, pick it from a fixed list in your code."
+msgstr "Driver-mu ngirim nilainya terpisah, jadi nilai itu nggak bakal pernah jalan sebagai SQL. `$1` cuma bisa mewakili nilai. Kalau pengunjung boleh milih kolom atau arah urutan, ambil pilihannya dari daftar tetap di kodemu."
+
+#. card: what it replaces
+msgid "gluing the input into the SQL string, which allows SQL injection"
+msgstr "nempelin input-nya ke string SQL, yang ngebuka jalan buat SQL injection"
+
+#. card: title
+msgid "Pass a whole list as one parameter"
+msgstr "Kirim satu daftar utuh sebagai satu parameter"
+
+#. card: other words people look for
+msgid "array many ids"
+msgstr "banyak sekaligus kumpulan larik"
+
+#. syntax table: what the reader wants
+msgid "A list as one input"
+msgstr "Daftar jadi satu input"
+
+#. card: note
+msgid "With `pg`, put the array inside the array of parameters: `[[101, 102]]`. An empty list works too, and matches no rows."
+msgstr "Di `pg`, taruh array-nya di dalam array parameter: `[[101, 102]]`. Daftar kosong juga bisa, dan nggak ada baris yang cocok."
+
+#. card: what it replaces
+msgid "building `IN ($1, $2, $3, …)` in a loop"
+msgstr "nyusun `IN ($1, $2, $3, …)` di dalam loop"
+
+#. card: title
+msgid "List each value once"
+msgstr "Tampilin tiap nilai sekali aja"
+
+#. card: other words people look for
+msgid "distinct unique duplicates different"
+msgstr "unik duplikat ganda dobel beda berbeda berulang"
+
+#. syntax table: what the reader wants
+msgid "Each value once"
+msgstr "Tiap nilai sekali"
+
+#. card: note
+msgid "With several columns, `DISTINCT` compares the whole row. If you also want a number for each value, use `GROUP BY`."
+msgstr "Kalau kolomnya lebih dari satu, `DISTINCT` ngebandingin seluruh barisnya. Kalau kamu juga mau satu angka per nilai, pakai `GROUP BY`."
+
+#. card: title
+msgid "Turn a number into a label"
+msgstr "Ubah angka jadi label"
+
+#. card: other words people look for
+msgid "if else switch case when"
+msgstr "kalau jika kondisi syarat kategori percabangan"
+
+#. syntax table: what the reader wants
+msgid "If / else"
+msgstr "If / else"
+
+#. card: note
+msgid "The first `WHEN` that is true wins, like a chain of `if` and `else if`. Without an `ELSE`, the other rows get `NULL`."
+msgstr "Yang dipakai itu `WHEN` pertama yang true, kayak rangkaian `if` dan `else if`. Tanpa `ELSE`, baris yang lain dapat `NULL`."
+
+#. card: title
+msgid "Load the next page"
+msgstr "Ambil halaman berikutnya"
+
+#. card: other words people look for
+msgid "keyset cursor pagination infinite scroll"
+msgstr "halaman paginasi lanjut selanjutnya gulir"
+
+#. syntax table: what the reader wants
+msgid "Next page"
+msgstr "Halaman berikutnya"
+
+#. card: note
+msgid "The two values come from the last row on the screen. With an index on `(created_at DESC, id DESC)`, page 1,000 is as fast as page 1."
+msgstr "Dua nilai itu diambil dari baris terakhir di layar. Dengan index di `(created_at DESC, id DESC)`, halaman 1.000 sama cepatnya dengan halaman 1."
+
+#. card: what it replaces
+msgid "`OFFSET`, which reads every row it skips"
+msgstr "`OFFSET`, yang tetap baca semua baris yang dilewatin"
+
+#. cheat sheet: section
+msgid "Missing values"
+msgstr "Nilai yang nggak ada"
+
+#. card: title
+msgid "Fall back to another value"
+msgstr "Pakai nilai cadangan"
+
+#. card: other words people look for
+msgid "default nullish"
+msgstr "bawaan pengganti ganti kosong"
+
+#. syntax table: what the reader wants
+msgid "Fallback value"
+msgstr "Nilai cadangan"
+
+#. card: note
+msgid "`coalesce` returns the first value that isn’t `NULL`, like `a ?? b ?? c` in TypeScript."
+msgstr "`coalesce` ngasih nilai pertama yang bukan `NULL`, kayak `a ?? b ?? c` di TypeScript."
+
+#. card: title
+msgid "Compare values that may be NULL"
+msgstr "Bandingin nilai yang bisa NULL"
+
+#. card: other words people look for
+msgid "not equal !="
+msgstr "beda berbeda bandingkan membandingkan perbandingan tidak nggak sama"
+
+#. syntax table: what the reader wants
+msgid "Differs, or is NULL"
+msgstr "Beda, atau NULL"
+
+#. card: note
+msgid "Orders without a bean stay in the result. With `<>` they would disappear, because a comparison with `NULL` is neither true nor false."
+msgstr "Pesanan yang nggak ada catatan kopinya tetap ada di hasil. Kalau pakai `<>`, pesanan itu bakal hilang, soalnya perbandingan dengan `NULL` hasilnya bukan true dan bukan false."
+
+#. card: what it replaces
+msgid "`bean <> 'Java Preanger'` on a column that allows `NULL`"
+msgstr "`bean <> 'Java Preanger'` di kolom yang ngebolehin `NULL`"
+
+#. card: title
+msgid "Calculate a percentage"
+msgstr "Hitung persentase"
+
+#. card: other words people look for
+msgid "rate percent divide by zero"
+msgstr "persen rasio tingkat bagi pembagian dibagi nol"
+
+#. syntax table: what the reader wants
+msgid "Never divide by 0"
+msgstr "Nggak pernah dibagi 0"
+
+#. card: note
+msgid "Postgres drops the fraction when it divides two integers, so the calculation starts with `100.0`. `nullif` turns a zero into `NULL`, so you never divide by zero."
+msgstr "Postgres ngebuang pecahannya kalau ngebagi dua integer, jadi hitungannya dimulai dengan `100.0`. `nullif` ngubah nol jadi `NULL`, jadi kamu nggak pernah ngebagi dengan nol."
+
+#. card: what it replaces
+msgid "`a / b` with two integers"
+msgstr "`a / b` dengan dua integer"
+
+#. cheat sheet: section
+msgid "Group and total"
+msgstr "Kelompokin dan totalin"
+
+#. card: title
+msgid "Count, average, lowest and highest"
+msgstr "Hitung jumlah baris, rata-rata, terendah, tertinggi"
+
+#. card: other words people look for
+msgid "aggregate avg min max count distinct mean"
+msgstr "menghitung hitungan banyaknya rerata terkecil terbesar minimum maksimum"
+
+#. syntax table: what the reader wants
+msgid "Count rows"
+msgstr "Hitung baris"
+
+#. syntax table: what the reader wants
+msgid "Count each once"
+msgstr "Hitung masing-masing sekali"
+
+#. syntax table: what the reader wants
+msgid "Average, min, max"
+msgstr "Rata-rata, min, max"
+
+#. card: note
+msgid "`count(*)` counts rows. `count(bean)` only counts the rows with a bean, and `avg`, `sum`, `min` and `max` skip `NULL` in the same way."
+msgstr "`count(*)` ngitung baris. `count(bean)` cuma ngitung baris yang ada catatan kopinya, dan `avg`, `sum`, `min`, dan `max` juga ngelewatin `NULL` kayak gitu."
+
+#. card: title
+msgid "Get a total per group"
+msgstr "Hitung total per grup"
+
+#. card: other words people look for
+msgid "aggregate reduce"
+msgstr "jumlah jumlahin jumlahkan menjumlahkan kelompok kelompokin kelompokkan mengelompokkan"
+
+#. syntax table: what the reader wants
+msgid "Total per group"
+msgstr "Total per grup"
+
+#. syntax table: what the reader wants
+msgid "Only some groups"
+msgstr "Grup tertentu aja"
+
+#. card: note
+msgid "`WHERE` filters rows before the grouping, and `HAVING` filters groups after it. Store money in whole rupiah, and add the “Rp” and the dots when you show it."
+msgstr "`WHERE` nge-filter baris sebelum dikelompokin, dan `HAVING` nge-filter grup setelahnya. Simpan uang dalam rupiah utuh, dan tambahin \"Rp\" dan titiknya waktu kamu tampilin."
+
+#. card: title
+msgid "Get several totals from one query"
+msgstr "Ambil beberapa total dari satu query"
+
+#. card: other words people look for
+msgid "conditional count kpi dashboard"
+msgstr "hitung jumlah bersyarat sekaligus laporan ringkasan"
+
+#. syntax table: what the reader wants
+msgid "Count some rows"
+msgstr "Hitung sebagian baris"
+
+#. card: note
+msgid "Postgres reads the table once, and each `FILTER` decides which rows its total includes."
+msgstr "Postgres baca tabelnya sekali, dan tiap `FILTER` nentuin baris mana yang masuk ke totalnya."
+
+#. card: what it replaces
+msgid "`sum(CASE WHEN status = 'refunded' THEN … END)`, or one query per number"
+msgstr "`sum(CASE WHEN status = 'refunded' THEN … END)`, atau satu query per angka"
+
+#. card: title
+msgid "Add a line with the grand total"
+msgstr "Tambahin baris total keseluruhan"
+
+#. card: other words people look for
+msgid "subtotal summary"
+msgstr "jumlah akhir ringkasan rekap rekapitulasi"
+
+#. syntax table: what the reader wants
+msgid "Add a grand total"
+msgstr "Tambahin total keseluruhan"
+
+#. card: note
+msgid "`ROLLUP` adds a summary row. `grouping()` is 1 on that row, so you can label it and sort it last."
+msgstr "`ROLLUP` nambahin satu baris ringkasan. Di baris itu, `grouping()` nilainya 1, jadi kamu bisa kasih label dan naruhnya di paling akhir."
+
+#. cheat sheet: section
+msgid "Combine tables"
+msgstr "Gabungin tabel"
+
+#. card: title
+msgid "Put matching rows side by side"
+msgstr "Taruh baris yang cocok berdampingan"
+
+#. card: other words people look for
+msgid "lookup relation"
+msgstr "gabung gabungkan menggabungkan penggabungan relasi hubungan"
+
+#. syntax table: what the reader wants
+msgid "Matching rows"
+msgstr "Baris yang cocok"
+
+#. card: note
+msgid "A row without a match is left out. Give every table a short name, and write it in front of every column."
+msgstr "Baris yang nggak punya pasangan nggak ikut. Kasih nama pendek ke tiap tabel, dan tulis nama itu di depan tiap kolom."
+
+#. card: what it replaces
+msgid "`FROM orders, customers`, where it’s easy to forget the condition"
+msgstr "`FROM orders, customers`, yang syaratnya gampang kelupaan"
+
+#. card: title
+msgid "Keep rows without a match"
+msgstr "Pertahanin baris yang nggak punya pasangan"
+
+#. card: other words people look for
+msgid "outer join"
+msgstr "gabung gabungkan kiri semua kosong"
+
+#. syntax table: what the reader wants
+msgid "Keep unmatched"
+msgstr "Tanpa pasangan tetap ada"
+
+#. card: note
+msgid "A condition on the right table belongs in `ON`. In `WHERE`, it would remove the customers you wanted to keep. Count `o.id`, because `count(*)` gives a customer without orders a 1."
+msgstr "Syarat buat tabel kanan tempatnya di `ON`. Kalau ditaruh di `WHERE`, syarat itu malah ngebuang pelanggan yang mau kamu pertahanin. Hitung `o.id`, soalnya `count(*)` ngasih angka 1 ke pelanggan yang nggak punya pesanan."
+
+#. card: title
+msgid "Find only the rows without a match"
+msgstr "Cari baris tanpa pasangan aja"
+
+#. card: other words people look for
+msgid "anti join missing not in"
+msgstr "belum tanpa hilang kurang kecuali tidak ada"
+
+#. syntax table: what the reader wants
+msgid "Only unmatched"
+msgstr "Cuma yang tanpa pasangan"
+
+#. card: note
+msgid "Without the `NOT`, you get the customers who have at least one order, and each of them only once."
+msgstr "Tanpa `NOT`, kamu dapat pelanggan yang punya minimal satu pesanan, dan masing-masing cuma muncul sekali."
+
+#. card: what it replaces
+msgid "`NOT IN (SELECT …)`, which returns nothing as soon as the list contains a `NULL`"
+msgstr "`NOT IN (SELECT …)`, yang hasilnya nol baris begitu ada satu `NULL` di daftarnya"
+
+#. card: title
+msgid "Join two lists without counting twice"
+msgstr "Join dua daftar tanpa hitungan dobel"
+
+#. card: other words people look for
+msgid "fan-out duplicate double counting"
+msgstr "ganda berlipat dihitung dua kali duplikat menggelembung"
+
+#. syntax table: what the reader wants
+msgid "Total, then join"
+msgstr "Totalin dulu, baru join"
+
+#. card: note
+msgid "An order with three items and two parcels becomes six rows if you join both lists directly. Here, each list is first reduced to one row per order, so nothing is counted twice."
+msgstr "Pesanan dengan tiga item dan dua paket jadi enam baris kalau kedua daftar itu langsung kamu join. Di sini, tiap daftar diringkas dulu jadi satu baris per pesanan, jadi nggak ada yang dihitung dua kali."
+
+#. card: what it replaces
+msgid "`sum(DISTINCT …)` on top of two joins, which counts two equal amounts only once"
+msgstr "`sum(DISTINCT …)` di atas dua join, yang ngitung dua nominal yang sama cuma sekali"
+
+#. card: title
+msgid "Get the latest few rows per group"
+msgstr "Ambil beberapa baris terbaru per grup"
+
+#. card: other words people look for
+msgid "top n per group"
+msgstr "terakhir teratas tiap kelompok"
+
+#. syntax table: what the reader wants
+msgid "Latest 3 per group"
+msgstr "3 terbaru per grup"
+
+#. card: note
+msgid "The inner query runs once per customer. To keep customers without orders, write `LEFT JOIN LATERAL (…) o ON true`."
+msgstr "Query yang di dalam jalan sekali per pelanggan. Supaya pelanggan tanpa pesanan tetap muncul, tulis `LEFT JOIN LATERAL (…) o ON true`."
+
+#. card: title
+msgid "Put two results into one list"
+msgstr "Gabungin dua hasil jadi satu daftar"
+
+#. card: other words people look for
+msgid "merge concat"
+msgstr "gabung gabungin gabungkan menggabungkan satukan menyatukan"
+
+#. syntax table: what the reader wants
+msgid "Two lists into one"
+msgstr "Dua daftar jadi satu"
+
+#. card: note
+msgid "Both queries need the same number of columns, with matching types. Plain `UNION` also removes duplicates. That costs extra work, so use it only when you need it."
+msgstr "Kedua query harus punya jumlah kolom yang sama, dengan tipe yang cocok. `UNION` biasa juga ngebuang duplikat. Itu kerja tambahan, jadi pakai cuma kalau kamu memang butuh."
+
+#. cheat sheet: section
+msgid "CTEs and window functions"
+msgstr "CTE dan window function"
+
+#. card: title
+msgid "Split a query into named steps"
+msgstr "Pecah query jadi langkah-langkah bernama"
+
+#. card: other words people look for
+msgid "common table expression with"
+msgstr "bagi membagi rapi rapikan tahap sementara"
+
+#. syntax table: what the reader wants
+msgid "Name a step"
+msgstr "Kasih nama ke langkah"
+
+#. card: note
+msgid "You can read it from top to bottom, and it isn’t slower, because Postgres folds a step that is used once into the main query."
+msgstr "Kamu bisa bacanya dari atas ke bawah, dan ini nggak lebih lambat, soalnya langkah yang cuma dipakai sekali digabungin Postgres ke query utamanya."
+
+#. card: what it replaces
+msgid "subqueries inside subqueries"
+msgstr "subquery di dalam subquery"
+
+#. card: title
+msgid "Keep one row per group"
+msgstr "Ambil satu baris per grup"
+
+#. card: other words people look for
+msgid "latest per group dedupe"
+msgstr "terbaru terakhir tiap kelompok duplikat"
+
+#. syntax table: what the reader wants
+msgid "One row per group"
+msgstr "Satu baris per grup"
+
+#. card: note
+msgid "Postgres sorts the rows and keeps the first one of each group, which is the latest order here. The sort has to start with the `DISTINCT ON` columns."
+msgstr "Postgres ngurutin barisnya dan ngambil yang pertama dari tiap grup, dan di sini itu pesanan terbaru. Urutannya harus dimulai dari kolom `DISTINCT ON`."
+
+#. card: what it replaces
+msgid "joining the table to its own `max(created_at)`"
+msgstr "nge-join tabelnya dengan `max(created_at)` dari tabel itu sendiri"
+
+#. card: title
+msgid "Add a running total or previous row"
+msgstr "Tambahin total berjalan atau baris sebelumnya"
+
+#. card: other words people look for
+msgid "window function cumulative rank row_number"
+msgstr "kumulatif akumulasi saldo peringkat ranking nomor urut"
+
+#. syntax table: what the reader wants
+msgid "Running total"
+msgstr "Total berjalan"
+
+#. syntax table: what the reader wants
+msgid "Previous row"
+msgstr "Baris sebelumnya"
+
+#. card: note
+msgid "A window function calculates over a group and still keeps every row. `row_number()`, `rank()` and `lead()` go in the same place."
+msgstr "Window function ngitung dari satu grup baris, tapi semua barisnya tetap ada. `row_number()`, `rank()`, dan `lead()` ditaruh di tempat yang sama."
+
+#. card: title
+msgid "Walk down a tree"
+msgstr "Telusurin tree ke bawah"
+
+#. card: other words people look for
+msgid "hierarchy parent children comments recursive"
+msgstr "pohon hierarki induk anak komentar silsilah bertingkat rekursif"
+
+#. card: note
+msgid "The query starts with one row and adds the next level until a round finds nothing. If your data can loop, add `CYCLE id SET looped USING path`."
+msgstr "Query-nya mulai dari satu baris dan nambahin level berikutnya sampai ada putaran yang nggak nemu apa-apa. Kalau datamu bisa muter balik ke awal, tambahin `CYCLE id SET looped USING path`."
+
+#. cheat sheet: section
+msgid "Dates and time zones"
+msgstr "Tanggal dan zona waktu"
+
+#. card: title
+msgid "Get everything from one month"
+msgstr "Ambil semua dari satu bulan"
+
+#. card: other words people look for
+msgid "date range period between"
+msgstr "rentang periode antara bulanan kapan"
+
+#. syntax table: what the reader wants
+msgid "One month"
+msgstr "Satu bulan"
+
+#. syntax table: what the reader wants
+msgid "The last 30 days"
+msgstr "30 hari terakhir"
+
+#. card: note
+msgid "Include the start and leave out the end. `created_at` stands alone on its side, so Postgres can use an index on it. Without the name of a zone, you get midnight in the time zone of your connection."
+msgstr "Batas awalnya ikut, batas akhirnya nggak. `created_at` berdiri sendiri di sisinya, jadi Postgres bisa pakai index di kolom itu. Tanpa nama zona, yang kamu dapat itu tengah malam di zona waktu koneksimu."
+
+#. card: what it replaces
+msgid "`BETWEEN`, which loses the last day, or `date_trunc(…, created_at) = …`, which can’t use the index"
+msgstr "`BETWEEN`, yang ngilangin hari terakhir, atau `date_trunc(…, created_at) = …`, yang nggak bisa pakai index-nya"
+
+#. card: title
+msgid "Group by day in a local time zone"
+msgstr "Kelompokin per hari di zona waktu lokal"
+
+#. card: other words people look for
+msgid "timezone daily"
+msgstr "harian tanggal kelompok wib wita wit"
+
+#. syntax table: what the reader wants
+msgid "Day in a time zone"
+msgstr "Hari di zona waktu tertentu"
+
+#. card: note
+msgid "Write the name of the zone. With `AT TIME ZONE '+07'` you would go the wrong way, because in that notation a plus means west of London."
+msgstr "Tulis nama zonanya. Dengan `AT TIME ZONE '+07'`, arahnya malah kebalik, soalnya di notasi itu, plus artinya sebelah barat London."
+
+#. card: what it replaces
+msgid "`created_at::date`, which depends on the time zone of the connection"
+msgstr "`created_at::date`, yang tergantung zona waktu koneksinya"
+
+#. card: title
+msgid "Show days without any rows"
+msgstr "Tampilin hari yang nggak ada barisnya"
+
+#. card: other words people look for
+msgid "chart gaps calendar"
+msgstr "grafik bolong kosong kalender tanggal"
+
+#. syntax table: what the reader wants
+msgid "A row for each day"
+msgstr "Satu baris per hari"
+
+#. card: note
+msgid "`generate_series` makes one row per day, and the `LEFT JOIN` adds the orders to it. A chart then shows a zero for a quiet day, where it would otherwise have a gap."
+msgstr "`generate_series` bikin satu baris per hari, dan `LEFT JOIN` nambahin pesanannya ke situ. Dengan begitu, grafiknya nampilin nol di hari yang sepi. Kalau nggak, bagian itu bakal bolong."
+
+#. cheat sheet: section
+msgid "Change data"
+msgstr "Ubah data"
+
+#. card: title
+msgid "Insert a row and get its id"
+msgstr "Insert satu baris dan ambil id-nya"
+
+#. card: other words people look for
+msgid "create add new"
+msgstr "tambah tambahin tambahkan menambah masukin masukkan memasukkan bikin buat membuat simpan baru"
+
+#. syntax table: what the reader wants
+msgid "Add a row"
+msgstr "Tambahin satu baris"
+
+#. card: note
+msgid "`RETURNING` also works for `UPDATE` and `DELETE`, and it can return any column."
+msgstr "`RETURNING` juga bisa dipakai di `UPDATE` dan `DELETE`, dan bisa ngasih kolom mana pun."
+
+#. card: what it replaces
+msgid "a second query for `max(id)`, which may find somebody else’s row"
+msgstr "query kedua buat `max(id)`, yang bisa aja nemu baris punya orang lain"
+
+#. card: title
+msgid "Change a row"
+msgstr "Ubah satu baris"
+
+#. card: other words people look for
+msgid "update set edit"
+msgstr "mengubah ganti mengganti perbarui memperbarui"
+
+#. card: note
+msgid "Without `WHERE`, this changes every row of the table. `RETURNING` shows you which rows it was."
+msgstr "Tanpa `WHERE`, ini ngubah semua baris di tabel. `RETURNING` nunjukin baris mana aja yang kena."
+
+#. card: title
+msgid "Insert a row, or update it if it exists"
+msgstr "Insert baris, atau update kalau udah ada"
+
+#. card: other words people look for
+msgid "upsert merge save"
+msgstr "simpan tambah perbarui timpa"
+
+#. syntax table: what the reader wants
+msgid "Add or update"
+msgstr "Tambahin atau update"
+
+#. card: note
+msgid "`EXCLUDED` is the row you tried to insert. The columns in `ON CONFLICT` need a unique index or constraint."
+msgstr "`EXCLUDED` itu baris yang tadinya mau kamu insert. Kolom di `ON CONFLICT` butuh unique index atau unique constraint."
+
+#. card: what it replaces
+msgid "a `SELECT` first and then an `INSERT` or `UPDATE`, which can go wrong when two requests arrive at once"
+msgstr "`SELECT` dulu, baru `INSERT` atau `UPDATE`, yang bisa salah kalau dua request datang barengan"
+
+#. card: title
+msgid "Ignore a request that arrives twice"
+msgstr "Abaiin request yang datang dua kali"
+
+#. card: other words people look for
+msgid "idempotency retry webhook duplicate"
+msgstr "abaikan ulang berulang terulang ganda dobel duplikat idempoten"
+
+#. syntax table: what the reader wants
+msgid "Skip if it exists"
+msgstr "Lewatin kalau udah ada"
+
+#. card: note
+msgid "The second request inserts nothing and gets no row back, so your code knows that the order exists already. If a label or an email has to follow, save it as a job in the same transaction. Otherwise a crash after the commit loses it."
+msgstr "Request yang kedua nggak nge-insert apa-apa dan dapat nol baris, jadi kodemu tahu pesanannya udah ada. Kalau setelah itu harus ada label atau email, simpan itu sebagai job di transaction yang sama. Kalau nggak, crash setelah commit bikin label atau email itu hilang."
+
+#. card: title
+msgid "Change a number others change too"
+msgstr "Ubah angka yang juga diubah orang lain"
+
+#. card: other words people look for
+msgid "stock counter race lost update"
+msgstr "stok kurangi kurangin mengurangi penghitung rebutan bersamaan"
+
+#. syntax table: what the reader wants
+msgid "Count down safely"
+msgstr "Kurangin dengan aman"
+
+#. card: note
+msgid "The check and the change are one statement, so two buyers can’t both get the last bag. If no row comes back, the product is sold out."
+msgstr "Pengecekan dan perubahannya ada di satu perintah, jadi nggak mungkin dua pembeli sama-sama dapat bungkus terakhir. Kalau hasilnya nol baris, produknya udah habis."
+
+#. card: what it replaces
+msgid "reading the number, calculating in code and writing it back"
+msgstr "baca angkanya, ngitung di kode, terus nulis balik"
+
+#. card: title
+msgid "Delete rows, but check them first"
+msgstr "Hapus baris, tapi cek dulu"
+
+#. card: other words people look for
+msgid "remove undo"
+msgstr "menghapus buang batal batalkan membatalkan"
+
+#. syntax table: what the reader wants
+msgid "Delete rows"
+msgstr "Hapus baris"
+
+#. card: note
+msgid "Without the `WHERE`, this deletes every row. Inside a transaction, you can read the returned list and still roll back."
+msgstr "Tanpa `WHERE`, ini ngehapus semua baris. Di dalam transaction, kamu bisa baca dulu daftar barisnya dan masih bisa rollback."
+
+#. card: title
+msgid "Make several changes, all or nothing"
+msgstr "Bikin beberapa perubahan, semua atau nggak sama sekali"
+
+#. card: other words people look for
+msgid "commit rollback atomic"
+msgstr "transaksi batal batalkan membatalkan sekaligus utuh atomik"
+
+#. syntax table: what the reader wants
+msgid "All or nothing"
+msgstr "Semua atau nggak sama sekali"
+
+#. card: note
+msgid "In code, send all statements over the same connection. An `UPDATE` that finds no row isn’t an error, so check for that and roll back yourself. Don’t wait for another service, such as Midtrans, while the transaction is open."
+msgstr "Di kode, kirim semua perintahnya lewat koneksi yang sama. `UPDATE` yang nggak nemu baris itu bukan error, jadi cek dulu dan rollback sendiri. Jangan nunggu layanan lain, kayak Midtrans, selama transaction-nya terbuka."
+
+#. card: title
+msgid "Let several workers share a queue"
+msgstr "Bagi satu antrean ke beberapa worker"
+
+#. card: other words people look for
+msgid "worker job lock cron outbox"
+msgstr "antre antri antrian pekerja pekerjaan tugas kunci mengunci"
+
+#. syntax table: what the reader wants
+msgid "Job queue"
+msgstr "Job queue"
+
+#. card: note
+msgid "Each worker gets a different job, and none of them waits for another. Do the work after this statement, then set the job to `sent`. If a worker crashes, its job is taken again after five minutes, so a job can run twice."
+msgstr "Tiap worker dapat job yang beda, dan nggak ada yang nunggu worker lain. Kerjain job-nya setelah perintah ini, terus ubah statusnya jadi `sent`. Kalau ada worker yang crash, job-nya diambil lagi setelah lima menit, jadi satu job bisa jalan dua kali."
+
+#. card: what it replaces
+msgid "keeping a transaction open while you call another service"
+msgstr "ngebiarin transaction terbuka selama kamu manggil layanan lain"
+
+#. cheat sheet: section
+msgid "Create and change tables"
+msgstr "Bikin dan ubah tabel"
+
+#. card: title
+msgid "Create a table"
+msgstr "Bikin tabel"
+
+#. card: other words people look for
+msgid "data types defaults primary key foreign key schema"
+msgstr "buat membuat tipe bawaan kunci utama asing skema"
+
+#. syntax table: what the reader wants
+msgid "New table"
+msgstr "Tabel baru"
+
+#. syntax table: what the reader wants
+msgid "Id that counts up"
+msgstr "Id yang naik sendiri"
+
+#. syntax table: what the reader wants
+msgid "Link to a table"
+msgstr "Hubungan ke tabel lain"
+
+#. syntax table: what the reader wants
+msgid "Rule for a column"
+msgstr "Aturan buat satu kolom"
+
+#. syntax table: what the reader wants
+msgid "Time of creation"
+msgstr "Waktu dibuat"
+
+#. card: note
+msgid "Write `NOT NULL` unless a value may really be missing. Postgres doesn’t index a foreign key for you, so create that index yourself, as in the last statement."
+msgstr "Tulis `NOT NULL`, kecuali kalau nilainya memang boleh nggak ada. Postgres nggak bikinin index buat foreign key, jadi bikin sendiri, kayak di perintah terakhir."
+
+#. card: what it replaces
+msgid "`SERIAL`, `VARCHAR(255)`, `TIMESTAMP` without a zone, and `FLOAT` for money"
+msgstr "`SERIAL`, `VARCHAR(255)`, `TIMESTAMP` tanpa zona, dan `FLOAT` buat uang"
+
+#. card: title
+msgid "Use ids that can go in a URL"
+msgstr "Pakai id yang bisa ditaruh di URL"
+
+#. card: other words people look for
+msgid "public id slug"
+msgstr "publik tautan link alamat"
+
+#. syntax table: what the reader wants
+msgid "Id for a URL"
+msgstr "Id buat URL"
+
+#. card: note
+msgid "`uuidv7()` is new since Postgres 18. The id starts with the time, so new keys land together in the index, but it also reveals when the row was created."
+msgstr "`uuidv7()` baru ada sejak Postgres 18. Id-nya dimulai dengan waktu, jadi key yang baru letaknya berdekatan di index, tapi dari situ juga ketahuan kapan barisnya dibuat."
+
+#. card: what it replaces
+msgid "`gen_random_uuid()`, which scatters new keys over the whole index"
+msgstr "`gen_random_uuid()`, yang nyebarin key baru ke seluruh index"
+
+#. card: title
+msgid "Add a column to a busy table"
+msgstr "Tambahin kolom ke tabel yang lagi sibuk"
+
+#. card: other words people look for
+msgid "migration alter"
+msgstr "tambah tambahkan menambah migrasi ubah mengubah"
+
+#. syntax table: what the reader wants
+msgid "New column"
+msgstr "Kolom baru"
+
+#. card: note
+msgid "`ALTER TABLE` needs the table to itself for a moment. If it can’t get that within two seconds, it fails and you run it again later. Without the limit, it keeps waiting, and every other request for the table queues behind it."
+msgstr "`ALTER TABLE` perlu megang tabelnya sendirian sebentar. Kalau lock-nya nggak dapat dalam dua detik, perintahnya gagal dan kamu jalanin lagi nanti. Tanpa batas itu, perintah ini nunggu terus, dan semua request lain ke tabel itu antre di belakangnya."
+
+#. card: title
+msgid "Remove a column or a table"
+msgstr "Drop kolom atau tabel"
+
+#. card: other words people look for
+msgid "drop delete"
+msgstr "hapus menghapus buang membuang hilangkan"
+
+#. syntax table: what the reader wants
+msgid "Remove a column"
+msgstr "Drop kolom"
+
+#. syntax table: what the reader wants
+msgid "Remove a table"
+msgstr "Drop tabel"
+
+#. card: note
+msgid "First deploy code that no longer reads or writes the column, and then drop it. The data in it is gone."
+msgstr "Deploy dulu kode yang udah nggak baca atau nulis kolom itu, baru drop kolomnya. Data di dalamnya ikut hilang."
+
+#. card: title
+msgid "Add a rule to a table that has data"
+msgstr "Tambahin aturan ke tabel yang udah ada isinya"
+
+#. card: other words people look for
+msgid "migration alter check constraint"
+msgstr "tambah tambahkan batasan validasi migrasi ubah"
+
+#. syntax table: what the reader wants
+msgid "New rule"
+msgstr "Aturan baru"
+
+#. syntax table: what the reader wants
+msgid "Check old rows"
+msgstr "Cek baris lama"
+
+#. card: note
+msgid "New rows have to follow the rule right away. The second statement checks the old rows while others keep working. Run the two in separate transactions."
+msgstr "Baris baru langsung harus ngikutin aturannya. Perintah kedua ngecek baris yang lama sementara yang lain tetap bisa kerja. Jalanin keduanya di transaction yang terpisah."
+
+#. card: what it replaces
+msgid "`ADD CONSTRAINT` in one step, which blocks the table while it reads every row"
+msgstr "`ADD CONSTRAINT` dalam satu langkah, yang nahan tabelnya selama baca semua baris"
+
+#. cheat sheet: section
+msgid "Indexes and speed"
+msgstr "Index dan kecepatan"
+
+#. card: title
+msgid "See why a query is slow"
+msgstr "Lihat kenapa query-nya lambat"
+
+#. card: other words people look for
+msgid "query plan performance"
+msgstr "lemot lelet performa kinerja rencana"
+
+#. syntax table: what the reader wants
+msgid "Why it is slow"
+msgstr "Kenapa lambat"
+
+#. card: note
+msgid "Look for a large “Rows Removed by Filter”, and for lines where the estimated and the real number of rows are far apart. `ANALYZE` really runs the statement, so put a write between `BEGIN` and `ROLLBACK`."
+msgstr "Cari \"Rows Removed by Filter\" yang angkanya besar, dan bagian plan yang perkiraan jumlah barisnya beda jauh dari jumlah aslinya. `ANALYZE` benar-benar jalanin perintahnya, jadi kalau perintahnya nulis data, taruh di antara `BEGIN` dan `ROLLBACK`."
+
+#. card: title
+msgid "Create an index to filter and sort"
+msgstr "Bikin index buat nge-filter dan ngurutin"
+
+#. card: other words people look for
+msgid "composite b-tree btree"
+msgstr "indeks komposit gabungan urutkan saring cepat"
+
+#. syntax table: what the reader wants
+msgid "New index"
+msgstr "Index baru"
+
+#. card: note
+msgid "Put the columns you compare with `=` first, and after them the one you use for a sort or a range. `CONCURRENTLY` can’t run inside a transaction. If it fails, drop the invalid index it leaves behind before you try again."
+msgstr "Taruh kolom yang kamu bandingin pakai `=` di depan, dan setelah itu kolom yang kamu pakai buat urutan atau rentang. `CONCURRENTLY` nggak bisa jalan di dalam transaction. Kalau gagal, drop dulu index invalid yang ditinggalin, baru coba lagi."
+
+#. card: what it replaces
+msgid "`CREATE INDEX` on a live table, which blocks every write until it’s done"
+msgstr "`CREATE INDEX` di tabel yang lagi dipakai, yang nahan semua operasi tulis sampai selesai"
+
+#. card: title
+msgid "Index only the rows you look for"
+msgstr "Kasih index cuma ke baris yang kamu cari"
+
+#. card: other words people look for
+msgid "small index"
+msgstr "indeks kecil sebagian parsial"
+
+#. syntax table: what the reader wants
+msgid "Partial index"
+msgstr "Partial index"
+
+#. card: note
+msgid "Finished events aren’t in the index, so it stays small. It only helps a query that has the same condition."
+msgstr "Event yang udah selesai nggak masuk ke index-nya, jadi index-nya tetap kecil. Index ini cuma ngebantu query yang syaratnya sama."
+
+#. card: title
+msgid "Speed up a search inside a word"
+msgstr "Percepat pencarian di dalam kata"
+
+#. card: other words people look for
+msgid "like autocomplete fuzzy"
+msgstr "indeks cepat mempercepat mencari mirip salah ketik"
+
+#. syntax table: what the reader wants
+msgid "Index for ILIKE"
+msgstr "Index buat ILIKE"
+
+#. card: note
+msgid "This makes `ILIKE '%bali%'` fast. The search needs at least three letters, and the index helps most when few rows match."
+msgstr "Ini bikin `ILIKE '%bali%'` jadi cepat. Pencariannya butuh minimal tiga huruf, dan index-nya paling ngebantu kalau baris yang cocok cuma sedikit."
+
+#. cheat sheet: section
+msgid "JSON"
+msgstr "JSON"
+
+#. card: title
+msgid "Read a value from JSON"
+msgstr "Baca nilai dari JSON"
+
+#. card: other words people look for
+msgid "jsonb arrow extract"
+msgstr "panah ambil isi ekstrak"
+
+#. syntax table: what the reader wants
+msgid "A value as text"
+msgstr "Nilai sebagai teks"
+
+#. syntax table: what the reader wants
+msgid "A value further in"
+msgstr "Nilai yang lebih dalam"
+
+#. syntax table: what the reader wants
+msgid "A value as a number"
+msgstr "Nilai sebagai angka"
+
+#. card: note
+msgid "`->>` returns text, so cast it before you calculate with it. `->` returns JSON, which you use to go deeper."
+msgstr "`->>` ngasih teks, jadi cast dulu sebelum kamu pakai buat ngitung. `->` ngasih JSON, yang kamu pakai buat masuk lebih dalam."
+
+#. card: title
+msgid "Find rows by what the JSON contains"
+msgstr "Cari baris dari isi JSON-nya"
+
+#. card: other words people look for
+msgid "jsonb gin"
+msgstr "mencari berisi mengandung indeks"
+
+#. syntax table: what the reader wants
+msgid "Contains a value"
+msgstr "Berisi satu nilai"
+
+#. card: note
+msgid "One GIN index on `payload` serves every `@>` query. The column has to be `JSONB`, because plain `JSON` can’t have this index."
+msgstr "Satu GIN index di `payload` ngelayanin semua query `@>`. Kolomnya harus `JSONB`, soalnya `JSON` biasa nggak bisa dikasih index ini."
+
+#. card: what it replaces
+msgid "`payload ->> 'payment_type' = …`, which can’t use that index"
+msgstr "`payload ->> 'payment_type' = …`, yang nggak bisa pakai index itu"
+
+#. card: title
+msgid "Return nested data in one query"
+msgstr "Kembaliin data nested dalam satu query"
+
+#. card: other words people look for
+msgid "n+1 api response jsonb"
+msgstr "bersarang bertingkat respons gabung daftar"
+
+#. syntax table: what the reader wants
+msgid "Rows as a JSON list"
+msgstr "Baris jadi daftar JSON"
+
+#. card: note
+msgid "With `FILTER` and `coalesce`, a customer without orders gets `[]`. Send ids above 2^53 as text, because JavaScript would round them."
+msgstr "Dengan `FILTER` dan `coalesce`, pelanggan tanpa pesanan dapat `[]`. Kirim id di atas 2^53 sebagai teks, soalnya JavaScript bakal ngebulatin id itu."
+
+#. card: what it replaces
+msgid "one query per customer in a loop"
+msgstr "satu query per pelanggan di dalam loop"
+
+#. cheat sheet: section
+msgid "Functions, triggers and procedures"
+msgstr "Fungsi, trigger, dan procedure"
+
+#. card: title
+msgid "Log every change of a value"
+msgstr "Catat tiap perubahan nilai"
+
+#. card: other words people look for
+msgid "audit log history trigger function plpgsql before after"
+msgstr "audit log riwayat sejarah history trigger fungsi otomatis sebelum setelah"
+
+#. syntax table: what the reader wants
+msgid "Function for a trigger"
+msgstr "Fungsi buat trigger"
+
+#. syntax table: what the reader wants
+msgid "Run it on a change"
+msgstr "Jalanin saat berubah"
+
+#. card: note
+msgid "The trigger runs for every program that changes a price, also for somebody who types an `UPDATE` by hand. To refuse a change, use `BEFORE UPDATE` and `RAISE EXCEPTION`."
+msgstr "Trigger-nya jalan buat semua program yang ngubah harga, juga buat orang yang ngetik `UPDATE` manual. Buat nolak perubahan, pakai `BEFORE UPDATE` dan `RAISE EXCEPTION`."
+
+#. card: what it replaces
+msgid "a second `INSERT` in the code of every program, which one of them forgets"
+msgstr "`INSERT` kedua di kode semua program, dan bakal ada satu yang lupa"
+
+#. card: title
+msgid "Save several steps under one name"
+msgstr "Simpan beberapa langkah dalam satu nama"
+
+#. card: other words people look for
+msgid "stored procedure call plpgsql batch script routine"
+msgstr "stored procedure prosedur panggil langkah batch script rutin"
+
+#. syntax table: what the reader wants
+msgid "New procedure"
+msgstr "Procedure baru"
+
+#. syntax table: what the reader wants
+msgid "Run a procedure"
+msgstr "Jalanin procedure"
+
+#. card: note
+msgid "Without a `COMMIT` inside, both steps are saved or neither is. For work in batches, a procedure may also `COMMIT` in a loop, which a function can’t do. Then don’t `CALL` it inside a transaction."
+msgstr "Tanpa `COMMIT` di dalamnya, dua langkah itu tersimpan semua atau nggak sama sekali. Buat kerja per batch, procedure juga boleh `COMMIT` di dalam loop, dan itu nggak bisa dilakuin fungsi. Kalau begitu, jangan `CALL` procedure-nya di dalam transaction."
+
+#. cheat sheet: section
+msgid "Access rights"
+msgstr "Hak akses"
+
+#. card: title
+msgid "Give a role only the rights it needs"
+msgstr "Kasih role hak yang dibutuhin aja"
+
+#. card: other words people look for
+msgid "role permission rights"
+msgstr "izin ijin pengguna peran"
+
+#. syntax table: what the reader wants
+msgid "Allow reading"
+msgstr "Bolehin baca"
+
+#. card: note
+msgid "The analyst can read orders and count customers by plan, but can’t read their email addresses."
+msgstr "Analisnya bisa baca pesanan dan ngitung pelanggan per plan, tapi nggak bisa baca alamat email mereka."
+
+#. card: what it replaces
+msgid "connecting every program as `postgres`, which may do anything"
+msgstr "nyambungin semua program sebagai `postgres`, yang boleh ngapain aja"
+
+#. card: title
+msgid "Show each tenant only its own rows"
+msgstr "Tampilin ke tiap tenant cuma barisnya sendiri"
+
+#. card: other words people look for
+msgid "rls tenant policy"
+msgstr "penyewa kebijakan pisah batasi keamanan"
+
+#. syntax table: what the reader wants
+msgid "Turn on row rules"
+msgstr "Nyalain aturan per baris"
+
+#. syntax table: what the reader wants
+msgid "Only their own rows"
+msgstr "Cuma barisnya sendiri"
+
+#. card: note
+msgid "Set the value in the transaction of each request, with `set_config('app.roastery_id', $1, true)`. If it is missing, no row is visible. The policy doesn’t apply to the owner of the table, so let your app connect as `app_user`."
+msgstr "Isi nilainya di dalam transaction tiap request, pakai `set_config('app.roastery_id', $1, true)`. Kalau nilainya nggak ada, nggak ada baris yang kelihatan. Policy-nya nggak berlaku buat pemilik tabelnya, jadi bikin aplikasimu konek sebagai `app_user`."
+
+#. card: what it replaces
+msgid "a `WHERE roastery_id = …` that somebody has to remember in every query"
+msgstr "`WHERE roastery_id = …` yang harus selalu diingat di tiap query"

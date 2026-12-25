@@ -1,0 +1,16 @@
+@layer base {
+  /* Radial view-transition reveal of the new theme from the toggle button. */
+  [data-lamp] * {
+    transition: none !important;
+  }
+
+  [data-lamp]::view-transition-group(root) {
+    animation-duration: 0.45s;
+  }
+
+  [data-lamp]::view-transition-old(root),
+  [data-lamp]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+}

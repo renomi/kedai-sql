@@ -1,0 +1,418 @@
+@layer theme, base, components, utilities, letters;
+
+/* Shared styling for all tables: query results, table parts/columns, and inline prose tables. */
+@layer components {
+  .sheet {
+    overflow: hidden;
+    background: var(--sheet);
+    border: 1.5px solid var(--line);
+    border-radius: 0.65rem;
+    container-type: inline-size;
+
+    & table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+
+    & :is(th, td) {
+      padding: 0.5625rem 1rem;
+      background: var(--row);
+      /* Subpixel column widths can leave 1px hairline gaps between cells; horizontal box-shadows bleed cell fill and
+         borders across the seam. */
+      box-shadow: 1px 0 var(--row);
+      text-align: start;
+      vertical-align: top;
+    }
+
+    & tr {
+      --row: var(--sheet);
+    }
+
+    & thead tr {
+      --row: var(--sheet-head);
+    }
+
+    & tbody tr:nth-child(even) {
+      --row: var(--sheet-alt);
+    }
+
+    & thead th {
+      border-block-end: 1.5px solid var(--line);
+      box-shadow:
+        1px -2px var(--row),
+        1px 0 var(--line);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.375rem;
+    }
+
+    & tbody tr + tr > * {
+      border-block-start: 1px solid var(--sheet-line);
+      box-shadow:
+        1px 1px var(--row),
+        1px 0 var(--sheet-line);
+    }
+
+    @media (hover: hover) {
+      & tbody tr:hover {
+        --row: var(--crema-tint);
+      }
+    }
+
+    /* Clear cell backgrounds and shadows when printing so multi-page tables don't paint over the rounded frame corners. */
+    @media print {
+      & :is(thead, tbody) > tr > :is(th, td) {
+        background: none;
+        box-shadow: none;
+      }
+
+      & .sheet-foot {
+        break-before: avoid;
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------- rows from Postgres */
+
+  .sheet-data {
+    & .scroller {
+      max-height: 29.25rem;
+      overflow-y: auto;
+      border-radius: 0;
+      container-type: scroll-state;
+
+      /* Bottom scroll shadow shown while more rows remain below. */
+      &::after {
+        content: '';
+        display: block;
+        position: sticky;
+        inset: auto auto 0 0;
+        z-index: 2;
+        height: 1.25rem;
+        margin-block-start: -1.25rem;
+        background: linear-gradient(transparent, light-dark(oklch(24% 0.03 50 / 0.22), oklch(0% 0 0 / 0.35)));
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+
+      &:focus-visible {
+        outline-offset: -3px;
+      }
+
+      @media print {
+        max-height: none;
+      }
+    }
+
+    & :is(th, td) {
+      white-space: nowrap;
+    }
+
+    & thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    & thead th {
+      font-family: var(--mono);
+
+      & small {
+        display: block;
+        margin-block-start: 0.125rem;
+        color: var(--soft);
+        font: 400 0.8125rem/1.0625rem var(--sans);
+      }
+    }
+
+    & .num {
+      text-align: end;
+    }
+
+    /* Left-align numeric cells when they are the first (or only) column so they sit flush with the frame edge. */
+    & tr > .num:first-child {
+      text-align: start;
+    }
+
+    & .long {
+      min-width: 16rem;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    & .null {
+      color: var(--soft);
+      font-style: italic;
+    }
+
+    /* Tighten padding and font size at 6+ columns to fit more fields horizontally. */
+    &:has(th:nth-child(6)) {
+      & :is(th, td),
+      & .sheet-foot {
+        padding-inline: 0.8rem;
+      }
+
+      & table,
+      & thead th {
+        font-size: 0.9375rem;
+      }
+    }
+  }
+
+  @container scroll-state(scrollable: block-end) {
+    .sheet-data .scroller::after {
+      opacity: 1;
+    }
+  }
+
+  /* Fallback for Firefox and Safari, which lack `scroll-state` queries: drive shadow opacity via
+     `animation-timeline: scroll()`. */
+  @supports (not (container-type: scroll-state)) and (animation-timeline: scroll()) {
+    .sheet-data .scroller::after {
+      transition: none;
+      /* This needs a duration for the same reason as the fades in code.css. */
+      animation: no-more-rows 1s linear;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+
+  @keyframes no-more-rows {
+    from,
+    95% {
+      opacity: 1;
+    }
+  }
+
+  .sheet-foot {
+    padding: 0.4rem 1rem;
+    background: var(--sheet-alt);
+    border-block-start: 1.5px solid var(--line);
+    color: var(--soft);
+    font-size: var(--small);
+    font-weight: 600;
+
+    .sheet:not(:has(td)) & {
+      border-block-start: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------- sentences in a table */
+
+  .sheet-text {
+    overflow-x: auto;
+
+    /* Avoid splitting text tables across print pages so the caption isn't orphaned from its rows. */
+    @media print {
+      break-inside: avoid;
+    }
+
+    & caption {
+      position: relative;
+      z-index: 1;
+      padding: 0.75rem 1rem 0.6rem;
+      border-block-end: 1.5px solid var(--line);
+      font: 400 1.4375rem/1.2 var(--hand);
+      text-align: start;
+    }
+
+    & :is(th, td) {
+      min-width: 9rem;
+    }
+
+    & tbody th {
+      font-weight: 600;
+    }
+
+    & tbody code {
+      white-space: normal;
+    }
+
+    & a {
+      display: inline-block;
+      padding-block: 0.2rem;
+    }
+  }
+
+  /* ---------------------------------------------------------------- on a phone */
+
+  /* Narrow-container fallback: tighten column spacing and wrap long values first; if it still overflows, `use-fit.ts`
+     sets `data-fit`. */
+  @container (max-width: 30rem) {
+    .sheet table {
+      --cards: yes;
+    }
+
+    .sheet-text table :is(th, td) {
+      min-width: 11rem;
+    }
+
+    .sheet-data {
+      & .scroller {
+        max-height: 28rem;
+      }
+
+      & table {
+        font-size: 0.9375rem;
+      }
+
+      & :is(th, td) {
+        padding: 0.5rem;
+
+        &:first-child {
+          padding-inline-start: 0.8rem;
+        }
+
+        &:last-child {
+          padding-inline-end: 0.8rem;
+        }
+      }
+
+      /* Scale down monospace header text to visually match the body cell font size. */
+      & thead th {
+        font-size: 0.875rem;
+        line-height: 1.1875rem;
+      }
+
+      & :is(th, .words) {
+        white-space: normal;
+      }
+
+      & .words {
+        min-width: 6.5rem;
+      }
+
+      & .long {
+        min-width: 10rem;
+      }
+
+      & .sheet-foot {
+        padding-inline: 0.8rem;
+      }
+    }
+  }
+
+  .sheet-data[data-fit='tight'] {
+    & table {
+      font-size: 0.875rem;
+    }
+
+    & thead th {
+      font-size: 0.8125rem;
+      line-height: 1.125rem;
+    }
+
+    & :is(th, td) {
+      padding-inline: 0.3rem;
+
+      &:first-child {
+        padding-inline-start: 0.6rem;
+      }
+
+      &:last-child {
+        padding-inline-end: 0.6rem;
+      }
+    }
+
+    & .words {
+      min-width: 4.75rem;
+    }
+
+    & .long {
+      min-width: 8rem;
+    }
+  }
+
+  .sheet[data-fit='cards'] {
+    & :is(table, caption, tbody) {
+      display: block;
+    }
+
+    & thead {
+      display: none;
+    }
+
+    & table tr {
+      --row: var(--sheet);
+      display: block;
+    }
+
+    & table tr > * {
+      display: block;
+      min-width: 0;
+      padding: 0.3rem 0.8rem;
+      border: 0;
+      box-shadow: none;
+      text-align: start;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    & tr > :nth-child(2) {
+      padding-block-start: 0.6rem;
+    }
+
+    & tr > :last-child {
+      padding-block-end: 0.7rem;
+    }
+
+    /* Promote the first column to serve as each card's header. */
+    & table tr > :first-child {
+      padding-block: 0.5rem;
+      background: var(--sheet-head);
+      border-block-end: 1.5px solid var(--line);
+      font-weight: 700;
+    }
+
+    & tr + tr > :first-child {
+      border-block-start: 1.5px solid var(--line);
+    }
+
+    & [data-label]::before {
+      content: attr(data-label);
+      color: var(--soft);
+      font-weight: 400;
+    }
+  }
+
+  /* Pair each value beside its column name using subgrid so the longest label sizes the label track. */
+  .sheet-data[data-fit='cards'] {
+    & table tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 1rem;
+    }
+
+    & table tr > * {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+    }
+
+    & tr > :first-child {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    & [data-label]::before {
+      font: 400 0.8125rem/1.5rem var(--mono);
+    }
+  }
+
+  /* Stack prose values full-width beneath their column label. */
+  .sheet-text[data-fit='cards'] {
+    & table tr > * {
+      padding-inline: 1rem;
+    }
+
+    & [data-label]::before {
+      display: block;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+  }
+}

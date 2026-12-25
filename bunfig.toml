@@ -1,0 +1,3 @@
+[install]
+# In seconds. A release that is younger than a day may still turn out to be broken or malicious, so Bun picks an older one.
+minimumReleaseAge = 86400

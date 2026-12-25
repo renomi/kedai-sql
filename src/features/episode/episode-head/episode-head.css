@@ -1,0 +1,63 @@
+@layer theme, base, components, utilities, letters;
+
+/* Episode number centered inside an uneven coffee-cup ring stain with two side drops; darkens with episode roast. */
+@layer components {
+  .ring-stain {
+    --stain: light-dark(oklch(64.9% 0.095 61), oklch(68% 0.078 56));
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: clamp(5rem, 14vw, 7.5rem);
+    aspect-ratio: 1;
+    background:
+      radial-gradient(circle at calc(100% - 4px) 88%, var(--stain) 2.5px, transparent 3.2px),
+      radial-gradient(circle at 90% calc(100% - 3px), var(--stain) 1.4px, transparent 2px);
+    font: 400 clamp(2.25rem, 6vw, 3.25rem) / 0.9 var(--hand);
+
+    &[data-roast='medium'] {
+      --stain: light-dark(oklch(51% 0.1 50), oklch(61% 0.076 51));
+    }
+
+    &[data-roast='dark'] {
+      --stain: light-dark(oklch(39.2% 0.086 47), oklch(55.1% 0.071 48));
+    }
+
+    &[data-roast='espresso'] {
+      --stain: light-dark(oklch(28.9% 0.058 48), oklch(49.1% 0.06 47));
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      border: solid var(--stain);
+      border-radius: 50%;
+      filter: url(#wobbly);
+    }
+
+    &::before {
+      inset: 2%;
+      border-width: 7px 4px 9px 6px;
+      opacity: 0.7;
+      rotate: var(--turn);
+    }
+
+    &::after {
+      inset: 6% 3% 3% 7%;
+      border-width: 1px 3px 1px 2px;
+      opacity: 0.55;
+      rotate: calc(var(--turn) - 64deg);
+    }
+
+    /* In forced-colors mode, browser-painted text boxes cause the number's box to overlap the label above; set colors explicitly instead. */
+    @media (forced-colors: active) {
+      --stain: CanvasText;
+      --soft: CanvasText;
+      color: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}

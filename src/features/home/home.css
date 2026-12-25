@@ -1,0 +1,48 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Marks the last words of the title. */
+  .swipe {
+    /* Highlighter stroke in light mode; underline in dark mode. */
+    --marker: light-dark(var(--crema-tint), transparent);
+    --underline: light-dark(transparent, var(--crema));
+    background:
+      linear-gradient(var(--marker), var(--marker)) 0 78% / 100% 42% no-repeat,
+      linear-gradient(var(--underline), var(--underline)) 0 92% / 100% 9% no-repeat;
+    white-space: nowrap;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: swipe 0.55s 0.4s var(--settle) backwards;
+
+      &[data-paused] {
+        animation-play-state: paused;
+      }
+    }
+  }
+
+  @keyframes swipe {
+    from {
+      background-size:
+        0 42%,
+        0 9%;
+    }
+  }
+
+  /* ---------------------------------------------------------------- the menu */
+
+  /* Menu leader dots start immediately after the last line of the episode title. */
+  .menu-dots {
+    position: relative;
+    overflow: hidden;
+    text-wrap: wrap;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 1.1em;
+      margin-inline-start: 0.35rem;
+      border-block-end: 2px dotted var(--sheet-line);
+    }
+  }
+}

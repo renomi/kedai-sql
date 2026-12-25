@@ -1,0 +1,494 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Change the schema while customers shop"
+msgstr "Ubah schema selagi pelanggan belanja"
+
+#. episode: the question it answers
+msgid "How do I alter a big table without an outage?"
+msgstr "Gimana caranya ngubah tabel besar tanpa bikin toko down?"
+
+#. drill: title
+msgid "Add a rule without blocking"
+msgstr "Tambah aturan tanpa bikin orang nunggu"
+
+#. message: channel and time
+msgid "#website · Tuesday, 10:00 AM"
+msgstr "#website · Selasa, 10.00"
+
+#. message from bima
+msgid "Time to get rid of `orders.bean`, the free-text column from the early days. Careful though: at my old job, a \"tiny\" `ALTER TABLE` once stopped the checkout, and for eleven minutes nobody could buy anything."
+msgstr "Saatnya nyingkirin `orders.bean`, kolom teks bebas dari zaman awal dulu. Tapi hati-hati: di kantor lamaku, `ALTER TABLE` yang katanya \"kecil\" pernah bikin checkout berhenti, dan selama sebelas menit nggak ada yang bisa beli apa-apa."
+
+#. section title
+msgid "How a tiny change takes the site down"
+msgstr "Perubahan kecil yang bikin situs down"
+
+#. text
+msgid "The cashier needs ten seconds to change the paper roll. But the customer at the till is still looking for coins, so the cashier has to wait, and so does everybody who joins the queue after that."
+msgstr "Kasir butuh sepuluh detik buat ganti kertas struk. Tapi pelanggan di depannya masih nyari uang receh, jadi kasirnya harus nunggu, dan semua orang yang ikut antre setelah itu juga harus nunggu."
+
+#. text
+msgid "An `ALTER TABLE` can hold up a shop in the same way. The `ALTER` itself only takes milliseconds. But for that moment it needs the table to itself, so it first waits for every running transaction to finish. Everybody who arrives after that has to wait **behind it**."
+msgstr "`ALTER TABLE` bisa bikin toko macet dengan cara yang sama. `ALTER` sendiri cuma butuh beberapa milidetik. Tapi selama itu, perintah ini harus megang tabelnya sendirian, jadi harus nunggu dulu sampai semua transaction yang lagi jalan selesai. Siapa pun yang datang setelah itu harus nunggu **di belakangnya**."
+
+#. trace: title
+msgid "Three sessions, one outage"
+msgstr "Tiga sesi, toko down"
+
+#. trace: title
+msgid "The same, with lock_timeout"
+msgstr "Sama, tapi dengan lock_timeout"
+
+#. trace: text
+msgid "Put `SET lock_timeout = '2s'` at the top of every migration. If it can't get the lock in time, the migration fails and you run it again later, while checkouts carry on. The exception is `CREATE INDEX CONCURRENTLY`: it blocks nobody while it waits, and when it is cancelled, it leaves an invalid index behind. Run it without the limit."
+msgstr "Taruh `SET lock_timeout = '2s'` di bagian paling atas tiap migrasi. Kalau lock-nya nggak dapat dalam waktu itu, migrasinya gagal dan kamu jalanin lagi nanti, sementara checkout jalan terus. Pengecualiannya `CREATE INDEX CONCURRENTLY`: selama nunggu nggak ada yang ketahan, dan kalau dibatalin bakal ninggalin index invalid. Jalanin perintah ini tanpa batas waktu itu."
+
+#. section title
+msgid "What is safe on a big table?"
+msgstr "Apa yang aman di tabel besar?"
+
+#. text
+msgid "Some schema changes only touch the catalog and are over in milliseconds. Others read or rewrite every row while everybody waits. The length of the statement doesn't tell you which kind you have, so look it up before you run it."
+msgstr "Ada perubahan schema yang cuma nyentuh catalog dan selesai dalam beberapa milidetik. Ada juga yang baca atau nulis ulang semua baris sementara semua orang nunggu. Dari panjang perintahnya nggak kelihatan kamu dapat yang mana, jadi cari tahu dulu sebelum dijalanin."
+
+#. table: caption
+msgid "Common changes on a large, busy table"
+msgstr "Perubahan yang umum di tabel besar yang sibuk"
+
+#. table: head
+msgid "Change"
+msgstr "Perubahan"
+
+#. table: head
+msgid "Danger"
+msgstr "Bahayanya"
+
+#. table: head
+msgid "Do this instead"
+msgstr "Gantinya"
+
+#. table: cell
+msgid "Add a column, with or without a constant default"
+msgstr "Nambah kolom, dengan atau tanpa default yang konstan"
+
+#. table: cell
+msgid "Instant"
+msgstr "Instan"
+
+#. table: cell
+msgid "Fine as it is. Since Postgres 11, the default is not written to every row."
+msgstr "Udah aman apa adanya. Sejak Postgres 11, default-nya nggak ditulis ke tiap baris."
+
+#. table: cell
+msgid "Add a column with a default that differs per row, such as `uuidv7()`"
+msgstr "Nambah kolom dengan default yang beda di tiap baris, kayak `uuidv7()`"
+
+#. table: cell
+msgid "Rewrites the table"
+msgstr "Tabelnya ditulis ulang"
+
+#. table: cell
+msgid "Add it empty, set the default for new rows, backfill in batches."
+msgstr "Tambahin kosong dulu, set default buat baris baru, terus backfill per batch."
+
+#. table: cell
+msgid "`CREATE INDEX`"
+msgstr "`CREATE INDEX`"
+
+#. table: cell
+msgid "Blocks writes"
+msgstr "Semua yang mau nulis ketahan"
+
+#. table: cell
+msgid "`CREATE INDEX CONCURRENTLY`"
+msgstr "`CREATE INDEX CONCURRENTLY`"
+
+#. table: cell
+msgid "Add a `CHECK` or a foreign key"
+msgstr "Nambah `CHECK` atau foreign key"
+
+#. table: cell
+msgid "Scans the table while others wait"
+msgstr "Seluruh tabel dibaca sementara yang lain nunggu"
+
+#. table: cell
+msgid "Add it `NOT VALID`, then `VALIDATE CONSTRAINT`."
+msgstr "Tambahin dengan `NOT VALID`, terus `VALIDATE CONSTRAINT`."
+
+#. table: cell
+msgid "`SET NOT NULL`"
+msgstr "`SET NOT NULL`"
+
+#. table: cell
+msgid "Scans the table while everybody waits"
+msgstr "Seluruh tabel dibaca sementara semua orang nunggu"
+
+#. table: cell
+msgid "Since Postgres 18: `ADD CONSTRAINT … NOT NULL col NOT VALID`, then validate."
+msgstr "Sejak Postgres 18: `ADD CONSTRAINT … NOT NULL col NOT VALID`, terus validasi."
+
+#. table: cell
+msgid "`INT` to `BIGINT`"
+msgstr "`INT` ke `BIGINT`"
+
+#. table: cell
+msgid "New column, copy, switch. Or start with `BIGINT`."
+msgstr "Bikin kolom baru, salin, pindah. Atau pakai `BIGINT` dari awal."
+
+#. table: cell
+msgid "Rename a column"
+msgstr "Ganti nama kolom"
+
+#. table: cell
+msgid "Instant, but breaks the code that is running"
+msgstr "Instan, tapi kode yang lagi jalan jadi rusak"
+
+#. table: cell
+msgid "Expand and contract, see below."
+msgstr "Expand dan contract, lihat di bawah."
+
+#. table: cell
+msgid "Drop a column"
+msgstr "Nge-drop kolom"
+
+#. table: cell
+msgid "Remove it from the code first, deploy, then drop it."
+msgstr "Hapus dulu dari kode, deploy, baru di-drop."
+
+#. idea: title
+msgid "Old and new code always overlap"
+msgstr "Kode lama dan kode baru selalu sempat jalan bareng"
+
+#. idea
+msgid "During a deploy, both versions of your app run at the same time, against one database. So every migration has to work with the code *before* it and the code *after* it. That is why you split one risky step into several boring ones: **expand** the schema, **migrate** the data and the code, and **contract** when nobody uses the old part any more."
+msgstr "Selama deploy, dua versi aplikasimu jalan bersamaan dan pakai satu database. Jadi tiap migrasi harus cocok dengan kode *sebelumnya* dan kode *sesudahnya*. Makanya satu langkah yang berisiko kamu pecah jadi beberapa langkah yang ngebosenin: **expand** schema-nya, **migrate** data dan kodenya, terus **contract** kalau bagian yang lama udah nggak dipakai siapa-siapa."
+
+#. section title
+msgid "Pay off orders.bean"
+msgstr "Lunasin orders.bean"
+
+#. text
+msgid "The good table, `order_items`, already exists, and the code writes to both places. That was the *expand* step. Three steps are left, and each of them is safe on its own:"
+msgstr "Tabel yang bagus, `order_items`, udah ada, dan kodenya nulis ke dua tempat. Itu tadi langkah *expand*. Tinggal tiga langkah lagi, dan masing-masing aman kalau dijalanin sendiri:"
+
+#. text
+msgid ""
+"1. **Read** only from `order_items`. The code still writes both, so you can go back if something is wrong.\n"
+"2. **Stop writing** `bean`, in a second deploy.\n"
+"3. **Drop** the column, when no server runs the old code any more."
+msgstr ""
+"1. **Baca** cuma dari `order_items`. Kodenya masih nulis ke dua-duanya, jadi kamu bisa balik lagi kalau ada yang salah.\n"
+"2. **Berhenti nulis** `bean`, di deploy kedua.\n"
+"3. **Drop** kolomnya, kalau udah nggak ada server yang jalanin kode lama."
+
+#. text
+msgid "Before you start, check that the new data is at least as good as the old."
+msgstr "Sebelum mulai, pastiin dulu data yang baru minimal sama bagusnya dengan yang lama."
+
+#. example: title
+msgid "Compare, stop writing, drop"
+msgstr "Bandingin, berhenti nulis, drop"
+
+#. example: tab
+msgid "Compare"
+msgstr "Bandingin"
+
+#. example: note under the result
+msgid "Three orders disagree. Two of them had no bean at all, and one has the typo, so the new data is the better one in all three."
+msgstr "Ada tiga pesanan yang nggak cocok. Dua di antaranya memang nggak punya kopi sama sekali, dan yang satu salah ketik, jadi di ketiganya data yang baru lebih bagus."
+
+#. example: tab
+msgid "Missing items?"
+msgstr "Tanpa item?"
+
+#. example: note under the result
+msgid "There are none. Now you can deploy the code that reads only `order_items`."
+msgstr "Nggak ada. Sekarang kamu bisa nge-deploy kode yang cuma baca `order_items`."
+
+#. example: tab
+msgid "Still written?"
+msgstr "Masih ditulis?"
+
+#. example: note under the result
+msgid "Run this after the deploy that stops writing `bean`. New orders come in all day, so if this time no longer moves, no old server is left."
+msgstr "Jalanin ini setelah deploy yang berhenti nulis `bean`. Pesanan baru masuk sepanjang hari, jadi kalau waktu ini udah nggak bergerak, berarti nggak ada server lama yang tersisa."
+
+#. example: tab
+msgid "Dropped too early"
+msgstr "Buru-buru di-drop"
+
+#. example: note under the result
+msgid "This is the outage you avoid with the second deploy: until the old server is gone, every checkout on it fails."
+msgstr "Toko down kayak gini yang kamu hindarin dengan deploy kedua: selama server yang lama masih ada, semua checkout di situ gagal."
+
+#. example: tab
+msgid "Drop"
+msgstr "Drop"
+
+#. example: note under the result
+msgid "This is instant on a table of any size, because Postgres only hides the column. You get the space back over time, as rows are rewritten."
+msgstr "Ini instan di tabel sebesar apa pun, soalnya Postgres cuma nyembunyiin kolomnya. Ruangnya balik pelan-pelan, tiap kali ada baris yang ditulis ulang."
+
+#. debt: paid
+msgid "The free text from the early days is gone. Tari's packing list now groups by `product_id`, and nobody can order a \"Bali Kintamni\" any more."
+msgstr "Teks bebas dari zaman awal dulu udah nggak ada. Daftar packing Tari sekarang dikelompokin per `product_id`, dan nggak ada lagi yang bisa pesan \"Bali Kintamni\"."
+
+#. section title
+msgid "Backfill without a traffic jam"
+msgstr "Backfill tanpa bikin macet"
+
+#. text
+msgid "One `UPDATE` over 10 million rows locks them all, writes 10 million new row versions and keeps one transaction open for minutes. Split it into batches, with a pause in between."
+msgstr "Satu `UPDATE` buat 10 juta baris nge-lock semuanya, nulis 10 juta versi baris baru, dan bikin satu transaction terbuka bermenit-menit. Pecah jadi beberapa batch, dengan jeda di antaranya."
+
+#. comparison: title
+msgid "Fill a new column"
+msgstr "Isi kolom baru"
+
+#. comparison: label
+msgid "Everything at once"
+msgstr "Semuanya sekaligus"
+
+#. comparison: label
+msgid "Repeat until it says 0"
+msgstr "Ulangi sampai hasilnya 0"
+
+#. comparison: why
+msgid "Each batch is its own short transaction, so checkouts can run in between and `VACUUM` can clean up after you. If the script stops halfway, start it again and it continues where it left off. When it says 0, run it once more without `SKIP LOCKED`, because a checkout may have locked one of the last rows."
+msgstr "Tiap batch itu transaction pendek yang berdiri sendiri, jadi checkout bisa jalan di sela-selanya dan `VACUUM` bisa bersih-bersih setelahnya. Kalau script-nya berhenti di tengah jalan, jalanin lagi aja, nanti lanjut dari tempat terakhirnya. Begitu hasilnya 0, jalanin sekali lagi tanpa `SKIP LOCKED`, soalnya bisa aja salah satu baris terakhir tadi lagi di-lock checkout."
+
+#. section title
+msgid "Add a rule to a table that is already full"
+msgstr "Tambah aturan ke tabel yang udah banyak isinya"
+
+#. text
+msgid "Adding a constraint normally checks every row, and nobody can write to the table until that is done. With `NOT VALID` you do it in two steps. The rule applies to new and changed rows right away, and you check the old ones later, while everybody keeps working."
+msgstr "Biasanya, waktu kamu nambah constraint, semua baris dicek, dan selama itu nggak ada yang bisa nulis ke tabelnya. Dengan `NOT VALID`, kamu ngerjainnya dalam dua langkah. Aturannya langsung berlaku buat baris baru dan baris yang diubah, dan baris yang lama kamu cek belakangan, sementara semua orang tetap bisa kerja."
+
+#. example: title
+msgid "Two quick steps"
+msgstr "Dua langkah cepat"
+
+#. example: tab
+msgid "NOT VALID"
+msgstr "NOT VALID"
+
+#. example: note under the result
+msgid "The rule was added although order 5003 breaks it, and the new row was refused. So from now on, no more bad rows get in."
+msgstr "Aturannya tetap masuk padahal pesanan 5003 ngelanggar, dan baris barunya ditolak. Jadi mulai sekarang, nggak ada lagi baris jelek yang bisa masuk."
+
+#. example: tab
+msgid "Clean, then VALIDATE"
+msgstr "Bersihin, baru VALIDATE"
+
+#. example: note under the result
+msgid "`VALIDATE` reads the whole table, but other people can keep reading and writing in the meantime."
+msgstr "`VALIDATE` baca seluruh tabel, tapi selama itu orang lain tetap bisa baca dan nulis."
+
+#. snippet: title
+msgid "Try again when the lock is busy"
+msgstr "Coba lagi kalau lock-nya lagi dipegang yang lain"
+
+#. snippet: text
+msgid "With `lock_timeout`, a migration can fail just because the table was busy. Retry it a few times with a growing pause. Drizzle Kit, Prisma and similar tools generate the migration for you, but you still have to read it before it runs. Leave `CREATE INDEX CONCURRENTLY` out of a loop like this one. After a failed try, the invalid index is in the way, so drop it first."
+msgstr "Dengan `lock_timeout`, migrasi bisa gagal cuma karena tabelnya lagi sibuk. Coba lagi beberapa kali, dengan jeda yang makin panjang. Drizzle Kit, Prisma, dan tool sejenisnya bikinin migrasinya buat kamu, tapi tetap harus kamu baca sebelum dijalanin. Jangan masukin `CREATE INDEX CONCURRENTLY` ke loop kayak gini. Setelah sekali gagal, index invalid-nya ngalangin, jadi harus di-drop dulu."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "A report has been reading `orders` for ten minutes. You start an `ALTER TABLE orders` that needs 5 ms. What happens to new checkouts?"
+msgstr "Ada laporan yang udah sepuluh menit baca `orders`. Kamu mulai `ALTER TABLE orders` yang butuh 5 ms. Checkout baru jadi gimana?"
+
+#. right answer
+msgid "They wait until the report and the `ALTER` are done"
+msgstr "Nunggu sampai laporan dan `ALTER` itu selesai"
+
+#. wrong answer
+msgid "Nothing, 5 ms is too short to notice"
+msgstr "Nggak kenapa-napa, 5 ms terlalu singkat buat kerasa"
+
+#. hint after a wrong answer
+msgid "The `ALTER` needs the table to itself. When can its 5 ms begin?"
+msgstr "`ALTER` harus megang tabelnya sendirian. Kapan 5 ms itu bisa dimulai?"
+
+#. wrong answer
+msgid "Nothing, the report only reads"
+msgstr "Nggak kenapa-napa, laporan itu cuma baca"
+
+#. hint after a wrong answer
+msgid "The report alone wouldn’t bother them. Who is in the queue between the report and the checkouts?"
+msgstr "Laporannya sendiri memang nggak ngeganggu checkout. Di antrean, siapa yang ada di antara laporan dan checkout?"
+
+#. why the answer is right
+msgid "The `ALTER` waits for the report, and everybody who comes later waits behind the `ALTER`. With a `lock_timeout`, it gives up after a moment and lets the others through."
+msgstr "`ALTER` nunggu laporan itu, dan semua yang datang belakangan nunggu di belakang `ALTER`. Dengan `lock_timeout`, perintah ini nyerah setelah nunggu sebentar, jadi yang lain bisa lewat."
+
+#. question
+msgid "Renaming a column takes a few milliseconds, even on a huge table. Why can it still break the shop?"
+msgstr "Ganti nama kolom cuma butuh beberapa milidetik, meski di tabel raksasa. Kenapa tetap bisa bikin toko error?"
+
+#. wrong answer
+msgid "Postgres has to write all rows again"
+msgstr "Postgres harus nulis ulang semua baris"
+
+#. hint after a wrong answer
+msgid "The rows stay as they are, and only a name changes. Who else knows the old name?"
+msgstr "Baris-barisnya tetap, yang berubah cuma satu nama. Siapa lagi yang tahu nama lamanya?"
+
+#. wrong answer
+msgid "The indexes on the column are lost"
+msgstr "Index di kolom itu jadi hilang"
+
+#. hint after a wrong answer
+msgid "The indexes stay with the column. Which column name do the running servers send a second later?"
+msgstr "Index-nya tetap nempel di kolomnya. Sedetik kemudian, nama kolom apa yang dikirim server yang lagi jalan?"
+
+#. right answer
+msgid "The code that is running still uses the old name"
+msgstr "Kode yang lagi jalan masih pakai nama lama"
+
+#. why the answer is right
+msgid "The table changes at once, but the code on the servers doesn’t. Add a new column, let the code write to both, and remove the old one when nobody uses it any more."
+msgstr "Tabelnya langsung berubah, tapi kode di server nggak. Tambahin kolom baru, biarin kodenya nulis ke dua-duanya, dan drop yang lama kalau udah nggak ada yang pakai."
+
+#. question
+msgid "You want to drop a column that nobody needs. In which order do you go?"
+msgstr "Kamu mau nge-drop kolom yang udah nggak dibutuhin siapa-siapa. Urutannya gimana?"
+
+#. wrong answer
+msgid "Do both in the same deploy"
+msgstr "Dua-duanya sekaligus di satu deploy"
+
+#. hint after a wrong answer
+msgid "During a deploy, the old and the new version run side by side. What does the old one do once the column is gone?"
+msgstr "Selama deploy, versi lama dan versi baru jalan berdampingan. Versi lama bakal gimana begitu kolomnya hilang?"
+
+#. wrong answer
+msgid "Drop it, then deploy the code without it"
+msgstr "Drop dulu, baru deploy kode yang tanpa kolom itu"
+
+#. hint after a wrong answer
+msgid "What do the servers with the old code do in the minutes between the two?"
+msgstr "Di menit-menit antara dua langkah itu, server dengan kode lama ngapain?"
+
+#. right answer
+msgid "Remove it from the code, deploy, then drop it"
+msgstr "Hapus dari kode, deploy, baru di-drop"
+
+#. why the answer is right
+msgid "Every migration has to work with the code before it and the code after it. Once no running server mentions the column, you can drop it safely."
+msgstr "Tiap migrasi harus cocok dengan kode sebelumnya dan kode sesudahnya. Kalau udah nggak ada server yang jalanin kode dengan kolom itu, kolomnya aman buat di-drop."
+
+#. question
+msgid "Why do you split an `UPDATE` over 10 million rows into batches?"
+msgstr "Kenapa `UPDATE` buat 10 juta baris kamu pecah jadi beberapa batch?"
+
+#. wrong answer
+msgid "Because many small updates need less work in total"
+msgstr "Karena kalau dipecah, total kerjanya jadi lebih sedikit"
+
+#. hint after a wrong answer
+msgid "The number of new row versions is the same. What is different about the locks?"
+msgstr "Jumlah versi baris barunya sama aja. Kalau soal lock, apa yang beda?"
+
+#. right answer
+msgid "So that others only wait for a moment"
+msgstr "Supaya yang lain cuma perlu nunggu sebentar"
+
+#. wrong answer
+msgid "Because one `UPDATE` can’t change that many rows"
+msgstr "Karena satu `UPDATE` nggak bisa ngubah baris sebanyak itu"
+
+#. hint after a wrong answer
+msgid "It can. What happens to a checkout that needs one of these rows while it runs?"
+msgstr "Bisa. Tapi selama itu jalan, gimana nasib checkout yang butuh salah satu baris itu?"
+
+#. why the answer is right
+msgid "One big `UPDATE` keeps its locks until the last row is done. A batch releases them after a moment, and if the script stops halfway, it can continue from there."
+msgstr "Satu `UPDATE` besar megang lock-nya sampai baris terakhir selesai. Satu batch cuma megang lock sebentar terus langsung dilepas, dan kalau script-nya berhenti di tengah jalan, bisa dilanjutin dari situ."
+
+#. question
+msgid "You add a `CHECK` with `NOT VALID`, although some old rows break the rule. What happens to a **new** row that breaks it?"
+msgstr "Kamu nambah `CHECK` dengan `NOT VALID`, padahal beberapa baris lama ngelanggar aturannya. Baris **baru** yang ngelanggar bakal gimana?"
+
+#. right answer
+msgid "It is refused"
+msgstr "Ditolak"
+
+#. wrong answer
+msgid "It is accepted, and marked as not valid"
+msgstr "Diterima, dan ditandain nggak valid"
+
+#. hint after a wrong answer
+msgid "Postgres has no such mark for rows. Which rows does `NOT VALID` skip?"
+msgstr "Postgres nggak punya tanda kayak gitu buat baris. Baris mana yang dilewatin `NOT VALID`?"
+
+#. wrong answer
+msgid "It is accepted until you run `VALIDATE`"
+msgstr "Diterima, sampai kamu jalanin `VALIDATE`"
+
+#. hint after a wrong answer
+msgid "`VALIDATE` checks the rows that were there before. What happens to a row that you write today?"
+msgstr "`VALIDATE` ngecek baris yang udah ada dari sebelumnya. Kalau baris yang kamu tulis hari ini, gimana?"
+
+#. why the answer is right
+msgid "`NOT VALID` only skips the rows that are already there. New rows are checked right away, and `VALIDATE` goes through the old ones later."
+msgstr "`NOT VALID` cuma ngelewatin baris yang udah ada. Baris baru langsung dicek, dan baris lama dicek `VALIDATE` belakangan."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "`orders.total_idr` must stay **below Rp 10.000.000**. Add a `CHECK` constraint named `orders_total_sane` in **two statements**, so that checkouts are not blocked while the existing rows are checked. At the end, the constraint must be fully valid."
+msgstr "`orders.total_idr` harus selalu **di bawah Rp 10.000.000**. Tambahin constraint `CHECK` dengan nama `orders_total_sane` dalam **dua perintah**, supaya checkout nggak ketahan selama baris yang udah ada dicek. Di akhir, constraint-nya harus valid sepenuhnya."
+
+#. drill: hint
+msgid "Put `NOT VALID` after the `CHECK (…)`."
+msgstr "Taruh `NOT VALID` setelah `CHECK (…)`."
+
+#. drill: hint
+msgid "Second statement: `ALTER TABLE orders VALIDATE CONSTRAINT …`."
+msgstr "Perintah kedua: `ALTER TABLE orders VALIDATE CONSTRAINT …`."
+
+#. drill: after it is solved
+msgid "Run the two statements as **separate** transactions. In one transaction, the strong lock of the first would be held during the scan of the second."
+msgstr "Jalanin dua perintah itu di transaction yang **terpisah**. Kalau di satu transaction, lock kuat dari perintah pertama bakal tetap dipegang selama perintah kedua baca seluruh tabel."
+
+#. drill: what the hidden dataset adds
+msgid "It has an order just below the limit."
+msgstr "Di situ ada pesanan yang nilainya sedikit di bawah batas."
+
+#. drill: feedback
+msgid "This works on 20 rows, but on 10 million it blocks every checkout while it checks them. Which two words skip the old rows for now?"
+msgstr "Dengan 20 baris ini nggak masalah, tapi dengan 10 juta baris, semua checkout ketahan selama barisnya dicek. Dua kata mana yang bikin baris lama dilewatin dulu?"
+
+#. link to the documentation
+msgid "ALTER TABLE"
+msgstr "ALTER TABLE"
+
+#. link to the documentation
+msgid "lock_timeout"
+msgstr "lock_timeout"
+
+#. link to the documentation
+msgid "Table-level locks"
+msgstr "Lock di level tabel"
+
+#. episode: goal
+msgid "Know which changes are dangerous"
+msgstr "Tahu perubahan mana yang berbahaya"
+
+#. episode: goal
+msgid "Expand, migrate, contract"
+msgstr "Expand, migrate, contract"
+
+#. episode: goal
+msgid "Backfill in small steps"
+msgstr "Backfill sedikit demi sedikit"

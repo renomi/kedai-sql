@@ -1,0 +1,388 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Search, quotes and SQL injection"
+msgstr "Pencarian, kutip, dan SQL injection"
+
+#. episode: the question it answers
+msgid "How do I put what a user typed into a query, safely?"
+msgstr "Gimana caranya masukin ketikan user ke query dengan aman?"
+
+#. drill: title
+msgid "A name with an apostrophe"
+msgstr "Nama yang pakai apostrof"
+
+#. drill: title
+msgid "Search the customers"
+msgstr "Cari pelanggan"
+
+#. message: channel and time
+msgid "#general · Monday, 2:30 PM"
+msgstr "#general · Senin, 14.30"
+
+#. message from maya
+msgid "I just typed **bali** into the order search and got an empty page. That can't be right, because Bali Kintamani is our best seller! The list of paid orders has been broken too, since your change this morning. Something about a column named \"paid\"?"
+msgstr "Barusan aku ngetik **bali** di pencarian pesanan, dan halamannya kosong. Nggak mungkin, soalnya Bali Kintamani itu kopi kita yang paling laris! Daftar pesanan paid juga rusak, sejak perubahanmu tadi pagi. Katanya soal kolom yang namanya \"paid\"?"
+
+#. section title
+msgid "Two kinds of quotes"
+msgstr "Dua jenis kutip"
+
+#. text
+msgid "A jar in the kitchen has a label on it and something inside, and nobody mixes up the word \"sugar\" with the sugar. SQL wants to know which of the two you mean: **single quotes hold a value, double quotes name a column or table**. In JavaScript, `'paid'` and `\"paid\"` are the same string, so the double quotes that Prettier puts all over your TypeScript are a bug here."
+msgstr "Stoples di dapur punya label di luar dan isi di dalam, dan nggak ada orang yang ketukar antara tulisan \"gula\" dan gulanya. SQL mau tahu mana yang kamu maksud: **kutip satu isinya nilai, kutip dua nyebut nama kolom atau tabel**. Di JavaScript, `'paid'` dan `\"paid\"` itu string yang sama, jadi kutip dua yang ditaruh Prettier di seluruh kode TypeScript-mu itu bug di sini."
+
+#. example: title
+msgid "Why the list of paid orders broke"
+msgstr "Kenapa daftar pesanan paid rusak"
+
+#. example: tab
+msgid "Double quotes"
+msgstr "Kutip dua"
+
+#. example: note under the result
+msgid "Postgres looked for a *column* called `paid`. To TypeScript this is just a string, so you only find out when the query runs."
+msgstr "Postgres nyari *kolom* yang namanya `paid`. Buat TypeScript, ini cuma string, jadi kamu baru tahu waktu query-nya jalan."
+
+#. example: tab
+msgid "Single quotes"
+msgstr "Kutip satu"
+
+#. example: note under the result
+msgid "To put a quote inside a value, write it twice: `'Ma''ruf'`. With bind parameters, further down, you don't have to think about this at all."
+msgstr "Kalau ada kutip di dalam nilainya, tulis dua kali: `'Ma''ruf'`. Kalau pakai bind parameter, yang dibahas di bawah, kamu nggak perlu mikirin ini sama sekali."
+
+#. section title
+msgid "Match part of a text"
+msgstr "Cocokin sebagian teks"
+
+#. text
+msgid "In a crossword, you look for a word when you only have some of its letters. `LIKE` does that for you. You give it a pattern, where `_` is one empty square and `%` stands for any number of them, even none. `ILIKE` works the same way but ignores case. A plain `=` compares the whole value, including upper and lower case."
+msgstr "Waktu ngisi teka-teki silang, kamu nyari kata yang baru ketahuan beberapa hurufnya. Di SQL, itu tugasnya `LIKE`. Kamu ngasih polanya: `_` itu satu kotak kosong, dan `%` itu kotak kosong berapa pun banyaknya, bahkan nol. `ILIKE` cara kerjanya sama, tapi nggak peduli huruf besar atau kecil. `=` biasa ngebandingin seluruh nilainya, termasuk huruf besar dan kecilnya."
+
+#. example: title
+msgid "Find the Bali orders"
+msgstr "Cari pesanan Bali"
+
+#. example: tab
+msgid "="
+msgstr "="
+
+#. example: note under the result
+msgid "Zero rows, because no bean is called exactly `bali`."
+msgstr "Nol baris, soalnya nggak ada kopi yang namanya persis `bali`."
+
+#. example: tab
+msgid "LIKE"
+msgstr "LIKE"
+
+#. example: question before the result
+msgid "The pattern is right. Does it find `Bali Kintamani`?"
+msgstr "Polanya udah benar. `Bali Kintamani` ketemu nggak?"
+
+#. example: note under the result
+msgid "Still zero rows. `LIKE` is case-sensitive, and these beans start with a capital B."
+msgstr "Masih nol baris. `LIKE` ngebedain huruf besar dan kecil, dan nama kopi-kopi ini diawali B besar."
+
+#. example: tab
+msgid "ILIKE"
+msgstr "ILIKE"
+
+#. example: note under the result
+msgid "That's the fix for Maya. Have a look at order 5008, though: somebody typed `Bali Kintamni`. Sooner or later that happens in every free-text column, and {ep:schema} deals with it."
+msgstr "Ini perbaikan buat Maya. Tapi coba lihat pesanan 5008: ada yang ngetik `Bali Kintamni`. Cepat atau lambat, itu terjadi di semua kolom teks bebas, dan kita beresin di {ep:schema}."
+
+#. debt: planted
+msgid "`ILIKE '%bali%'` is fine for 20 rows, but it has to read **every** one of them. An ordinary index is sorted from the first letter, and this pattern doesn't say what the first letter is. We will meet this line again at 10 million orders, in {ep:indexes}."
+msgstr "`ILIKE '%bali%'` nggak masalah buat 20 baris, tapi **semua** barisnya harus dibaca. Index biasa diurutin mulai dari huruf pertama, dan pola ini nggak bilang huruf pertamanya apa. Kita bakal ketemu baris kode ini lagi waktu pesanannya udah 10 juta, di {ep:indexes}."
+
+#. section title
+msgid "Never paste input into SQL"
+msgstr "Jangan pernah tempel input ke SQL"
+
+#. text
+msgid "You phone a bakery: \"Please write Happy Birthday Anna on the cake, in blue.\" The cake arrives, and it says \"Happy Birthday Anna in blue\". The baker couldn't tell the text from the instructions. A database can make the same mistake the other way round, and take part of what a visitor typed for an instruction."
+msgstr "Kamu nelepon toko kue: \"Tolong tulis Selamat Ulang Tahun Anna di kuenya, warna biru.\" Kuenya datang, dan tulisannya \"Selamat Ulang Tahun Anna warna biru\". Tukang kuenya nggak bisa ngebedain mana teksnya, mana instruksinya. Database bisa bikin kesalahan yang sama dari arah sebaliknya, dan ngira sebagian ketikan pengunjung itu instruksi."
+
+#. text
+msgid "Our search box works, so let's try to break it. The first query builds its SQL by gluing strings together. Try each input and read what Postgres receives."
+msgstr "Kotak pencarian kita udah jalan, jadi ayo kita coba bobol. Query pertama nyusun SQL-nya dengan nempelin string. Coba tiap input, dan baca apa yang diterima Postgres."
+
+#. example: title
+msgid "The search box, attacked"
+msgstr "Kotak pencarian yang diserang"
+
+#. example: tab
+msgid "Glued string"
+msgstr "String ditempel"
+
+#. example: note under the result
+msgid "The quote in the input ends the string, and everything after it runs as code. That is how an attacker sees every order. The third input even deletes the unsubscribe list."
+msgstr "Kutip di dalam input-nya nutup string itu, dan semua yang ada setelahnya jalan sebagai kode. Dari situ, penyerang bisa lihat semua pesanan. Input ketiga malah ngehapus daftar orang yang berhenti langganan."
+
+#. example: tab
+msgid "Bind parameter"
+msgstr "Bind parameter"
+
+#. example: note under the result
+msgid "The SQL and the value travel separately, and the value is never parsed as SQL. The worst a strange input can do now is match nothing."
+msgstr "SQL dan nilainya dikirim terpisah, dan nilainya nggak pernah di-parse sebagai SQL. Sekarang, input yang aneh paling parah cuma nggak nemuin apa-apa."
+
+#. example: field
+msgid "What the user types"
+msgstr "Yang diketik user"
+
+#. idea: title
+msgid "What you can’t use $1 for"
+msgstr "Yang nggak bisa diganti $1"
+
+#. idea
+msgid "`$1` always stands for a value. It can't be a table, a column or the word `DESC`. The confusing part is that `ORDER BY $1` runs without an error: it sorts by a *constant*, which does nothing. If the user may pick the column, look its name up in a fixed list in your code."
+msgstr "`$1` selalu mewakili satu nilai, bukan tabel, kolom, atau kata `DESC`. Yang bikin bingung, `ORDER BY $1` jalan tanpa error: ngurutinnya pakai *konstanta*, dan itu nggak ada efeknya. Kalau user boleh milih kolomnya, cari nama kolom itu di daftar tetap di kodemu."
+
+#. snippet: title
+msgid "Safe search with a sort the user picks"
+msgstr "Pencarian aman dengan urutan pilihan user"
+
+#. snippet: text
+msgid "Some details here are easy to miss. An empty search has to skip the filter, because `ILIKE '%%'` hides rows whose bean is `NULL`. If the user types `%` or `_`, you have to escape it, or it acts as a wildcard. And use a `Map` or `Object.hasOwn` for the allowlist, because `SORTS['constructor']` exists on every object."
+msgstr "Beberapa detail di sini gampang kelewat. Pencarian kosong harus jalan tanpa filter, soalnya `ILIKE '%%'` nyembunyiin baris yang kopinya `NULL`. Kalau user ngetik `%` atau `_`, karakter itu harus kamu escape, kalau nggak, dia jadi wildcard. Terus, pakai `Map` atau `Object.hasOwn` buat allowlist-nya, soalnya `SORTS['constructor']` ada di semua object."
+
+#. section title
+msgid "Mixing AND and OR"
+msgstr "Kalau AND dan OR dicampur"
+
+#. text
+msgid "Postgres evaluates `AND` before `OR`, whatever order you write them in. In a query with both, that can let in rows you meant to keep out."
+msgstr "Postgres ngerjain `AND` sebelum `OR`, apa pun urutan yang kamu tulis. Di query yang pakai dua-duanya, baris yang mau kamu tahan bisa ikut masuk."
+
+#. comparison: title
+msgid "AND binds tighter than OR"
+msgstr "AND lebih kuat dari OR"
+
+#. comparison: label
+msgid "Lets cheap paid orders through"
+msgstr "Pesanan paid yang murah ikut lolos"
+
+#. comparison: label
+msgid "Says what you meant"
+msgstr "Sesuai maksudmu"
+
+#. comparison: why
+msgid "JavaScript has the same rule for `||` and `&&`, but there Prettier adds the parentheses for you. In SQL, write them yourself when you mix the two, or use `IN`."
+msgstr "JavaScript punya aturan yang sama buat `||` dan `&&`, tapi di situ Prettier yang nambahin tanda kurungnya. Di SQL, tulis sendiri kurungnya kalau kamu nyampur dua-duanya, atau pakai `IN`."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Nadia’s handle is `ntan`. Which condition finds her?"
+msgstr "Handle-nya Nadia itu `ntan`. Syarat mana yang bisa nemuin dia?"
+
+#. wrong answer
+msgid "`\"handle\" = \"ntan\"`"
+msgstr "`\"handle\" = \"ntan\"`"
+
+#. hint after a wrong answer
+msgid "Double quotes mark a name. Is there a column called `ntan`?"
+msgstr "Kutip dua itu tanda buat nama. Ada kolom yang namanya `ntan` nggak?"
+
+#. wrong answer
+msgid "`'handle' = 'ntan'`"
+msgstr "`'handle' = 'ntan'`"
+
+#. hint after a wrong answer
+msgid "Now both sides are values. Is the text `handle` ever the same as the text `ntan`?"
+msgstr "Sekarang dua-duanya nilai. Teks `handle` bisa sama dengan teks `ntan` nggak?"
+
+#. right answer
+msgid "`handle = 'ntan'`"
+msgstr "`handle = 'ntan'`"
+
+#. why the answer is right
+msgid "`handle` is the name of a column, and `ntan` is a value in it. Watch out for `'handle' = 'ntan'`: it runs without an error and finds nobody."
+msgstr "`handle` itu nama kolom, dan `ntan` itu nilai di dalamnya. Hati-hati dengan `'handle' = 'ntan'`: jalannya tanpa error, tapi nggak nemuin siapa pun."
+
+#. question
+msgid "Which condition finds both `Gayo Honey` and `Aceh Gayo`?"
+msgstr "Syarat mana yang nemuin `Gayo Honey` dan juga `Aceh Gayo`?"
+
+#. right answer
+msgid "`name ILIKE '%gayo%'`"
+msgstr "`name ILIKE '%gayo%'`"
+
+#. wrong answer
+msgid "`name ILIKE 'gayo%'`"
+msgstr "`name ILIKE 'gayo%'`"
+
+#. hint after a wrong answer
+msgid "With this pattern, what does the text have to start with? Check both names."
+msgstr "Kalau pakai pola ini, teksnya harus diawali apa? Cek dua nama itu."
+
+#. wrong answer
+msgid "`name LIKE '%gayo%'`"
+msgstr "`name LIKE '%gayo%'`"
+
+#. hint after a wrong answer
+msgid "Compare the letters one by one. Is `g` the same as `G` for `LIKE`?"
+msgstr "Bandingin hurufnya satu per satu. Buat `LIKE`, `g` itu sama dengan `G` nggak?"
+
+#. why the answer is right
+msgid "The word can be anywhere in the name, so you need a `%` on both sides. It is written with a capital G, so you also need `ILIKE`, which ignores case."
+msgstr "Kata itu bisa ada di mana aja di dalam namanya, jadi kamu butuh `%` di kedua sisinya. Tulisannya pakai G besar, jadi kamu juga butuh `ILIKE`, yang nggak peduli huruf besar atau kecil."
+
+#. question
+msgid "A visitor types `' OR 1=1 --` into the search box. Why can’t that do any harm with a bind parameter?"
+msgstr "Ada pengunjung yang ngetik `' OR 1=1 --` di kotak pencarian. Kenapa itu nggak bahaya kalau pakai bind parameter?"
+
+#. right answer
+msgid "Postgres never reads the value as SQL"
+msgstr "Postgres nggak pernah baca nilainya sebagai SQL"
+
+#. wrong answer
+msgid "Postgres recognises attacks and refuses them"
+msgstr "Postgres ngenalin serangan terus nolaknya"
+
+#. hint after a wrong answer
+msgid "It doesn’t have to. When it reads the SQL, is the visitor’s text part of it?"
+msgstr "Nggak perlu. Waktu Postgres baca SQL-nya, teks dari pengunjung ada di dalamnya nggak?"
+
+#. wrong answer
+msgid "The driver removes dangerous characters"
+msgstr "Driver ngebuang karakter yang berbahaya"
+
+#. hint after a wrong answer
+msgid "Then nobody could search for Ma’ruf. How do the SQL and the value get to Postgres?"
+msgstr "Kalau begitu, nggak ada yang bisa nyari Ma'ruf. SQL dan nilainya sampai ke Postgres gimana caranya?"
+
+#. why the answer is right
+msgid "The SQL and the value travel separately. Postgres only compares the text with the names of the beans, and since no bean is called that, the search finds nothing."
+msgstr "SQL dan nilainya dikirim terpisah. Postgres cuma ngebandingin teks itu dengan nama-nama kopinya, dan karena nggak ada kopi yang namanya begitu, pencariannya nggak nemuin apa-apa."
+
+#. question
+msgid "A visitor can pick the column a list is sorted by. A colleague writes `ORDER BY $1` and sends `price_idr` as the value. What does the visitor get?"
+msgstr "Pengunjung boleh milih kolom buat ngurutin satu daftar. Temanmu nulis `ORDER BY $1` dan ngirim `price_idr` sebagai nilainya. Pengunjungnya dapat apa?"
+
+#. right answer
+msgid "A list that isn’t sorted by price"
+msgstr "Daftar yang nggak diurutin menurut harga"
+
+#. wrong answer
+msgid "An error"
+msgstr "Error"
+
+#. hint after a wrong answer
+msgid "There is no error, which makes this hard to notice. Does `$1` stand for the column here, or for a piece of text that happens to be its name?"
+msgstr "Error-nya nggak ada, dan itu yang bikin masalah ini susah ketahuan. Di sini, `$1` mewakili kolomnya, atau cuma teks yang kebetulan sama dengan nama kolomnya?"
+
+#. wrong answer
+msgid "A list that is sorted by price"
+msgstr "Daftar yang diurutin menurut harga"
+
+#. hint after a wrong answer
+msgid "`$1` always stands for a value. What happens when you sort every row by the same piece of text?"
+msgstr "`$1` selalu mewakili satu nilai. Jadinya gimana kalau tiap baris diurutin pakai teks yang sama?"
+
+#. why the answer is right
+msgid "For every row, Postgres sorts by the same text, `price_idr`, so the prices play no part. Look the column up in a fixed list in your code, and put the name from that list into the SQL."
+msgstr "Buat tiap baris, Postgres ngurutin pakai teks yang sama, `price_idr`, jadi harganya nggak berpengaruh sama sekali. Cari kolomnya di daftar tetap di kodemu, terus taruh nama dari daftar itu di SQL."
+
+#. question
+msgid "You want the paid and the shipped orders of roastery 1. Which other orders do you get as well?"
+msgstr "Kamu mau pesanan paid dan shipped dari roastery 1. Pesanan lain apa yang ikut keluar?"
+
+#. right answer
+msgid "Shipped orders of other roasteries"
+msgstr "Pesanan shipped dari roastery lain"
+
+#. wrong answer
+msgid "None, the list is right"
+msgstr "Nggak ada, daftarnya udah benar"
+
+#. hint after a wrong answer
+msgid "`AND` is evaluated before `OR`. Does the last line still ask for roastery 1?"
+msgstr "`AND` dikerjain sebelum `OR`. Baris kode terakhirnya masih minta roastery 1 nggak?"
+
+#. wrong answer
+msgid "Paid orders of other roasteries"
+msgstr "Pesanan paid dari roastery lain"
+
+#. hint after a wrong answer
+msgid "Postgres combines the two lines with `AND` first. Does a paid order of roastery 2 get past them?"
+msgstr "Dua syarat yang disambung `AND` digabung duluan. Pesanan paid dari roastery 2 bisa lolos dari situ nggak?"
+
+#. why the answer is right
+msgid "Postgres reads this as \"(roastery 1 and paid) or shipped\". Use `status IN ('paid', 'shipped')`, or put parentheses around the two statuses."
+msgstr "Postgres bacanya \"(roastery 1 dan paid) atau shipped\". Pakai `status IN ('paid', 'shipped')`, atau bungkus dua statusnya pakai tanda kurung."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "**Ma'ruf Hidayat** signs up with the email `maruf@shop.id` and the handle `mhidayat`. Add this customer to `customers`, with the `full_name` spelled correctly."
+msgstr "**Ma'ruf Hidayat** daftar pakai email `maruf@shop.id` dan handle `mhidayat`. Tambahin pelanggan ini ke `customers`, dengan ejaan `full_name` yang benar."
+
+#. drill: hint
+msgid "All three values are texts, so they go between single quotes."
+msgstr "Tiga nilai itu teks semua, jadi ditulis di dalam kutip satu."
+
+#. drill: hint
+msgid "Inside a text, write the apostrophe twice: `''`."
+msgstr "Di dalam teks, tulis apostrofnya dua kali: `''`."
+
+#. drill: after it is solved
+msgid "Postgres stores a single apostrophe. You only double it when you type the text into SQL yourself. A bind parameter takes the name exactly as it is."
+msgstr "Yang disimpan Postgres cuma satu apostrof. Kamu nulisnya dobel cuma kalau teksnya kamu ketik sendiri di SQL. Bind parameter nerima namanya persis apa adanya."
+
+#. drill: what the hidden dataset adds
+msgid "It has one more customer with an apostrophe in the name."
+msgstr "Di situ ada satu pelanggan lagi yang namanya pakai apostrof."
+
+#. drill: task
+msgid "Support types `NA` to find a customer. Return `id`, `email` and `full_name` where the **email or the full name** contains \"na\" in any case, but only for customers on the `pro` plan."
+msgstr "Tim support ngetik `NA` buat nyari pelanggan. Tampilin `id`, `email`, dan `full_name` kalau di **email atau nama lengkapnya** ada \"na\", huruf besar atau kecil sama aja, tapi cuma buat pelanggan dengan plan `pro`."
+
+#. drill: hint
+msgid "You need one `AND` and one `OR`. Which of the two has to be evaluated first?"
+msgstr "Kamu butuh satu `AND` dan satu `OR`. Mana yang harus dikerjain duluan?"
+
+#. drill: hint
+msgid "Put the two `ILIKE` tests in parentheses."
+msgstr "Taruh dua syarat `ILIKE` itu di dalam tanda kurung."
+
+#. drill: after it is solved
+msgid "Without the parentheses, a customer whose name matches skips the plan check, so support would see starter customers too."
+msgstr "Tanpa tanda kurung, pelanggan yang namanya cocok nggak dicek plan-nya, jadi tim support bakal lihat pelanggan starter juga."
+
+#. drill: what the hidden dataset adds
+msgid "It has more customers, on both plans, with matches in only one of the two columns."
+msgstr "Di situ pelanggannya lebih banyak, dari dua plan, dan yang cocok cuma salah satu dari dua kolomnya."
+
+#. link to the documentation
+msgid "Pattern matching"
+msgstr "Pencocokan pola"
+
+#. link to the documentation
+msgid "node-postgres: parameterized queries"
+msgstr "node-postgres: query dengan parameter"
+
+#. link to the documentation
+msgid "OWASP: SQL injection prevention"
+msgstr "OWASP: cara nyegah SQL injection"
+
+#. episode: goal
+msgid "Search text without caring about case"
+msgstr "Cari teks tanpa peduli huruf besar atau kecil"
+
+#. episode: goal
+msgid "Keep user input out of the SQL"
+msgstr "Jaga input user tetap di luar SQL"
+
+#. episode: goal
+msgid "Sort by a column the user picks"
+msgstr "Urutin pakai kolom pilihan user"

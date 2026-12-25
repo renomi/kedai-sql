@@ -1,0 +1,70 @@
+@layer components {
+  /* Vertical rhythm for page blocks: tighter between prose paragraphs, wider around cards and headings. */
+  .page {
+    display: flow-root;
+    max-width: 47rem;
+    margin-inline: auto;
+
+    @media (min-width: 64rem) {
+      /* Left-align the page column against the episodes sidebar so all pages share the same leading edge. */
+      margin-inline: 0 auto;
+    }
+
+    & > * + * {
+      margin-block-start: 1.5rem;
+    }
+
+    & > h2 {
+      margin-block-start: 3.75rem;
+    }
+
+    & > h2 + * {
+      margin-block-start: 1rem;
+    }
+
+    & > [data-card] {
+      margin-block-start: 2rem;
+    }
+
+    & > [data-card] + :not(h2) {
+      margin-block-start: 2.25rem;
+    }
+
+    & > p {
+      max-width: 41rem;
+    }
+  }
+
+  .page-wide {
+    max-width: 60rem;
+  }
+
+  /* Scroll-driven reading progress bar along the header bottom border, tinted with the current part color. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reading-progress::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -3px;
+        height: 4px;
+        background: var(--part);
+        transform-origin: 0 50%;
+        /* This needs a duration for the same reason as the fades in code.css. */
+        animation: pour 1s linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @keyframes pour {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  @media print {
+    .page {
+      max-width: none;
+    }
+  }
+}

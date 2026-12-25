@@ -1,0 +1,9 @@
+// Postgres in the browser. It runs in a worker, which has neither a page nor Node.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ESNext", "WebWorker"],
+    "types": []
+  },
+  "include": ["engine/worker.ts"]
+}

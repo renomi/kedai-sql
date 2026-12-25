@@ -1,0 +1,364 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Sales reports and the midnight problem"
+msgstr "Laporan penjualan dan masalah tengah malam"
+
+#. episode: the question it answers
+msgid "How do I build a whole report in one query, and which day is it?"
+msgstr "Gimana bikin laporan utuh dalam satu query, dan ini masuk hari apa?"
+
+#. drill: title
+msgid "The Jakarta daily report"
+msgstr "Laporan harian Jakarta"
+
+#. drill: title
+msgid "A chart without gaps"
+msgstr "Grafik tanpa bolong"
+
+#. message: channel and time
+msgid "#general · Friday, 2:00 PM"
+msgstr "#general · Jumat, 14.00"
+
+#. message from maya
+msgid "I'm doing our books this weekend. Can I get one table with a line per roastery: money collected, refunds, open orders, **and a grand total**? Oh, and our accountant in Jakarta says that orders placed after midnight show up on *yesterday's* report. Can you look?"
+msgstr "Akhir pekan ini aku mau ngurus pembukuan kita. Bisa minta satu tabel dengan satu baris per roastery: uang masuk, refund, pesanan yang belum selesai, **dan total keseluruhannya**? Oh ya, kata akuntan kita di Jakarta, pesanan yang masuk lewat tengah malam munculnya di laporan *kemarin*. Bisa dicek nggak?"
+
+#. section title
+msgid "Several totals from one read"
+msgstr "Beberapa total dari sekali baca"
+
+#. text
+msgid "To see what is in a jar of mixed coins, you go through it once and keep a tally for each kind. Three queries with three different `WHERE` clauses would empty the same jar three times. With `FILTER`, one query is enough: Postgres reads the table once, and every aggregate picks its own rows."
+msgstr "Buat tahu isi celengan yang koinnya campur, kamu cukup numpahin sekali, sambil nyatet hitungan tiap jenis koinnya. Tiga query dengan tiga klausa `WHERE` yang beda itu kayak numpahin celengan yang sama tiga kali. Dengan `FILTER`, satu query udah cukup: Postgres baca tabelnya sekali, dan tiap aggregate milih barisnya sendiri."
+
+#. example: title
+msgid "One line per roastery"
+msgstr "Satu baris per roastery"
+
+#. example: tab
+msgid "FILTER"
+msgstr "FILTER"
+
+#. example: note under the result
+msgid "Two roasteries have no refunds, and their cell is empty, because `sum()` of zero rows is `NULL`. A `count()` of zero rows would be 0."
+msgstr "Dua roastery nggak punya refund, dan selnya kosong, soalnya `sum()` dari nol baris itu `NULL`. Kalau `count()` dari nol baris, hasilnya 0."
+
+#. example: tab
+msgid "No empty cells"
+msgstr "Tanpa sel kosong"
+
+#. example: note under the result
+msgid "`coalesce(x, 0)` does the same as `x ?? 0`."
+msgstr "`coalesce(x, 0)` itu sama kayak `x ?? 0`."
+
+#. example: tab
+msgid "+ grand total"
+msgstr "+ total keseluruhan"
+
+#. example: note under the result
+msgid "`ROLLUP` adds a summary row whose name is `NULL`. `grouping()` returns 1 on that row, so you can give it a label and sort it last. The label comes from `CASE WHEN … THEN … ELSE … END`, which is how you write an if/else in SQL."
+msgstr "`ROLLUP` nambahin satu baris ringkasan yang namanya `NULL`. Di baris itu, `grouping()` ngasih 1, jadi kamu bisa ngasih label dan naruh barisnya di paling bawah. Labelnya pakai `CASE WHEN … THEN … ELSE … END`, cara nulis if/else di SQL."
+
+#. example: tab
+msgid "Share of total"
+msgstr "Persen dari total"
+
+#. example: note under the result
+msgid "The inner `sum` is per roastery. The outer one adds those sums up without removing rows. {ep:windows} explains `OVER`."
+msgstr "`sum` yang di dalam itu per roastery. Yang di luar ngejumlahin total-total itu tanpa ngebuang baris. `OVER` dijelasin di {ep:windows}."
+
+#. section title
+msgid "Which day is it?"
+msgstr "Ini masuk hari apa?"
+
+#. text
+msgid "When a friend in Jakarta sends you \"Happy new year!\" at midnight, it is five in the afternoon in London, and still 31 December. Both clocks are right, and both show the same instant."
+msgstr "Waktu kamu ngirim \"Selamat tahun baru!\" dari Jakarta tepat tengah malam, di tempat temanmu di London masih jam 5 sore tanggal 31 Desember. Kedua jam itu sama-sama benar, dan nunjukin titik waktu yang sama."
+
+#. text
+msgid "`TIMESTAMPTZ` stores that instant, always in UTC. Which day it is depends on where you are. Order 5002 arrived at 17:30 UTC on 6 November, which is half past midnight on the 7th in Jakarta."
+msgstr "`TIMESTAMPTZ` nyimpen titik waktu itu, selalu dalam UTC. Itu masuk hari apa, tergantung kamu ada di mana. Pesanan 5002 masuk tanggal 6 November jam 17.30 UTC, dan di Jakarta itu udah jam setengah satu malam tanggal 7."
+
+#. example: title
+msgid "One instant, two calendar days"
+msgstr "Satu titik waktu, dua tanggal"
+
+#. example: tab
+msgid "Compare the days"
+msgstr "Bandingin harinya"
+
+#. example: note under the result
+msgid "Half of these eight orders move to the next day. `::date` uses the time zone of the *connection*, so `utc_day` can change when a server setting changes."
+msgstr "Separuh dari delapan pesanan ini pindah ke hari berikutnya. `::date` pakai zona waktu dari *koneksinya*, jadi `utc_day` bisa berubah kalau ada setelan server yang berubah."
+
+#. example: tab
+msgid "Revenue per day"
+msgstr "Pendapatan per hari"
+
+#. example: note under the result
+msgid "Always write the zone in the query, and use a name such as `Asia/Jakarta`. With `AT TIME ZONE '+07'` you would go the wrong way, because in that notation a plus means *west* of London. A name also knows when a place switches to daylight saving time."
+msgstr "Selalu tulis zonanya di query, dan pakai nama, misalnya `Asia/Jakarta`. Kalau kamu pakai `AT TIME ZONE '+07'`, arahnya malah kebalik, soalnya di notasi itu tanda plus berarti di sebelah *barat* London. Nama zona juga tahu kapan daerah itu ganti jam buat daylight saving time."
+
+#. example: tab
+msgid "Fill the empty days"
+msgstr "Isi hari yang kosong"
+
+#. example: note under the result
+msgid "On a chart, a day without sales should show a zero. `generate_series` makes one row per day, and the left join adds the orders to it."
+msgstr "Di grafik, hari tanpa penjualan harusnya tampil sebagai nol. `generate_series` bikin satu baris per hari, dan left join nambahin pesanannya ke situ."
+
+#. comparison: title
+msgid "BETWEEN loses the last day"
+msgstr "BETWEEN ngilangin hari terakhir"
+
+#. comparison: label
+msgid "Misses 30 November"
+msgstr "30 November kelewat"
+
+#. comparison: label
+msgid "Start included, end excluded"
+msgstr "Awal ikut, akhir nggak ikut"
+
+#. comparison: why
+msgid "`'2026-11-30 Asia/Jakarta'` means midnight at the **start** of that day, so everything later on the 30th is lost. A half-open range doesn't have that problem. It also works for months of any length, and it can use an index. If you leave the zone out, Postgres takes midnight in the zone of the connection, and here that would add order 5020, which arrived on 1 December in Jakarta."
+msgstr "`'2026-11-30 Asia/Jakarta'` artinya tengah malam di **awal** hari itu, jadi semua yang masuk setelahnya di tanggal 30 hilang. Rentang setengah terbuka nggak punya masalah itu. Cara ini juga aman buat bulan dengan jumlah hari berapa pun, dan bisa pakai index. Kalau zonanya nggak kamu tulis, Postgres ngambil tengah malam di zona koneksinya, dan di sini pesanan 5020 bakal ikut masuk, padahal di Jakarta masuknya tanggal 1 Desember."
+
+#. idea: title
+msgid "Store UTC, choose the zone when you read"
+msgstr "Simpan dalam UTC, pilih zonanya saat dibaca"
+
+#. idea
+msgid "Save instants as `TIMESTAMPTZ`. Convert to a local day only in the query, or in the browser with `Intl.DateTimeFormat`, and always name the zone. If you don't, \"today\" means whatever zone the server happens to be in."
+msgstr "Simpan titik waktu sebagai `TIMESTAMPTZ`. Ubah jadi hari setempat cuma di query, atau di browser pakai `Intl.DateTimeFormat`, dan selalu sebutin zonanya. Kalau nggak, \"hari ini\" artinya ngikut zona mana pun yang kebetulan dipakai server-nya."
+
+#. snippet: title
+msgid "One pass in SQL instead of a loop in Node"
+msgstr "Sekali jalan di SQL, bukan loop di Node"
+
+#. snippet: text
+msgid "If you fetch every order and total them in JavaScript, you move megabytes over the network to get one small row per day. Let Postgres do the sum, and parse the few numbers that come back. The \"Rp\" and the dots are only for the screen, so they are added at the very end."
+msgstr "Kalau kamu ngambil semua pesanan terus totalin di JavaScript, kamu mindahin data ukuran megabyte lewat jaringan cuma buat dapat satu baris kecil per hari. Biarin Postgres yang ngejumlahin, terus parse beberapa angka yang balik. \"Rp\" dan titiknya cuma buat tampilan di layar, jadi ditambahin paling akhir."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "In the report, the refund total of Kintamani Labs is empty. A colleague says the query is broken. What do you tell them?"
+msgstr "Di laporan itu, total refund Kintamani Labs kosong. Kata temanmu, query-nya rusak. Kamu jawab apa?"
+
+#. right answer
+msgid "The roastery has no refunds, so `sum()` had nothing to add"
+msgstr "Roastery itu nggak punya refund, jadi nggak ada yang bisa ditotalin `sum()`"
+
+#. wrong answer
+msgid "`FILTER` removed the roastery from the report"
+msgstr "`FILTER` ngebuang roastery itu dari laporan"
+
+#. hint after a wrong answer
+msgid "Its row is still there, with other numbers in it. What does `FILTER` limit?"
+msgstr "Barisnya masih ada, dan angka-angka lainnya juga ada. Apa yang dibatasin `FILTER`?"
+
+#. wrong answer
+msgid "The refunds add up to Rp 0"
+msgstr "Kalau ditotalin, refund-nya Rp 0"
+
+#. hint after a wrong answer
+msgid "Then the cell would say 0. What does `sum()` return when not a single row reaches it?"
+msgstr "Kalau begitu, isi selnya bakal 0. `sum()` ngasih apa kalau nggak ada satu baris pun yang sampai ke situ?"
+
+#. why the answer is right
+msgid "`sum()` of zero rows is `NULL`. If you want to see a 0 there, wrap it: `coalesce(sum(…), 0)`."
+msgstr "`sum()` dari nol baris itu `NULL`. Kalau kamu mau lihat 0 di situ, bungkus aja: `coalesce(sum(…), 0)`."
+
+#. question
+msgid "One row should show the money collected, the money refunded and the number of all orders. Why isn’t a `WHERE` enough for this?"
+msgstr "Satu baris harus nampilin uang masuk, uang yang di-refund, dan jumlah semua pesanan. Kenapa nggak cukup pakai `WHERE` aja?"
+
+#. wrong answer
+msgid "It would read the table three times"
+msgstr "Tabelnya bakal dibaca tiga kali"
+
+#. hint after a wrong answer
+msgid "A query with a `WHERE` reads the table once. Which rows are left for the second and the third total?"
+msgstr "Query yang pakai `WHERE` baca tabelnya sekali. Baris mana yang masih ada buat total kedua dan ketiga?"
+
+#. right answer
+msgid "It removes rows that the other totals need"
+msgstr "Baris yang dibutuhin total lainnya ikut dibuang"
+
+#. wrong answer
+msgid "`WHERE` can’t be used together with `sum()`"
+msgstr "`WHERE` nggak bisa dipakai bareng `sum()`"
+
+#. hint after a wrong answer
+msgid "You did exactly that in episode 2. How many of the three totals would a `WHERE status = 'refunded'` affect?"
+msgstr "Di episode 2 kamu udah pakai persis kayak gitu. Dari tiga total itu, berapa yang bakal kena efek `WHERE status = 'refunded'`?"
+
+#. why the answer is right
+msgid "`WHERE` applies to the whole query. `FILTER` belongs to one aggregate, so each total can pick its own rows from the same read."
+msgstr "`WHERE` berlaku buat seluruh query. `FILTER` nempel di satu aggregate, jadi tiap total bisa milih barisnya sendiri dari sekali baca yang sama."
+
+#. question
+msgid "An order arrives on 30 November at 18:20 UTC. In which month does a report for Jakarta (UTC+7) count it?"
+msgstr "Ada pesanan masuk tanggal 30 November jam 18.20 UTC. Di laporan buat Jakarta (UTC+7), pesanan itu dihitung di bulan apa?"
+
+#. wrong answer
+msgid "November"
+msgstr "November"
+
+#. hint after a wrong answer
+msgid "Add seven hours to 18:20. What does the calendar in Jakarta say?"
+msgstr "Tambahin tujuh jam ke 18.20. Kalender di Jakarta nunjukin tanggal berapa?"
+
+#. right answer
+msgid "December"
+msgstr "Desember"
+
+#. wrong answer
+msgid "It depends on when you run the report"
+msgstr "Tergantung kapan kamu jalanin laporannya"
+
+#. hint after a wrong answer
+msgid "The order happened at one instant, and that doesn’t change. What did the clocks in Jakarta show then?"
+msgstr "Pesanannya masuk di satu titik waktu, dan itu nggak berubah. Waktu itu, jam di Jakarta nunjukin apa?"
+
+#. why the answer is right
+msgid "In Jakarta it was already 01:20 on 1 December. The instant is the same everywhere, but the time zone decides which day it belongs to."
+msgstr "Di Jakarta, waktu itu udah jam 01.20 tanggal 1 Desember. Titik waktunya sama di mana pun, tapi zona waktu yang nentuin itu masuk hari apa."
+
+#. question
+msgid "The connection is set to `Asia/Jakarta`. You need the orders from Monday 2 November to the end of Sunday 8 November, Jakarta time. Which condition is right?"
+msgstr "Koneksinya di-set ke `Asia/Jakarta`. Kamu butuh pesanan dari Senin 2 November sampai akhir hari Minggu 8 November, waktu Jakarta. Syarat mana yang benar?"
+
+#. wrong answer
+msgid "`created_at BETWEEN '2026-11-02' AND '2026-11-08'`"
+msgstr "`created_at BETWEEN '2026-11-02' AND '2026-11-08'`"
+
+#. hint after a wrong answer
+msgid "At what time on 8 November does this range end?"
+msgstr "Di tanggal 8 November, rentang ini berakhir jam berapa?"
+
+#. wrong answer
+msgid "`created_at BETWEEN '2026-11-02' AND '2026-11-09'`"
+msgstr "`created_at BETWEEN '2026-11-02' AND '2026-11-09'`"
+
+#. hint after a wrong answer
+msgid "Now Sunday is in. What about an order at exactly midnight, when the 9th begins?"
+msgstr "Sekarang hari Minggunya udah ikut. Gimana dengan pesanan yang masuk tepat tengah malam, waktu tanggal 9 dimulai?"
+
+#. right answer
+msgid "`created_at >= '2026-11-02' AND created_at < '2026-11-09'`"
+msgstr "`created_at >= '2026-11-02' AND created_at < '2026-11-09'`"
+
+#. why the answer is right
+msgid "A date without a time means midnight, the very start of that day. So start at the first day, and stop just before the day after the last one."
+msgstr "Tanggal tanpa jam berarti tengah malam, persis di awal hari itu. Jadi mulai dari hari pertama, dan berhenti tepat sebelum tanggal setelah hari terakhir."
+
+#. question
+msgid "Your chart of orders per day jumps from the 1st to the 7th, because nothing was sold in between. How do you get a zero for those days?"
+msgstr "Di grafikmu, pesanan per hari lompat dari tanggal 1 ke tanggal 7, soalnya di antara tanggal itu nggak ada penjualan. Gimana caranya supaya hari-hari itu tetap nampilin nol?"
+
+#. right answer
+msgid "Make a list of days, then `LEFT JOIN` the orders"
+msgstr "Bikin daftar hari, terus `LEFT JOIN` pesanannya"
+
+#. wrong answer
+msgid "Add the day to `GROUP BY`"
+msgstr "Tambahin harinya ke `GROUP BY`"
+
+#. hint after a wrong answer
+msgid "`GROUP BY` makes groups out of rows. Which rows could make a group for the 3rd?"
+msgstr "`GROUP BY` bikin grup dari baris. Baris mana yang bisa jadi grup buat tanggal 3?"
+
+#. wrong answer
+msgid "Write `coalesce(count(*), 0)`"
+msgstr "Tulis `coalesce(count(*), 0)`"
+
+#. hint after a wrong answer
+msgid "`coalesce` replaces a `NULL` in a row. Is there a row for the 3rd at all?"
+msgstr "`coalesce` ngeganti `NULL` di dalam satu baris. Buat tanggal 3, barisnya ada nggak?"
+
+#. why the answer is right
+msgid "A day without orders has no rows, so it can’t form a group. `generate_series` supplies the days, and the left join keeps the empty ones."
+msgstr "Hari tanpa pesanan nggak punya baris, jadi nggak bisa jadi grup. `generate_series` nyediain harinya, dan left join bikin hari yang kosong tetap muncul."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "For each **Jakarta calendar day** that had orders, return the `day` as a date, the money `collected` (paid or shipped, `0` when there was none) and the number of `refunds`. Oldest day first."
+msgstr "Buat tiap **hari di kalender Jakarta** yang ada pesanannya, tampilin `day` sebagai tanggal, uang masuk sebagai `collected` (paid atau shipped, `0` kalau nggak ada), dan jumlah `refunds`. Urutin dari hari yang paling lama."
+
+#. drill: hint
+msgid "`(created_at AT TIME ZONE 'Asia/Jakarta')::date` is the local day."
+msgstr "`(created_at AT TIME ZONE 'Asia/Jakarta')::date` itu hari setempatnya."
+
+#. drill: hint
+msgid "Do not filter the statuses in `WHERE`, or days with only a refund disappear. Use `FILTER`."
+msgstr "Jangan filter statusnya di `WHERE`, nanti hari yang cuma punya refund hilang. Pakai `FILTER`."
+
+#. drill: hint
+msgid "Wrap the filtered `sum` in `coalesce(…, 0)`."
+msgstr "Bungkus `sum` yang udah di-filter itu pakai `coalesce(…, 0)`."
+
+#. drill: after it is solved
+msgid "The named zone puts the orders around midnight on the right day. `FILTER` keeps the days that only have a refund, and `coalesce` turns their missing sum into a 0."
+msgstr "Nama zonanya bikin pesanan di sekitar tengah malam masuk ke hari yang benar. `FILTER` bikin hari yang cuma punya refund tetap muncul, dan `coalesce` ngubah totalnya yang kosong jadi 0."
+
+#. drill: what the hidden dataset adds
+msgid "It has orders one second apart around midnight in Jakarta."
+msgstr "Di situ ada pesanan yang selisihnya cuma satu detik di sekitar tengah malam di Jakarta."
+
+#. drill: task
+msgid "Maya's chart shows **14 to 20 November**, in Jakarta days. Return one row per day with the `day` and the number of orders, whatever their status. A day without orders shows `0`. Oldest day first. The seven days are already there."
+msgstr "Grafik Maya itu buat **14 sampai 20 November**, menurut hari di Jakarta. Tampilin satu baris per hari berisi `day` dan jumlah pesanannya, apa pun statusnya. Hari tanpa pesanan isinya `0`. Urutin dari hari yang paling lama. Tujuh harinya udah disiapin."
+
+#. drill: hint
+msgid "Join the orders to the days, and keep the days that have none."
+msgstr "Join pesanannya ke hari-hari itu, dan pertahanin hari yang nggak punya pesanan."
+
+#. drill: hint
+msgid "The local day of an order is `(o.created_at AT TIME ZONE 'Asia/Jakarta')::date`. Compare it with `d::date` in the `ON`."
+msgstr "Hari setempat dari satu pesanan itu `(o.created_at AT TIME ZONE 'Asia/Jakarta')::date`. Bandingin dengan `d::date` di `ON`."
+
+#. drill: hint
+msgid "On an empty day, `count(*)` says 1, because the day itself is a row. Which column should you count?"
+msgstr "Di hari yang kosong, `count(*)` hasilnya 1, soalnya hari itu sendiri udah satu baris. Kolom mana yang harusnya kamu hitung?"
+
+#. drill: after it is solved
+msgid "The days come from `generate_series`, and the orders are only added to them. A query that starts from `orders` can never show a day on which nothing happened."
+msgstr "Daftar harinya dari `generate_series`, dan pesanannya cuma ditambahin ke situ. Query yang mulai dari `orders` nggak bakal bisa nampilin hari yang nggak ada pesanannya sama sekali."
+
+#. drill: what the hidden dataset adds
+msgid "It has orders right before and after midnight in Jakarta."
+msgstr "Di situ ada pesanan tepat sebelum dan tepat setelah tengah malam di Jakarta."
+
+#. link to the documentation
+msgid "Date and time functions"
+msgstr "Fungsi tanggal dan waktu"
+
+#. link to the documentation
+msgid "Grouping sets and ROLLUP"
+msgstr "Grouping set dan ROLLUP"
+
+#. link to the documentation
+msgid "generate_series"
+msgstr "generate_series"
+
+#. episode: goal
+msgid "Several totals in one pass"
+msgstr "Hitung beberapa total sekali jalan"
+
+#. episode: goal
+msgid "Add a grand total"
+msgstr "Tambahin total keseluruhan"
+
+#. episode: goal
+msgid "Group by the right calendar day"
+msgstr "Kelompokin menurut hari yang benar"

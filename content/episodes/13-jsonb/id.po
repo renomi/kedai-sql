@@ -1,0 +1,400 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "JSONB, and one query instead of fifty-one"
+msgstr "JSONB, dan satu query, bukan 51"
+
+#. episode: the question it answers
+msgid "When is JSON in a database a good idea, and how do I return nested data?"
+msgstr "Kapan JSON di database itu ide yang bagus, dan gimana caranya ngembaliin data nested?"
+
+#. drill: title
+msgid "Who bought the Bali beans?"
+msgstr "Siapa yang beli kopi Bali?"
+
+#. drill: title
+msgid "The order page in one query"
+msgstr "Halaman pesanan dalam satu query"
+
+#. message: channel and time
+msgid "#website · month 5"
+msgstr "#website · bulan ke-5"
+
+#. message from bima
+msgid "The page with all our customers is slow, so I counted. One visit sends **51 queries**: 1 for the customers and 50 in a loop for their orders. Let's make it one. And while we're there, let Postgres read the raw Midtrans messages, so we don't have to take them apart in Node."
+msgstr "Halaman yang isinya semua pelanggan kita lambat, jadi aku hitung query-nya. Sekali dibuka, halaman itu ngirim **51 query**: 1 buat pelanggannya, dan 50 di dalam loop buat pesanan mereka. Yuk, kita jadiin satu. Sekalian aja, biar Postgres yang baca pesan mentah dari Midtrans, jadi kita nggak perlu ngebongkar isinya di Node."
+
+#. section title
+msgid "Read a JSON column"
+msgstr "Baca kolom JSON"
+
+#. text
+msgid "`webhook_events.payload` is [[JSONB]]: JSON that Postgres has already parsed. One arrow, `->`, gives you a part of it as JSON, so you can go one level deeper from there. Two arrows, `->>`, give you the value as text. Most errors with JSONB come from mixing up the two."
+msgstr "`webhook_events.payload` itu [[JSONB]]: JSON yang udah di-parse Postgres. Satu panah, `->`, ngasih satu bagian dari isinya sebagai JSON, jadi dari situ kamu bisa masuk satu level lebih dalam. Dua panah, `->>`, ngasih nilainya sebagai teks. Kebanyakan error di JSONB muncul karena dua panah ini ketukar."
+
+#. example: title
+msgid "Open a Midtrans event"
+msgstr "Buka event dari Midtrans"
+
+#. example: tab
+msgid "-> and ->>"
+msgstr "-> dan ->>"
+
+#. example: note under the result
+msgid "Look at the quotes: `->` returns a JSON string and keeps them, and `->>` returns plain text. `settlement` means that the money has arrived."
+msgstr "Perhatiin kutipnya: `->` ngasih string JSON lengkap dengan kutipnya, sedangkan `->>` ngasih teks biasa. `settlement` artinya uangnya udah masuk."
+
+#. example: tab
+msgid "Compare wrongly"
+msgstr "Salah bandingin"
+
+#. example: note under the result
+msgid "The left side is JSON, so Postgres tries to read the right side as JSON too, and `refund` without quotes is not JSON."
+msgstr "Sisi kirinya JSON, jadi Postgres nyoba baca sisi kanannya sebagai JSON juga, padahal `refund` tanpa kutip itu bukan JSON."
+
+#. example: tab
+msgid "Go deeper"
+msgstr "Masuk lebih dalam"
+
+#. example: note under the result
+msgid "Everything that comes out of `->>` is text, and as text, 90000 sorts after 1000000. Cast numbers before you sort or calculate with them. Amounts from Midtrans have two decimals, so cast them with `::numeric`. An `::int` fails on the `.00`."
+msgstr "Semua yang keluar dari `->>` itu teks, dan sebagai teks, urutan 90000 ada setelah 1000000. Cast angkanya sebelum kamu urutin atau kamu hitung. Nominal dari Midtrans punya dua angka desimal, jadi cast pakai `::numeric`. Kalau pakai `::int`, gagalnya di `.00`."
+
+#. example: tab
+msgid "Contains"
+msgstr "Berisi"
+
+#. example: note under the result
+msgid "`@>` means \"contains at least this\". It compares from the top of the document, so you write the whole path. `{\"tier\": \"pro\"}` on its own finds nothing, because `tier` is inside `customer`. A single index can serve all queries of this kind."
+msgstr "`@>` artinya \"minimal berisi ini\". Yang dibandingin mulai dari level teratas dokumennya, jadi kamu harus nulis path-nya lengkap. `{\"tier\": \"pro\"}` aja nggak bakal nemu apa-apa, soalnya `tier` ada di dalam `customer`. Satu index bisa ngelayanin semua query kayak gini."
+
+#. example: tab
+msgid "JSON to rows"
+msgstr "JSON jadi baris"
+
+#. example: note under the result
+msgid "This turns an array into rows. After that you can use everything you know from normal tables."
+msgstr "Ini ngubah array jadi baris. Setelah itu, semua yang udah kamu tahu dari tabel biasa bisa kamu pakai."
+
+#. section title
+msgid "Column or JSON?"
+msgstr "Kolom atau JSON?"
+
+#. text
+msgid "If you filter, join or sort by it, or if it must always exist, make it a **column**. If you only store it and give it back, or somebody else decides its shape, use **JSONB**."
+msgstr "Kalau kamu pakai buat nge-filter, nge-join, atau ngurutin, atau kalau datanya harus selalu ada, jadiin **kolom**. Kalau cuma disimpan terus dikirim balik, atau bentuknya ditentuin orang lain, pakai **JSONB**."
+
+#. text
+msgid "A webhook payload is a good candidate for JSONB. An order total isn't, because inside JSON you have no `NOT NULL`, no foreign keys and no useful statistics for the planner."
+msgstr "Payload webhook cocok buat JSONB. Total pesanan nggak cocok, soalnya di dalam JSON nggak ada `NOT NULL`, nggak ada foreign key, dan nggak ada statistik yang berguna buat planner."
+
+#. section title
+msgid "One index for many questions"
+msgstr "Satu index buat banyak pertanyaan"
+
+#. text
+msgid "An ordinary index sorts whole values, which is no help when you look for one key somewhere inside a document. A [[GIN index]] lists the keys and values themselves, and for each of them the rows that contain it. With it, Postgres finds the matching documents without opening every one."
+msgstr "Index biasa ngurutin nilai utuh, dan itu nggak ngebantu kalau yang kamu cari satu key entah di mana di dalam dokumen. [[GIN index]] nyatet tiap key dan nilainya, beserta baris mana aja yang berisi key atau nilai itu. Dengan index ini, Postgres nemu dokumen yang cocok tanpa harus ngebuka semuanya."
+
+#. example: title
+msgid "Index the payload"
+msgstr "Kasih index ke payload"
+
+#. example: tab
+msgid "@> uses it"
+msgstr "@> pakai index"
+
+#. example: note under the result
+msgid "This example first adds 5,000 events and one GIN index. The containment test can use that index."
+msgstr "Contoh ini nambahin 5.000 event dan satu GIN index dulu. Pengecekan \"berisi\" bisa pakai index itu."
+
+#. example: tab
+msgid "->> does not"
+msgstr "->> nggak pakai"
+
+#. example: note under the result
+msgid "The same question asked with `->>`, and now Postgres scans the whole table. If you always filter by one key, give that key its own index: `CREATE INDEX … ((payload ->> 'order_id'))`."
+msgstr "Pertanyaannya sama, cuma sekarang pakai `->>`, dan Postgres jadi baca seluruh tabel. Kalau kamu selalu nge-filter pakai satu key, kasih key itu index sendiri: `CREATE INDEX … ((payload ->> 'order_id'))`."
+
+#. section title
+msgid "The N+1 problem"
+msgstr "Masalah N+1"
+
+#. text
+msgid "Nobody drives to the supermarket for milk, drives home, and then drives back for bread. The customer directory does. It first loads 50 customers, then asks for the orders of each one. Each of those queries is fast. The time goes into the trips, because every one of them has to travel over the network and back."
+msgstr "Nggak ada orang yang naik mobil ke supermarket buat beli susu, pulang, terus balik lagi buat beli roti. Tapi halaman daftar pelanggan kita begitu: ngambil 50 pelanggan dulu, terus nanya pesanan mereka satu per satu. Tiap query-nya cepat. Yang makan waktu itu perjalanannya, soalnya tiap query harus bolak-balik lewat jaringan."
+
+#. example: title
+msgid "Nested data in one trip"
+msgstr "Data nested dalam sekali jalan"
+
+#. example: tab
+msgid "jsonb_agg"
+msgstr "jsonb_agg"
+
+#. example: note under the result
+msgid "Your React component can use this result as it is. `FILTER` and `coalesce` make sure Putri gets `[]` and not `[null]`."
+msgstr "Komponen React-mu bisa langsung pakai hasil ini. `FILTER` dan `coalesce` mastiin Putri dapat `[]`, bukan `[null]`."
+
+#. example: tab
+msgid "Two queries"
+msgstr "Dua query"
+
+#. example: note under the result
+msgid "This is just as good: load the parents, then **all** children at once, and group them in TypeScript. Some ORMs work this way. It takes two trips, no matter how many customers there are."
+msgstr "Ini sama bagusnya: ambil parent-nya dulu, terus **semua** child-nya sekaligus, dan kelompokin di TypeScript. Beberapa ORM cara kerjanya begini. Cuma butuh dua kali bolak-balik, berapa pun jumlah pelanggannya."
+
+#. example: tab
+msgid "Latest 2 each"
+msgstr "2 terbaru per orang"
+
+#. example: note under the result
+msgid "`LATERAL` from {ep:fan-out} limits the children per parent, so a customer with 10,000 orders does not flood the page."
+msgstr "`LATERAL` dari {ep:fan-out} ngebatasin jumlah child per parent, jadi pelanggan dengan 10.000 pesanan nggak ngebanjirin halamannya."
+
+#. comparison: title
+msgid "Big ids change inside JSON"
+msgstr "Id yang besar berubah di dalam JSON"
+
+#. comparison: label
+msgid "A number that JavaScript cannot hold"
+msgstr "Angka yang nggak muat di JavaScript"
+
+#. comparison: label
+msgid "Send it as text"
+msgstr "Kirim sebagai teks"
+
+#. comparison: why
+msgid "Postgres sends the right number in both cases. But `pg` runs `JSON.parse` on the JSON column, which turns `9007199254740993` into `9007199254740992`, the id of a different order. A top-level `BIGINT` arrives as a string, so it isn't affected."
+msgstr "Di dua contoh itu, Postgres ngirim angka yang benar. Tapi `pg` jalanin `JSON.parse` di kolom JSON-nya, dan itu ngubah `9007199254740993` jadi `9007199254740992`, id dari pesanan yang lain. `BIGINT` yang jadi kolom sendiri datang sebagai string, jadi nggak kena masalah ini."
+
+#. snippet: title
+msgid "Check the shape when it arrives"
+msgstr "Cek bentuknya begitu datang"
+
+#. snippet: text
+msgid "JSON from a database is `unknown`, whatever your generic says. Parse it once, when it enters your code, and you can trust the type everywhere else. The schema below also turns the text `\"90000.00\"` into a number."
+msgstr "JSON dari database itu `unknown`, apa pun kata generic-mu. Parse sekali, waktu datanya masuk ke kodemu, dan di semua tempat lain kamu bisa percaya tipenya. Schema di bawah juga ngubah teks `\"90000.00\"` jadi angka."
+
+#. snippet: text
+msgid "The events in this guide are simplified. A real notification has more fields, such as the `signature_key`, which you use to check that it comes from Midtrans. The customer and the items are only in it if your checkout sent them to Midtrans as `metadata`."
+msgstr "Event di panduan ini udah disederhanain. Notifikasi yang asli punya lebih banyak field, misalnya `signature_key`, yang kamu pakai buat ngecek kalau notifikasinya memang dari Midtrans. Pelanggan dan item-nya cuma ada di situ kalau checkout-mu ngirim dua-duanya ke Midtrans sebagai `metadata`."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Two events have the amounts `\"90000.00\"` and `\"110000.00\"`. You sort them with `ORDER BY payload ->> 'gross_amount'`. Which one comes first?"
+msgstr "Ada dua event dengan nominal `\"90000.00\"` dan `\"110000.00\"`. Kamu ngurutinnya pakai `ORDER BY payload ->> 'gross_amount'`. Mana yang duluan?"
+
+#. wrong answer
+msgid "Neither, JSON can’t be sorted"
+msgstr "Nggak dua-duanya, JSON nggak bisa diurutin"
+
+#. hint after a wrong answer
+msgid "With two arrows, you don’t get JSON any more. What do you get?"
+msgstr "Dengan dua panah, yang kamu dapat bukan JSON lagi. Jadi apa yang kamu dapat?"
+
+#. wrong answer
+msgid "`90000.00`"
+msgstr "`90000.00`"
+
+#. hint after a wrong answer
+msgid "What type does `->>` give you, and how does Postgres sort values of that type?"
+msgstr "`->>` ngasih tipe apa, dan gimana cara Postgres ngurutin nilai dengan tipe itu?"
+
+#. right answer
+msgid "`110000.00`"
+msgstr "`110000.00`"
+
+#. why the answer is right
+msgid "`->>` gives you text, and text is compared character by character, so \"1\" comes before \"9\". Cast it first: `(payload ->> 'gross_amount')::numeric`."
+msgstr "`->>` ngasih teks, dan teks dibandingin karakter demi karakter, jadi \"1\" ada sebelum \"9\". Cast dulu: `(payload ->> 'gross_amount')::numeric`."
+
+#. question
+msgid "Every customer has a country, and marketing filters by it all day. At the moment it is stored inside a `JSONB` column. What do you suggest?"
+msgstr "Tiap pelanggan punya data negara, dan tim marketing nge-filter pakai itu seharian. Sekarang ini, datanya disimpan di dalam kolom `JSONB`. Saranmu apa?"
+
+#. wrong answer
+msgid "Store it in both places, to be safe"
+msgstr "Simpan di dua tempat, supaya aman"
+
+#. hint after a wrong answer
+msgid "One day the two will say different things. Which of them is right then?"
+msgstr "Suatu hari nanti, isi keduanya bakal beda. Kalau udah begitu, mana yang benar?"
+
+#. right answer
+msgid "Give it a column of its own, with `NOT NULL`"
+msgstr "Kasih kolom sendiri, dengan `NOT NULL`"
+
+#. wrong answer
+msgid "Leave it there, because JSON can be filtered as well"
+msgstr "Biarin di situ, soalnya JSON juga bisa di-filter"
+
+#. hint after a wrong answer
+msgid "It can. But who makes sure that every customer has a country, and that it is always spelled the same way?"
+msgstr "Memang bisa. Tapi siapa yang mastiin kalau tiap pelanggan punya data negara, dan ejaannya selalu sama?"
+
+#. why the answer is right
+msgid "Every customer has one, and you filter by it all day, so it should be a column. Then you can use `NOT NULL` and a `CHECK`, and the planner gets good statistics."
+msgstr "Semua pelanggan punya data negara, dan kamu nge-filter pakai itu seharian, jadi harusnya disimpan di kolom sendiri. Dengan begitu, kamu bisa pakai `NOT NULL` dan `CHECK`, dan planner dapat statistik yang bagus."
+
+#. question
+msgid "`webhook_events` has a GIN index on `payload`. Which condition can use it?"
+msgstr "`webhook_events` punya GIN index di `payload`. Syarat mana yang bisa pakai index itu?"
+
+#. wrong answer
+msgid "`payload ->> 'order_id' = 'BEAN-01'`"
+msgstr "`payload ->> 'order_id' = 'BEAN-01'`"
+
+#. hint after a wrong answer
+msgid "The index covers the document as a whole. What does this condition compare?"
+msgstr "Index-nya nyakup dokumennya secara utuh. Di syarat ini, apa yang dibandingin?"
+
+#. right answer
+msgid "`payload @> '{\"order_id\": \"BEAN-01\"}'`"
+msgstr "`payload @> '{\"order_id\": \"BEAN-01\"}'`"
+
+#. wrong answer
+msgid "`payload::text LIKE '%BEAN-01%'`"
+msgstr "`payload::text LIKE '%BEAN-01%'`"
+
+#. hint after a wrong answer
+msgid "The index knows keys and values. Does it know the document as one long text?"
+msgstr "Index-nya kenal key dan nilai. Tapi index itu kenal dokumennya sebagai satu teks panjang nggak?"
+
+#. why the answer is right
+msgid "`@>` asks whether the document contains something, and this index is made for that. For `->>`, you would need a separate index on that one key."
+msgstr "`@>` nanya dokumennya berisi sesuatu atau nggak, dan index ini memang dirancang buat itu. Buat `->>`, kamu butuh index terpisah khusus buat key itu."
+
+#. question
+msgid "A page runs 51 queries. Postgres needs 0.2 ms for each of them, and the page still takes a whole second. Where does the time go?"
+msgstr "Satu halaman jalanin 51 query. Buat tiap query, Postgres cuma butuh 0.2 ms, tapi halamannya tetap makan waktu satu detik penuh. Waktunya habis di mana?"
+
+#. wrong answer
+msgid "Searching without an index"
+msgstr "Nyari tanpa index"
+
+#. hint after a wrong answer
+msgid "A missing index makes a query slow. How slow are these?"
+msgstr "Index yang nggak ada bikin query jadi lambat. Query-query ini selambat apa?"
+
+#. right answer
+msgid "Travelling to the database and back"
+msgstr "Perjalanan bolak-balik ke database"
+
+#. wrong answer
+msgid "Running the `JSONB` functions"
+msgstr "Jalanin fungsi-fungsi `JSONB`"
+
+#. hint after a wrong answer
+msgid "51 × 0.2 ms is about 10 ms, and that covers everything Postgres does. What happens between two queries?"
+msgstr "51 × 0.2 ms itu sekitar 10 ms, dan itu udah nyakup semua yang dikerjain Postgres. Apa yang terjadi di antara dua query?"
+
+#. why the answer is right
+msgid "Each query waits for its own trip over the network, and there are 51 of them. If you get the same data with one or two queries, you only wait for one or two trips."
+msgstr "Tiap query harus bolak-balik sendiri lewat jaringan, dan semuanya ada 51 kali. Kalau data yang sama kamu ambil dengan satu atau dua query, kamu cuma nunggu satu atau dua kali bolak-balik."
+
+#. question
+msgid "Putri has no orders. What does this query return for her?"
+msgstr "Putri nggak punya pesanan. Buat dia, query ini hasilnya apa?"
+
+#. right answer
+msgid "`[null]`"
+msgstr "`[null]`"
+
+#. wrong answer
+msgid "`[]`"
+msgstr "`[]`"
+
+#. hint after a wrong answer
+msgid "After the left join, Putri has one row. What is in its `o.id`?"
+msgstr "Setelah left join, Putri punya satu baris. Di baris itu, isi `o.id` apa?"
+
+#. wrong answer
+msgid "`NULL`"
+msgstr "`NULL`"
+
+#. hint after a wrong answer
+msgid "You would get that if there were no rows to collect. How many rows does the left join leave for Putri?"
+msgstr "Itu yang kamu dapat kalau nggak ada baris yang bisa dikumpulin. Left join-nya nyisain berapa baris buat Putri?"
+
+#. why the answer is right
+msgid "The left join keeps Putri with an empty right side, and `jsonb_agg` puts that `NULL` into the array. Leave it out with `FILTER (WHERE o.id IS NOT NULL)`, and then use `coalesce` to get `[]`."
+msgstr "Left join tetap masukin Putri ke hasilnya, dengan sisi kanan yang kosong, dan `jsonb_agg` naruh `NULL` itu di dalam array. Buang pakai `FILTER (WHERE o.id IS NOT NULL)`, terus pakai `coalesce` supaya dapat `[]`."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "Search the stored webhooks. Return the `id` of every event whose `items` contain the sku `KIN-BALI`, and the customer's email from the `payload`. You write the whole query on `webhook_events`."
+msgstr "Cari di webhook yang tersimpan. Tampilin `id` dari tiap event yang di dalam `items` ada sku `KIN-BALI`, dan email pelanggannya dari `payload`. Seluruh query-nya kamu tulis sendiri, dari `webhook_events`."
+
+#. drill: hint
+msgid "`@>` asks whether the JSON on the left contains the JSON on the right."
+msgstr "`@>` nanya JSON di sebelah kiri berisi JSON di sebelah kanan atau nggak."
+
+#. drill: hint
+msgid "Draw the shape from the outside in: an object with `items`, which is an array with an object that has this `sku`."
+msgstr "Gambar bentuknya dari luar ke dalam: satu object dengan `items`, isinya array, dan di dalam array itu ada object dengan `sku` ini."
+
+#. drill: hint
+msgid "For the email as text, go two levels deep with `#>> '{customer,email}'`."
+msgstr "Buat dapat emailnya sebagai teks, masuk dua level pakai `#>> '{customer,email}'`."
+
+#. drill: after it is solved
+msgid "`@>` finds the item at any position of the array, and a GIN index can answer it. A search through the payload as text would also have found the note."
+msgstr "`@>` nemu item-nya di posisi mana pun di array, dan GIN index bisa ngejawab query-nya. Kalau payload-nya kamu cari sebagai teks, event yang cuma nyebut di catatan juga bakal ikut ketemu."
+
+#. drill: what the hidden dataset adds
+msgid "There, the beans can be the second item, and one event only mentions them in a note."
+msgstr "Di situ, kopinya bisa ada di item kedua, dan ada satu event yang cuma nyebut kopi itu di catatan."
+
+#. drill: task
+msgid "The order page needs, for each order of customer **101**: `id`, `status`, and `items`, a JSON array of `{\"name\": …, \"qty\": …}` sorted by product name. Newest order first. Use `jsonb_agg`."
+msgstr "Buat tiap pesanan dari pelanggan **101**, halaman pesanan butuh `id`, `status`, dan `items` (array JSON berisi `{\"name\": …, \"qty\": …}` yang diurutin menurut nama produk). Pesanan terbaru paling atas. Pakai `jsonb_agg`."
+
+#. drill: hint
+msgid "Group by `o.id`. The other columns of `orders` come along, because `id` is the primary key."
+msgstr "Kelompokin per `o.id`. Kolom lain dari `orders` boleh ikut, soalnya `id` itu primary key."
+
+#. drill: hint
+msgid "`jsonb_agg(… ORDER BY p.name)` sorts inside the array."
+msgstr "`jsonb_agg(… ORDER BY p.name)` ngurutin di dalam array-nya."
+
+#. drill: after it is solved
+msgid "When you group by a primary key, you can select every other column of that table too, because Postgres knows each group has only one value for them."
+msgstr "Kalau kamu ngelompokin pakai primary key, semua kolom lain dari tabel itu juga boleh kamu pilih, soalnya Postgres tahu tiap grup cuma punya satu nilai buat kolom-kolom itu."
+
+#. drill: what the hidden dataset adds
+msgid "It has an order with three products, and the newest order there is a different one."
+msgstr "Di situ ada pesanan dengan tiga produk, dan pesanan terbarunya beda."
+
+#. link to the documentation
+msgid "JSON types"
+msgstr "Tipe data JSON"
+
+#. link to the documentation
+msgid "JSON functions and operators"
+msgstr "Fungsi dan operator JSON"
+
+#. link to the documentation
+msgid "GIN indexes"
+msgstr "GIN index"
+
+#. episode: goal
+msgid "Read and search JSON"
+msgstr "Baca dan cari isi JSON"
+
+#. episode: goal
+msgid "Build a nested API response"
+msgstr "Bikin response API yang nested"
+
+#. episode: goal
+msgid "Stop the N+1 loop"
+msgstr "Hentiin loop N+1"

@@ -1,0 +1,563 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+
+  "site_title": "Kedai SQL: belajar SQL dan Postgres sambil kerja",
+  "site_skip": "Langsung ke isinya",
+  "site_cheatsheet": "Contekan",
+  "site_playground": "Playground",
+  "site_practice": "Latihan",
+  "site_glossary": "Glosarium",
+  "site_no_script": "Semua di sini tetap bisa dibaca tanpa JavaScript. Tapi buat jalanin query, jawab soal, dan nyimpen progres, JavaScript harus nyala, soalnya Postgres-nya jalan di browser-mu.",
+  "site_lost_title": "Halaman nggak ditemukan",
+  "site_lost_text": "Mungkin alamatnya salah ketik, atau halamannya udah pindah. Semua episode ada di daftar menu di halaman depan.",
+  "site_lost_home": "Ke daftar menu",
+  "site_broken_title": "Halaman ini nggak bisa ditampilin",
+  "site_broken_text": "Ada yang nggak beres waktu muat halaman ini. Progresmu aman.",
+  "site_broken_again": "Coba lagi",
+  "site_outdated": "Ada versi baru panduan ini, jadi halamannya perlu dimuat ulang dulu. Progresmu aman, tapi contoh dan tabel yang udah kamu ubah bakal balik ke awal. Muat ulang sekarang?",
+  "engine_running": "Lagi jalan…",
+  "engine_starting_first": "Lagi nyalain Postgres. Yang pertama kali perlu ngunduh sekitar 6 MB…",
+  "engine_timeout": "Query-nya jalan lebih dari 8 detik, jadi dihentiin.",
+  "engine_crashed": "Postgres crash gara-gara query ini. Di query berikutnya dia nyala lagi.",
+  "engine_cannot_start": "Postgres nggak bisa nyala di browser ini. Mungkin memori perangkatmu lagi penuh. Tutup tab atau aplikasi lain, terus coba lagi.",
+  "engine_offline": "Postgres nggak bisa dimuat. Cek koneksi internetmu, terus coba lagi.",
+  "engine_stale": "Ada versi baru panduan ini. Muat ulang halamannya buat jalanin query.",
+  "ui_copy": "Salin {what}",
+  "ui_copied": "Tersalin",
+  "ui_copy_refused": "Nggak bisa salin otomatis di sini. Pilih dan salin manual aja.",
+  "ui_close": "Tutup",
+  "ui_done": "Selesai:",
+  "ui_run": "Jalanin",
+  "ui_open_in_playground": "Buka {what} di playground",
+  "ui_tip_playground": "Buka di playground",
+  "ui_tip_copy": "Salin",
+  "playground_setup": "contoh ini butuh sedikit persiapan dulu",
+  "ui_roast_light": "Light roast",
+  "ui_roast_medium": "Medium roast",
+  "ui_roast_dark": "Dark roast",
+  "ui_roast_espresso": "Espresso roast",
+  "ui_result": "Hasil",
+  "ui_query_plan": "Query plan",
+  "ui_empty_text": "teks kosong",
+  "ui_no_rows": "Nggak ada baris di hasilnya.",
+  "ui_nothing_to_run": "Nggak ada yang bisa dijalanin.",
+  "ui_rows": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} baris"
+      }
+    }
+  ],
+  "ui_rows_cut": [
+    {
+      "declarations": [
+        "input count",
+        "input shown",
+        "local n = count: number",
+        "local shownN = shown: number",
+        "local many = count: plural"
+      ],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} baris, yang tampil {shownN} pertama"
+      }
+    }
+  ],
+  "ui_errors": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} error"
+      }
+    }
+  ],
+  "ui_finished": "Selesai",
+  "ui_ran_in": "{what}\u00a0· {ms}\u00a0ms di browser-mu",
+  "ui_receipt_quantity": "Jumlah",
+  "ui_receipt_item": "Barang",
+  "ui_receipt_price": "Harga",
+  "ui_error": "ERROR",
+  "ui_error_at": "ERROR, baris kode {line}",
+  "ui_error_detail": "Detail",
+  "ui_error_hint": "Petunjuk",
+  "site_description": "Panduan praktis SQL dan PostgreSQL buat developer TypeScript. Kamu jagain database toko kopi online selama setahun, dan semua query jalan di Postgres beneran di browser-mu.",
+  "site_cheatsheet_description": "Sintaks SQL dan PostgreSQL dalam satu halaman, lengkap dengan query yang bisa kamu salin dan jalanin.",
+  "site_glossary_description": "Istilah database yang dipakai di panduan ini, masing-masing dijelasin dalam satu dua kalimat.",
+  "site_playground_description": "Postgres beneran di browser-mu, isinya data toko kopi kecil. Tulis SQL apa aja, terus jalanin.",
+  "site_practice_description": "Latihan SQL yang balik lagi setelah 1, 3, 7, 21, dan 60 hari, supaya kamu ingat terus.",
+  "site_questions_title": "Latihan: soal yang pernah salah",
+  "site_drill_title": "Latihan: {title}",
+
+  "shell_tools": "Alat bantu",
+  "shell_open_episodes": "Buka daftar episode",
+  "shell_episodes": "Episode",
+  "shell_due": "{count} buat diulang hari ini",
+  "shell_on_this_page": "Di halaman ini",
+  "shell_engine_booting": "Lagi nyalain Postgres…",
+  "shell_engine_ready": "Postgres {version} udah jalan",
+  "shell_engine_failed": "Postgres nggak bisa dipakai",
+  "shell_colophon_by": "Diseduh oleh",
+
+  "episode_number": "Episode {n}.",
+  "episode_goals": "Di episode ini",
+  "episode_untranslated": "Episode ini belum diterjemahin, jadi masih dalam bahasa Inggris.",
+  "episode_partly_translated": "Ada bagian episode ini yang belum diterjemahin. Yang itu masih dalam bahasa Inggris.",
+
+  "example_sql_of": "SQL dari “{title}”",
+  "example_editor": "SQL: {title}",
+  "example_result_of": "Hasil dari “{title}”",
+  "example_recorded": "Direkam di Postgres {version}",
+  "example_undo": "Balikin kayak semula",
+  "example_guess_first": "Tebak dulu.",
+  "example_show_result": "Lihat hasilnya",
+  "example_better_version": "versi yang lebih baik",
+
+  "playground_title": "Playground",
+  "playground_lead": "Postgres {version} beneran di tab ini, lengkap dengan tabel Kedai. Coba apa aja sesukamu. Kalau ada yang rusak, reset datanya. Kalau kamu nulis {#code}BEGIN{/code}, jalanin bareng {#code}COMMIT{/code} sekaligus. Kalau nggak, perubahanmu dibatalin begitu query-nya selesai jalan.",
+  "playground_start": "Salinan data Kedai, khusus buat kamu.\nPerubahannya bertahan sampai kamu reset atau muat ulang halaman ini.",
+  "playground_label": "Playground SQL",
+  "playground_editor": "SQL",
+  "playground_the_sql": "SQL-nya",
+  "playground_reset": "Reset datanya",
+  "playground_resetting": "Lagi muat data baru…",
+  "playground_reset_done": "Datanya balik kayak semula.",
+  "playground_stopped": "Query-nya jalan lebih dari 8 detik, jadi Postgres dihentiin. Datanya balik kayak semula.",
+  "playground_crashed": "Postgres crash gara-gara query ini, jadi datanya balik kayak semula.",
+  "playground_restarted": "Setelah query-mu yang terakhir, Postgres sempat nyala ulang. Jadi datanya balik kayak semula.",
+  "playground_bring_back": "Balikin SQL sebelumnya",
+  "playground_tables": "Tabel",
+  "playground_tables_hint": "Pilih tabel buat lihat isinya.",
+
+  "question_section": "Soal",
+  "question_count": "Soal {number} dari {total}",
+  "question_count_from": "Soal {number} dari {total}, dari episode {episode}",
+  "question_query": "Query di soal ini",
+  "question_mark_right": "benar",
+  "question_mark_wrong": "bukan",
+  "question_right": "Benar.",
+  "question_wrong": "Kurang tepat.",
+  "question_wrong_again": "Bukan yang itu juga.",
+  "question_read_again": "Baca lagi:",
+  "question_place": "“{#title/}”",
+  "question_place_elsewhere": "“{#title/}”, episode {episode}",
+  "question_place_start": "awal episode {episode}",
+  "question_next": "Soal berikutnya",
+  "question_finish": "Lihat hasilnya",
+  "question_ask_again": "Ulangi soal",
+  "question_repeat_all": "Ulangi dari awal",
+  "question_end_answered": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal udah terjawab"
+      }
+    }
+  ],
+  "question_end_late": "{right} dari {total} langsung benar",
+  "question_end_perfect": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal langsung benar"
+      }
+    }
+  ],
+  "question_missed_tomorrow": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal yang tadi salah balik lagi besok di {#link}halaman Latihan{/link}."
+      }
+    }
+  ],
+  "question_missed_come_back": "Soal yang pernah salah bakal balik lagi di {#link}halaman Latihan{/link}.",
+  "question_review_missed": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal yang tadi salah balik lagi besok."
+      }
+    }
+  ],
+  "question_review_passed": [
+    {
+      "declarations": ["input count", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "Bakal muncul lagi setelah jeda yang lebih lama."
+      }
+    }
+  ],
+
+  "drill_kicker": "Latihan",
+  "drill_solved": "Beres",
+  "drill_editor": "SQL-mu: {title}",
+  "drill_your_sql": "SQL-mu",
+  "drill_check": "Periksa",
+  "drill_hint": "Petunjuk",
+  "drill_solution": "Solusi",
+  "drill_start_over": "Ulang dari awal",
+  "drill_one_way": "Salah satu cara nulisnya",
+  "drill_checking": "Lagi diperiksa di dua dataset…",
+  "drill_your_result": "Hasilmu",
+  "drill_ran": "Ini hasil query-mu. Kalau udah kelihatan benar, tekan Periksa.",
+  "drill_ran_nothing": "Belum ada yang bisa dijalanin. Tulis query-nya dulu.",
+  "drill_ran_with_error": "Postgres nggak bisa jalanin ini. Baca error di bawah, ubah query-mu, terus coba lagi.",
+  "drill_missing_rows": "Belum ada di hasilmu",
+  "drill_extra_rows": "Harusnya nggak ada",
+  "drill_correct": "Benar, di dua dataset.",
+  "drill_not_yet": "Belum.",
+  "drill_almost": "Hampir.",
+  "drill_reordered": "Urutan kolommu beda dari yang diminta. Di sini itu nggak masalah.",
+  "drill_comes_back": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} hari lagi, latihan ini muncul lagi di halaman Latihan."
+      }
+    }
+  ],
+  "drill_comes_back_soon": "Kamu udah lihat solusinya, jadi latihan ini balik lagi besok.",
+  "drill_empty": "Tulis query-nya dulu, baru diperiksa.",
+  "drill_rejected": "Postgres nolak ini: {#english}{error}{/english}",
+  "drill_rejected_at": "Postgres nolak ini (baris kode {line}): {#english}{error}{/english}",
+  "drill_rejected_there": "Di situ, Postgres nolak: {#english}{error}{/english}",
+  "drill_error_more": "{label}: {#english}{text}{/english}",
+  "drill_only_visible": "Cocok di baris yang kelihatan, tapi gagal di dataset kedua.",
+  "drill_no_result": "Query-nya jalan, tapi nggak ngasih hasil apa-apa.",
+  "drill_column_count": [
+    {
+      "declarations": [
+        "input count",
+        "input names",
+        "input got",
+        "local n = count: number",
+        "local many = count: plural"
+      ],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "Harusnya ada {n} kolom ({#code}{names}{/code}), tapi hasilmu {got}."
+      }
+    }
+  ],
+  "drill_columns_should_be": "Kolomnya harus {#code}{names}{/code}.",
+  "drill_order": "Barisnya udah benar, tapi urutannya belum.",
+  "drill_missing": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} baris yang kurang"
+      }
+    }
+  ],
+  "drill_extra": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} baris yang harusnya nggak ada"
+      }
+    }
+  ],
+  "drill_missing_and_extra": "{missing} dan {extra}",
+  "drill_rows_here": "Ada {what}.",
+  "drill_rows_there": "Di situ ada {what}.",
+  "drill_half_done": "Hasilnya benar, asal nggak ada yang gagal di tengah jalan. Kalau servernya mati setelah perintah ke-{after}, yang tersimpan cuma sebagian. Tulis satu perintah aja, atau taruh semuanya di antara {#code}BEGIN{/code} dan {#code}COMMIT{/code}.",
+
+  "progress_card": "Kartu stempel",
+  "progress_count": "{done} dari {total}",
+  "progress_episode": "Episode {number}, {title}",
+  "progress_episode_done": "Episode {number}, {title}, selesai",
+  "progress_full": "Kartumu udah penuh.\nRafi utang kopi ke kamu.",
+  "progress_stamp": "Stempel episode ini",
+  "progress_stamped": "Udah distempel",
+  "progress_ready": "Semua di episode ini udah kamu selesaiin.",
+  "progress_still_to_do": "Yang belum:",
+  "progress_still_open": "Stempelmu tetap aman. Yang belum dijawab atau diselesaiin:",
+  "progress_questions": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal"
+      }
+    }
+  ],
+  "progress_drills": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} latihan"
+      }
+    }
+  ],
+  "progress_and": "dan",
+  "progress_neighbours": "Episode sebelum dan sesudahnya",
+  "progress_back": "Kembali: episode {n}",
+  "progress_next": "Lanjut: episode {n}",
+  "progress_year_print": "Cetak struk",
+  "progress_year_failed": "Printernya gagal dimuat. Cek koneksi internetmu, terus coba lagi.",
+  "progress_year_title": "Rekap setahun di satu struk",
+  "progress_year_of": "setahun ini sampai {date}",
+  "progress_year_beans": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} biji kopi"
+      }
+    }
+  ],
+  "progress_year_total": "Total",
+  "progress_year_questions": "Soal",
+  "progress_year_first_try": "langsung benar",
+  "progress_year_drills": "Latihan",
+  "progress_year_left": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} episode lagi, langsung lunas."
+      }
+    }
+  ],
+  "progress_year_coffee": "Bisa ditukar satu kopi dari Rafi.",
+  "progress_year_paid": "Lunas",
+  "progress_year_printed": "Dicetak Postgres {version} di tab ini",
+  "progress_year_about": "Ini query beneran ke progresmu sendiri. Nama tabelnya {#code}my_year{/code}, dan di playground kamu bisa nanya apa aja ke tabel itu. Misalnya, di episode mana kamu paling sering salah di percobaan pertama?",
+  "progress_year_comment": "progresmu sendiri dalam bentuk tabel, plus query dari strukmu",
+  "progress_year_on_paper": "Cetak di kertas",
+
+  "practice_lead": "Latihan yang udah kamu selesaiin balik lagi setelah 1, 3, 7, 21, dan 60 hari, dan tiap kali kamu mulai dari nol. Jaraknya makin lama karena latihan paling berguna pas kamu udah hampir lupa jawabannya. Soal di akhir episode yang pernah salah juga balik lagi dengan cara yang sama.",
+  "practice_none_solved": "Belum ada latihan yang kamu selesaiin. Pilih yang mana aja, atau mulai dari {#link}episode 0{/link}.",
+  "practice_solved": "Kamu udah nyelesaiin {solved} dari {total}.",
+  "practice_questions_waiting": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} soal yang pernah salah balik lagi nanti."
+      }
+    }
+  ],
+  "practice_review_questions": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "Ulangi {n} soal"
+      }
+    }
+  ],
+  "practice_review_drills": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "Ulangi {n} latihan"
+      }
+    }
+  ],
+  "practice_all_drills": "Semua latihan",
+  "practice_new": "Baru",
+  "practice_due": "Hari ini",
+  "practice_back_in": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} hari lagi"
+      }
+    }
+  ],
+  "practice_backup": "Simpan backup",
+  "practice_backup_why": "Progresmu cuma disimpan di browser ini, dan Safari ngehapus progres itu kalau kamu browsing tujuh hari tanpa pakai panduan ini. Dengan backup, kamu bisa ngembaliin progresmu, atau lanjut di browser atau perangkat lain.",
+  "practice_backup_download": "Unduh backup",
+  "practice_backup_restore": "Restore backup",
+  "practice_backup_sure": "Ganti progresmu?",
+  "practice_backup_what": "Semua stempel, jawaban, latihan yang udah selesai, dan draf di browser ini bakal diganti dengan isi backup dari {date}.",
+  "practice_backup_replace": "Ganti progres",
+  "practice_backup_restored": "Progresmu udah di-restore.",
+  "practice_backup_unsaved": "Halaman ini udah nampilin isi backup-mu, tapi browser nggak bisa nyimpen semuanya. Mungkin penyimpanannya penuh atau diblokir. Yang belum tersimpan bakal hilang kalau halaman ini ditutup.",
+  "practice_backup_unreadable": "File ini bukan backup dari halaman ini. Nggak ada yang berubah.",
+  "practice_start_over": "Mulai dari nol",
+  "practice_what_goes": "Semua stempel, jawaban, latihan yang udah selesai, dan draf di browser ini bakal dihapus.",
+  "practice_delete": "Hapus progres",
+  "practice_delete_sure": "Hapus semuanya?",
+  "practice_delete_what": "Semua stempel, jawaban, latihan yang udah selesai, dan draf di browser ini bakal hilang.",
+  "practice_keep": "Nggak jadi",
+  "practice_deleted": "Progresmu udah dihapus.",
+  "practice_all": "Semua latihan",
+  "practice_drill_title": "Latihan: {#title/}",
+  "practice_drill_lead": "Coba dari ingatan dulu. Kalau mentok, cek lagi di {#link}episode {n}, {#title/}{/link}.",
+  "practice_next_review": "Ulang yang berikutnya",
+  "practice_nothing_else": "Nggak ada lagi yang perlu diulang hari ini.",
+  "practice_questions_title": "Soal yang pernah salah",
+  "practice_questions_lead": "Coba jawab dari ingatan dulu. Kalau jawabanmu salah, kamu dapat petunjuk dan link ke bagian yang ngejelasin itu.",
+  "practice_questions_loading": "Lagi muat daftar soal…",
+  "practice_no_questions": "Nggak ada soal yang perlu diulang hari ini.",
+  "practice_drills_to_review": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} latihan buat diulang"
+      }
+    }
+  ],
+
+  "walkthrough_sql_of": "SQL dari “{title}”, langkah {step}",
+  "walkthrough_query": "Query-nya",
+  "walkthrough_rows": "Baris setelah {step}",
+  "walkthrough_step": "Langkah {n} dari {count}, {step}:",
+  "walkthrough_back": "Kembali",
+  "walkthrough_next": "Lanjut",
+
+  "home_title": "Rafi cuti, jadi database-\u2060nya kamu yang {#swipe}pegang{/swipe}",
+  "home_lead": "Belajar SQL dan Postgres sambil jagain database Kedai, toko kopi online kecil. Selama setahun, rekan kerjamu ngirim pesan soal data yang hilang, salah, atau lambat, dan kamu yang beresin.",
+  "home_start": "Mulai dari episode {n}",
+  "home_continue": "Lanjut ke episode {n}",
+  "home_due": "{count} buat diulang hari ini",
+  "home_practice": "Latihan lagi",
+  "home_playground": "Buka playground",
+  "home_receipt_order": "pesanan {order}",
+  "home_receipt_total": "Total",
+  "home_receipt_next": "Cetak pesanan berikutnya",
+  "home_receipt_printed": "Pesanan {order}, dari Postgres {version} di tab ini",
+  "home_fact_postgres": "{#strong}Postgres {version} beneran{/strong} jalan di tab ini. Ubah query mana aja, terus jalanin.",
+  "home_fact_practice": "{#strong}{questions} soal dan {drills} latihan.{/strong} Latihan dicek dari hasil query-mu, di dua dataset.",
+  "home_fact_account": "{#strong}Nggak perlu akun.{/strong} Progresmu disimpan di browser ini.",
+  "home_for_whom": "Panduan ini buat frontend developer yang udah tahu sedikit TypeScript. Kamu nggak perlu bisa SQL dulu, soalnya dua episode pertama mulai dari nol.",
+  "home_where": "Bingung mulai dari mana? {#start}Pilih titik mulai{/start} yang pas dengan yang udah kamu tahu. Kalau perlu nyari sesuatu sambil kerja, buka {#sheet}contekan{/sheet}. Isinya tabel sintaks dan {cards} kartu SQL yang bisa kamu salin.",
+  "home_menu": "Daftar menu",
+  "home_menu_beans": "Biji kopinya nunjukin seberapa sulit satu episode. Satu biji berarti gampang, empat berarti sulit.",
+
+  "story_quoted": "“{title}”",
+  "story_code": "Kode: {title}",
+  "story_debt_planted": "Utang dicatat",
+  "story_debt_paid": "Utang lunas",
+  "story_in_typescript": "Di TypeScript",
+  "story_docs": "Dokumentasi",
+  "story_read_more": "Baca lebih lanjut",
+  "story_plan_copy": "query-nya",
+  "story_plan_query": "Query: {title}",
+  "story_plan_lines": "Plan: {title}",
+  "story_plan_show": "{n}, tunjukin baris “{line}”",
+  "story_trace_recorded": "Hasil rekaman",
+  "story_trace_session": "Sesi {name}",
+  "story_trace_continues": "…lanjut",
+
+  "widget_anatomy_title": "Nama bagian-bagiannya",
+  "widget_anatomy_parts": "Bagian-bagian tabel",
+  "widget_anatomy_rows": "Pesanan-pesanan pertama",
+  "widget_sentence_title": "Satu permintaan, dalam bahasa Indonesia dan SQL",
+  "widget_sentence_words": "Permintaannya dalam bahasa Indonesia",
+  "widget_sentence_sql": "Permintaannya dalam SQL",
+  "widget_erd_title": "Tabel-tabel Kedai",
+  "widget_erd_tables": "Tabel",
+  "widget_erd_up": "ditunjuk",
+  "widget_erd_down": "nunjuk ke sini",
+  "widget_erd_itself": "nunjuk diri sendiri",
+  "widget_erd_says_up": "{table} nunjuk ke {others}.",
+  "widget_erd_says_down": [
+    {
+      "declarations": ["input count", "input table", "input others", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{others} nunjuk balik ke {table}."
+      }
+    }
+  ],
+  "widget_erd_says_itself": "{table} nunjuk ke dirinya sendiri.",
+  "widget_erd_says_alone": "{table} nggak nyambung ke tabel lain.",
+  "widget_erd_columns": "Kolom {table}",
+  "widget_erd_type": "Tipe",
+  "widget_erd_rules": "Aturan",
+  "widget_erd_primary": "primary key",
+  "widget_erd_unique": "unik",
+  "widget_erd_cascade": "ikut terhapus",
+  "widget_erd_nullable": "boleh NULL",
+  "widget_erd_default": "default {value}",
+  "widget_erd_next_number": "nomor berikutnya",
+  "widget_erd_checks": "Yang juga dicek:",
+  "widget_pages_title": "Cari 50 pesanan pelanggan 4242",
+  "widget_pages_ways": "Cara nyarinya",
+  "widget_pages_none": "Tanpa index",
+  "widget_pages_index": "Dengan index di customer_id",
+  "widget_pages_picture_none": "{squares} kotak kecil. Semuanya terisi, soalnya Postgres baca seluruh tabel.",
+  "widget_pages_picture_index": "{squares} kotak kecil yang sama. Cuma {hits} yang terisi, nyebar di seluruh tabel.",
+  "widget_trips_title": "Ongkos nunggu",
+  "widget_trips_customers": "Pelanggan di halaman",
+  "widget_trips_network": "Round-trip jaringan, aplikasi ke database",
+  "widget_trips_ms": "{ms} ms",
+  "widget_trips_each": "Satu query per pelanggan",
+  "widget_trips_two": "Dua query, digabung di TypeScript",
+  "widget_trips_one": "Satu query dengan jsonb_agg",
+  "widget_trips_cost": [
+    {
+      "declarations": ["input count", "input ms", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{count} kali bolak-balik, {ms} ms"
+      }
+    }
+  ],
+
+  "cheatsheet_lead": "Tabel ini isinya sintaks Postgres {version} buat kerjaan sehari-hari. Tanda “…” artinya ada bagian yang nggak ditulis. Tiap nama di tabel nyambung ke kartu di bawah, isinya query lengkap di tabel Kedai plus penjelasannya.",
+  "cheatsheet_filter": "Filter",
+  "cheatsheet_filter_examples": "upsert, null, serial, offset…",
+  "cheatsheet_cards": [
+    {
+      "declarations": ["input count", "local n = count: number", "local many = count: plural"],
+      "selectors": ["many"],
+      "match": {
+        "many=other": "{n} kartu"
+      }
+    }
+  ],
+  "cheatsheet_found": "{count} dari {total}",
+  "cheatsheet_about_cards": "Hampir semua kartu bisa kamu buka di playground, terus SQL-nya kamu ubah dan jalanin. Baris yang diawali “Daripada” nyebutin kebiasaan lama atau berisiko yang sebaiknya kamu ganti.",
+  "cheatsheet_instead": "Daripada",
+  "cheatsheet_nothing": "Nggak ada kartu yang cocok. Coba kata yang lebih pendek.",
+
+  "glossary_lead": "{count} istilah database yang dipakai di panduan ini, masing-masing dijelasin dalam satu dua kalimat.",
+
+  "welcome_title": "Panduan database buat frontend developer",
+  "welcome_about": "Kamu udah tahu cara bikin tampilannya. Panduan ini soal database di belakangnya: SQL, database relasional (RDBMS), dan Postgres, dijelasin pakai contoh sehari-hari dan TypeScript yang biasa kamu tulis.",
+  "welcome_no_sql": "{#strong}Belum bisa SQL? Nggak apa-apa.{/strong} Dua episode pertama mulai dari nol, dan database buat latihan jalan di dalam tab ini, jadi kamu nggak bakal ngerusak data siapa pun.",
+  "welcome_where": "Mau mulai dari mana?",
+  "welcome_new": "Belum pernah nulis SQL",
+  "welcome_new_what": "Episode {number}: tabel itu apa, dan query pertamamu",
+  "welcome_simple": "Udah bisa nulis SELECT sederhana",
+  "welcome_simple_what": "Episode {number}: ngelompokin, nge-join, dan kenapa total bisa salah",
+  "welcome_work": "Udah pakai SQL di kerjaan",
+  "welcome_work_what": "Episode {number}: transaction, lock, trigger, index, dan migrasi",
+  "welcome_aside": "Kalau kamu belum tahu TypeScript, lewatin aja bagian yang judulnya “Di TypeScript”, soalnya semua latihan cuma pakai SQL. Kalau cuma mau lihat sintaks, buka {#link}contekan{/link}.",
+  "welcome_look_around": "Lihat-lihat dulu",
+
+  "settings_theme": "Ganti tema terang atau gelap",
+  "settings_to_light": "Ganti ke tema terang",
+  "settings_to_dark": "Ganti ke tema gelap",
+  "settings_sound": "Suara",
+  "settings_sound_off": "Suara: mati",
+  "settings_sound_at": "Suara: {volume}%",
+  "settings_sound_note": "Bunyi pendek buat jawaban, latihan yang selesai, dan stempel.",
+  "settings_volume": "Volume",
+  "settings_off": "Mati",
+  "settings_turn_on": "Nyalain suara",
+  "settings_turn_off": "Matiin suara",
+  "settings_language": "Bahasa Indonesia",
+  "settings_offer": "Panduan ini juga ada dalam bahasa Indonesia.",
+  "settings_offer_yes": "Ganti bahasa",
+  "settings_offer_no": "Nggak usah"
+}

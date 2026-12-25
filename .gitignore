@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+# The search index of CodeGraph, made again on every computer.
+.codegraph/
+
+# Secrets, for example a token for Cloudflare. The site itself needs none.
+.env*
+.dev.vars*
+
+# Written by the build.
+/dist/
+/generated/
+/.cache/
+/src/i18n/paraglide/
+.tanstack/
+.wrangler/
+
+# Written by the tests.
+/coverage/
+/test-results/
+/playwright-report/
+/project.inlang/cache/

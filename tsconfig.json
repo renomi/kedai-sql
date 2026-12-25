@@ -1,0 +1,11 @@
+// Tells an editor where to look. Each part of the project runs somewhere else, so each has a config with only the names
+// that exist there. `bun run typecheck` checks all of them.
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.worker.json" },
+    { "path": "./tsconfig.node.json" },
+    { "path": "./tsconfig.tests.json" }
+  ]
+}

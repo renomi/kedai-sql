@@ -1,0 +1,488 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "JOINs from zero"
+msgstr "JOIN dari nol"
+
+#. episode: the question it answers
+msgid "How do I put rows from two tables side by side?"
+msgstr "Gimana caranya nyambungin baris dari dua tabel?"
+
+#. drill: title
+msgid "Where does it come from?"
+msgstr "Asalnya dari mana?"
+
+#. drill: title
+msgid "Rescue the quiet customers"
+msgstr "Selamatin pelanggan yang diam aja"
+
+#. drill: title
+msgid "What is still on the shelf?"
+msgstr "Apa yang masih ada di rak?"
+
+#. drill: title
+msgid "Who brings in friends?"
+msgstr "Siapa yang ngajak teman?"
+
+#. message: channel and time
+msgid "#customers · Monday, 3:40 PM"
+msgstr "#customers · Senin, 15.40"
+
+#. message from ayu
+msgid "I'm writing thank-you emails to our customers, but my list of orders only says `customer_id = 101`. Can I have **names and emails** next to each order? I'd also like a list of people who signed up but never ordered, so I can send them a coupon."
+msgstr "Aku lagi nulis email terima kasih buat pelanggan kita, tapi di daftar pesananku cuma ada `customer_id = 101`. Bisa nggak tiap pesanan ada **nama dan emailnya** di sebelahnya? Aku juga mau daftar orang yang udah bikin akun tapi belum pernah pesan, supaya bisa aku kirimin kupon."
+
+#. text
+msgid "A cloakroom ticket says 101 and nothing about your coat. It doesn't have to, because the number leads to the right hook. Kedai's orders do the same with customers. Nadia's email is stored once, in `customers`, and her five orders only store the number 101. When her address changes, you update one row instead of five."
+msgstr "Di karcis penitipan barang cuma tertulis 101, nggak ada keterangan soal tasmu. Memang nggak perlu, soalnya nomor itu ngarah ke rak yang benar. Di Kedai, pesanan nunjuk ke pelanggan dengan cara yang sama. Email Nadia disimpan sekali, di `customers`, dan lima pesanannya cuma nyimpen angka 101. Kalau alamat emailnya berubah, kamu cukup nge-update satu baris, bukan lima."
+
+#. text
+msgid "In return, you have to look her up whenever an order needs a name next to it. That lookup is called a [[join]]."
+msgstr "Sebagai gantinya, kamu harus nyari data Nadia tiap kali satu pesanan butuh nama di sebelahnya. Pencarian kayak gitu namanya [[join]]."
+
+#. section title
+msgid "INNER JOIN: keep the matches"
+msgstr "INNER JOIN: ambil yang cocok"
+
+#. example: title
+msgid "Orders with a name on them"
+msgstr "Pesanan lengkap dengan namanya"
+
+#. example: tab
+msgid "Two tables"
+msgstr "Dua tabel"
+
+#. example: note under the result
+msgid "`o` and `c` are short names for the tables, and `ON` says which rows belong together."
+msgstr "`o` dan `c` itu nama pendek buat tabelnya, dan `ON` nentuin baris mana yang berpasangan."
+
+#. example: tab
+msgid "Three tables"
+msgstr "Tiga tabel"
+
+#. example: note under the result
+msgid "Each `JOIN` adds columns on the right, a bit like doing one `Map` lookup after another."
+msgstr "Tiap `JOIN` nambahin kolom di sebelah kanan, mirip kayak nyari di `Map` satu demi satu."
+
+#. example: tab
+msgid "Forgot the ON"
+msgstr "Lupa ON"
+
+#. example: question before the result
+msgid "20 orders and 8 customers. How many rows come back?"
+msgstr "Ada 20 pesanan dan 8 pelanggan. Hasilnya berapa baris?"
+
+#. example: note under the result
+msgid "160, because every order is paired with every customer. With the old comma syntax you can forget the condition. With `JOIN`, Postgres insists on one."
+msgstr "160, soalnya tiap pesanan dipasangin dengan tiap pelanggan. Di sintaks lama yang pakai koma, syaratnya bisa kelupaan. Kalau pakai `JOIN`, Postgres maksa kamu nulis syaratnya."
+
+#. section title
+msgid "LEFT JOIN: keep everybody"
+msgstr "LEFT JOIN: semua tetap ikut"
+
+#. text
+msgid "A teacher who collects permission slips works from the class list. Children without a slip stay on it, with an empty space next to their name."
+msgstr "Guru yang ngumpulin surat izin orang tua pegangannya daftar kelas. Anak yang belum ngumpulin tetap ada di daftar, dengan tempat kosong di sebelah namanya."
+
+#. text
+msgid "An inner join only looks at the slips and drops rows without a partner. Putri signed up but hasn't ordered anything, so she disappears from the result, and she is exactly the person Ayu wants to reach. A `LEFT JOIN` starts from the class list. It keeps every row of the left table and fills the right side with `NULL`."
+msgstr "Inner join cuma lihat suratnya, dan ngebuang baris yang nggak punya pasangan. Putri udah bikin akun tapi belum pesan apa-apa, jadi dia hilang dari hasilnya, padahal justru dia yang mau dihubungin Ayu. `LEFT JOIN` mulai dari daftar kelasnya. Semua baris dari tabel kiri tetap ada, dan sisi kanannya diisi `NULL`."
+
+#. example: title
+msgid "Where is Putri?"
+msgstr "Putri ke mana?"
+
+#. example: tab
+msgid "INNER"
+msgstr "INNER"
+
+#. example: note under the result
+msgid "Seven customers, and there should be eight."
+msgstr "Tujuh pelanggan, padahal harusnya delapan."
+
+#. example: tab
+msgid "LEFT"
+msgstr "LEFT"
+
+#. example: note under the result
+msgid "Putri is back, with 0 orders. You could also write `GROUP BY c.id` here and still select `c.email`. That is the exception to the grouping rule: the primary key stands for one customer, so Postgres knows there is only one email per group."
+msgstr "Putri balik lagi, dengan 0 pesanan. Di sini kamu juga bisa nulis `GROUP BY c.id` dan tetap milih `c.email`. Itu pengecualian dari aturan grouping tadi: primary key mewakili satu pelanggan, jadi Postgres tahu emailnya cuma satu per grup."
+
+#. example: tab
+msgid "count(*) instead"
+msgstr "Pakai count(*)"
+
+#. example: question before the result
+msgid "Same query with `count(*)`. What does it say for Putri?"
+msgstr "Query-nya sama, tapi pakai `count(*)`. Buat Putri, hasilnya berapa?"
+
+#. example: note under the result
+msgid "It says 1. `count(*)` counts rows, and Putri does have a row, only it is full of `NULL`. `count(o.id)` skips `NULL`, so it counts real orders."
+msgstr "Hasilnya 1. `count(*)` ngitung baris, dan Putri memang punya satu baris, cuma isinya `NULL` semua. `count(o.id)` ngelewatin `NULL`, jadi yang dihitung pesanan yang benar-benar ada."
+
+#. comparison: title
+msgid "A WHERE that cancels your LEFT JOIN"
+msgstr "WHERE yang ngebatalin LEFT JOIN-mu"
+
+#. comparison: label
+msgid "Putri is gone again"
+msgstr "Putri hilang lagi"
+
+#. comparison: label
+msgid "Everybody stays"
+msgstr "Semua tetap ada"
+
+#. comparison: why
+msgid "`WHERE` runs after the join. For a customer without a match, `o.status` is `NULL`, and `NULL = 'pending'` is not true, so the row is dropped. That is why a condition on the **right** table of a left join belongs in `ON`."
+msgstr "`WHERE` jalan setelah join. Kalau satu pelanggan nggak punya baris yang cocok, `o.status` isinya `NULL`, dan `NULL = 'pending'` itu nggak true, jadi barisnya dibuang. Makanya, di left join, syarat soal tabel **kanan** tempatnya di `ON`."
+
+#. section title
+msgid "Ask \"is there one?\" with EXISTS"
+msgstr "Tanya \"ada nggak?\" pakai EXISTS"
+
+#. text
+msgid "To find out whether there is milk at home, you open the fridge and stop looking at the first carton. The coupon list is a yes-or-no question of that kind. Ayu doesn't need any order data, only whether an order *exists*. `EXISTS` stops at the first match and never adds or repeats rows."
+msgstr "Kalau mau tahu di rumah masih ada susu atau nggak, kamu buka kulkas dan berhenti nyari begitu ketemu kotak pertama. Daftar kupon itu juga pertanyaan ya atau nggak. Ayu nggak butuh data pesanannya, dia cuma mau tahu pesanannya *ada* atau nggak. `EXISTS` berhenti begitu ketemu satu yang cocok, dan nggak pernah nambah atau ngulang baris."
+
+#. example: title
+msgid "Signed up, never ordered"
+msgstr "Udah bikin akun, belum pernah pesan"
+
+#. example: tab
+msgid "NOT EXISTS"
+msgstr "NOT EXISTS"
+
+#. example: note under the result
+msgid "You can almost read this one aloud. In TypeScript it would be `!orders.some(o => o.customerId === c.id)`."
+msgstr "Yang ini hampir bisa kamu baca kayak kalimat biasa. Di TypeScript, jadinya `!orders.some(o => o.customerId === c.id)`."
+
+#. example: tab
+msgid "The same with a join"
+msgstr "Versi join-nya"
+
+#. example: note under the result
+msgid "You will see this older pattern in many codebases. Postgres plans both versions the same way, as an *anti join*."
+msgstr "Pola lama ini bakal sering kamu lihat di banyak codebase. Buat Postgres, plan dua versi ini sama: *anti join*."
+
+#. example: tab
+msgid "EXISTS vs JOIN"
+msgstr "EXISTS vs JOIN"
+
+#. example: question before the result
+msgid "Both count customers with a paid order. Do they agree?"
+msgstr "Dua-duanya ngitung pelanggan yang punya pesanan paid. Hasilnya sama nggak?"
+
+#. example: note under the result
+msgid "They don't. The join counts a customer once for every paid order. {ep:fan-out} is all about this kind of multiplication."
+msgstr "Nggak. Join ngitung satu pelanggan sekali buat tiap pesanan paid yang dia punya. Penggandaan kayak gini dibahas tuntas di {ep:fan-out}."
+
+#. section title
+msgid "A table joined to itself, and a FULL JOIN"
+msgstr "Tabel yang di-join ke dirinya sendiri, dan FULL JOIN"
+
+#. text
+msgid "There are two more joins worth knowing. On a staff list, your manager is one more name on the same list, so to write down who reports to whom, you go through that list twice. That is a **self join**: it uses one table twice, under two names."
+msgstr "Ada dua join lagi yang perlu kamu tahu. Di daftar karyawan, atasanmu juga cuma satu nama di daftar yang sama, jadi buat nyatet siapa atasannya siapa, kamu baca daftar itu dua kali. Itu namanya **self join**: satu tabel dipakai dua kali, dengan dua nama."
+
+#. text
+msgid "A **FULL JOIN** keeps the unmatched rows of *both* sides. You would use it to compare a delivery with its delivery note, because something can be missing from either of them."
+msgstr "**FULL JOIN** tetap ngasih baris yang nggak punya pasangan dari *kedua* sisi. Ini kepakai buat ngebandingin barang yang datang dengan surat jalannya, soalnya di dua-duanya bisa aja ada yang kurang."
+
+#. example: title
+msgid "Referrals and a stock check"
+msgstr "Siapa ngajak siapa, dan cek stok"
+
+#. example: tab
+msgid "Self join"
+msgstr "Self join"
+
+#. example: note under the result
+msgid "`c` is the customer and `r` is the person who referred them. Both come from the same table."
+msgstr "`c` itu pelanggannya, dan `r` itu orang yang ngajak dia. Dua-duanya dari tabel yang sama."
+
+#. example: tab
+msgid "FULL JOIN"
+msgstr "FULL JOIN"
+
+#. example: note under the result
+msgid "The warehouse sent a list of three items. One count differs, one item is unknown to us, and six of our items are missing from their list. `IS DISTINCT FROM` works like `!==`, and it can handle `NULL`."
+msgstr "Gudang ngirim daftar isi tiga barang. Satu jumlahnya beda, satu nggak kita kenal, dan enam barang kita nggak ada di daftar mereka. `IS DISTINCT FROM` cara kerjanya kayak `!==`, dan nggak masalah kalau ketemu `NULL`."
+
+#. idea: title
+msgid "Predict the row count before you run it"
+msgstr "Tebak jumlah barisnya sebelum dijalanin"
+
+#. idea
+msgid "For every join, ask yourself how many rows on the right can match one row on the left. If the answer is \"many\", the left row will be repeated. And if the result has more or fewer rows than you expected, look at the join before you look at anything else."
+msgstr "Tiap kali nulis join, coba tanya dulu: satu baris di kiri bisa cocok dengan berapa baris di kanan? Kalau jawabannya \"banyak\", baris kirinya bakal diulang. Dan kalau hasilnya lebih banyak atau lebih sedikit dari perkiraanmu, cek join-nya dulu sebelum ngecek yang lain."
+
+#. snippet: title
+msgid "LEFT JOIN means `| null`"
+msgstr "LEFT JOIN berarti `| null`"
+
+#. snippet: text
+msgid "Every column from the right side can be missing, so its type gains `| null`. Query builders such as Kysely and Drizzle work this out for you. With raw `pg`, you must write it yourself."
+msgstr "Semua kolom dari sisi kanan bisa kosong, jadi tipenya ketambahan `| null`. Query builder kayak Kysely dan Drizzle ngurusin ini buat kamu. Kalau pakai `pg` langsung, kamu harus nulis sendiri."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Nadia has five orders. How many times does her email address appear in this result?"
+msgstr "Nadia punya lima pesanan. Alamat emailnya muncul berapa kali di hasil ini?"
+
+#. wrong answer
+msgid "Once"
+msgstr "Sekali"
+
+#. hint after a wrong answer
+msgid "The result has one row per match. How many matches does Nadia have?"
+msgstr "Hasilnya satu baris buat tiap pesanan yang cocok. Buat Nadia, ada berapa yang cocok?"
+
+#. right answer
+msgid "Five times"
+msgstr "Lima kali"
+
+#. wrong answer
+msgid "Twenty times"
+msgstr "Dua puluh kali"
+
+#. hint after a wrong answer
+msgid "That would pair her with every order in the table. What does the condition after `ON` do?"
+msgstr "Itu berarti dia dipasangin dengan semua pesanan di tabel. Syarat setelah `ON` tugasnya apa?"
+
+#. why the answer is right
+msgid "A join gives you one row for every pair that matches. Nadia matches five orders, so her email appears five times."
+msgstr "Join ngasih satu baris buat tiap pasangan yang cocok. Nadia cocok dengan lima pesanan, jadi emailnya muncul lima kali."
+
+#. question
+msgid "A sales report uses `products JOIN order_items`. A tea that was added this morning is missing from it. Why?"
+msgstr "Ada laporan penjualan yang pakai `products JOIN order_items`. Teh yang ditambahin tadi pagi nggak ada di situ. Kenapa?"
+
+#. wrong answer
+msgid "New rows only show up after a while"
+msgstr "Baris baru memang butuh waktu sebelum muncul"
+
+#. hint after a wrong answer
+msgid "A row is there as soon as it is saved. What does a product need on the other side to stay in this join?"
+msgstr "Begitu disimpan, barisnya langsung ada. Di sisi sebelahnya, satu produk butuh apa supaya tetap ikut di join ini?"
+
+#. right answer
+msgid "Nobody has bought the tea yet"
+msgstr "Belum ada yang beli teh itu"
+
+#. wrong answer
+msgid "A join only shows as many products as orders"
+msgstr "Join cuma nampilin produk sebanyak jumlah pesanan"
+
+#. hint after a wrong answer
+msgid "There is no such limit. For the tea, which row in `order_items` could match?"
+msgstr "Batas kayak gitu nggak ada. Buat teh ini, baris mana di `order_items` yang bisa cocok?"
+
+#. why the answer is right
+msgid "An inner join drops rows without a partner, and the tea has no line in `order_items`. To show it with 0 sales, start from `products` and use a `LEFT JOIN`."
+msgstr "Inner join ngebuang baris yang nggak punya pasangan, dan teh itu belum punya baris di `order_items`. Supaya dia muncul dengan penjualan 0, mulai dari `products` dan pakai `LEFT JOIN`."
+
+#. question
+msgid "You want **every** roastery with its refunded orders next to it, including the ones without refunds. Where does `o.status = 'refunded'` go?"
+msgstr "Kamu mau **semua** roastery, dengan pesanannya yang di-refund di sebelahnya, termasuk roastery yang nggak punya refund. `o.status = 'refunded'` ditaruh di mana?"
+
+#. wrong answer
+msgid "Into the `WHERE`"
+msgstr "Di dalam `WHERE`"
+
+#. hint after a wrong answer
+msgid "Take a roastery without refunds. What is in its `o.status` when `WHERE` looks at the row?"
+msgstr "Ambil satu roastery yang nggak punya refund. Waktu `WHERE` ngecek barisnya, isi `o.status` apa?"
+
+#. wrong answer
+msgid "Either way, the result is the same"
+msgstr "Di mana aja, hasilnya sama"
+
+#. hint after a wrong answer
+msgid "With an inner join, it would be. What does a left join add for a roastery without a match, and what does `WHERE` do with that row?"
+msgstr "Kalau inner join, memang sama. Buat roastery yang nggak punya pasangan, left join nambahin apa, dan baris itu diapain `WHERE`?"
+
+#. right answer
+msgid "Into the `ON` of the `LEFT JOIN`"
+msgstr "Di dalam `ON` dari `LEFT JOIN`"
+
+#. why the answer is right
+msgid "In `ON`, the condition only decides which orders match, and every roastery stays. In `WHERE`, it throws out the rows that the left join has filled with `NULL`."
+msgstr "Di `ON`, syaratnya cuma nentuin pesanan mana yang cocok, dan semua roastery tetap ada. Di `WHERE`, syaratnya ngebuang baris yang diisi `NULL` waktu left join."
+
+#. question
+msgid "You count the parcels of each order with `LEFT JOIN shipments s` and `count(*)`. Orders that never left the warehouse show 1. What do you change?"
+msgstr "Kamu ngitung paket tiap pesanan dengan `LEFT JOIN shipments s` dan `count(*)`. Pesanan yang belum pernah keluar dari gudang hasilnya 1. Apa yang kamu ubah?"
+
+#. right answer
+msgid "`count(*)` becomes `count(s.id)`"
+msgstr "`count(*)` jadi `count(s.id)`"
+
+#. wrong answer
+msgid "`LEFT JOIN` becomes `JOIN`"
+msgstr "`LEFT JOIN` jadi `JOIN`"
+
+#. hint after a wrong answer
+msgid "The 1 would be gone. Would the order still be in the list?"
+msgstr "Angka 1 itu memang bakal hilang. Tapi pesanannya masih ada di daftar nggak?"
+
+#. wrong answer
+msgid "You add `WHERE s.id IS NOT NULL`"
+msgstr "Tambahin `WHERE s.id IS NOT NULL`"
+
+#. hint after a wrong answer
+msgid "Which orders does that condition remove?"
+msgstr "Pesanan mana yang dibuang syarat itu?"
+
+#. why the answer is right
+msgid "`count(*)` counts rows, and an order without a parcel still has one row, with an empty right side. `count(s.id)` skips `NULL`, so it says 0."
+msgstr "`count(*)` ngitung baris, dan pesanan tanpa paket tetap punya satu baris, dengan sisi kanan yang kosong. `count(s.id)` ngelewatin `NULL`, jadi hasilnya 0."
+
+#. question
+msgid "Ayu wants to thank everybody who has ever ordered, with **one** email each. Which query fits best?"
+msgstr "Ayu mau bilang terima kasih ke semua orang yang pernah pesan, masing-masing dapat **satu** email. Query mana yang paling pas?"
+
+#. wrong answer
+msgid "`customers LEFT JOIN orders`, without the `NULL` rows"
+msgstr "`customers LEFT JOIN orders`, tanpa baris yang `NULL`"
+
+#. hint after a wrong answer
+msgid "You get the right people. How many times is Nadia among them?"
+msgstr "Orang-orangnya udah benar. Nadia ada berapa kali di situ?"
+
+#. wrong answer
+msgid "`customers JOIN orders`"
+msgstr "`customers JOIN orders`"
+
+#. hint after a wrong answer
+msgid "Nadia has five orders. How many emails does she get?"
+msgstr "Nadia punya lima pesanan. Dia dapat berapa email?"
+
+#. right answer
+msgid "`customers` with `WHERE EXISTS (…orders…)`"
+msgstr "`customers` dengan `WHERE EXISTS (…orders…)`"
+
+#. why the answer is right
+msgid "`EXISTS` only asks whether there is an order, so each customer appears once. A join gives you one row per order."
+msgstr "`EXISTS` cuma nanya ada pesanan atau nggak, jadi tiap pelanggan muncul sekali. Join ngasih satu baris per pesanan."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "For the labels, Tari needs every product with its origin: the `name` of the product, the `name` of its roastery and the `city`. The tables are `products` and `roasteries`. You write the whole query."
+msgstr "Buat label, Tari butuh semua produk lengkap dengan asalnya: `name` produknya, `name` roastery-nya, dan `city`. Tabelnya `products` dan `roasteries`. Seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "Start with `FROM products p`, because you want one row per product."
+msgstr "Mulai dengan `FROM products p`, soalnya kamu mau satu baris per produk."
+
+#. drill: hint
+msgid "Which column of `products` points to a roastery? That column belongs in the `ON`."
+msgstr "Kolom mana di `products` yang nunjuk ke roastery? Kolom itu tempatnya di `ON`."
+
+#. drill: hint
+msgid "Both tables have a column `name`, so say which one you mean: `p.name` and `r.name`."
+msgstr "Dua tabel ini sama-sama punya kolom `name`, jadi sebutin yang kamu maksud: `p.name` dan `r.name`."
+
+#. drill: after it is solved
+msgid "The foreign key told you how to join: `products.roastery_id` holds the `id` of a roastery. Most joins you will ever write follow a foreign key like this."
+msgstr "Cara nge-join-nya udah dikasih tahu foreign key: `products.roastery_id` isinya `id` satu roastery. Sebagian besar join yang bakal kamu tulis ngikutin foreign key kayak gini."
+
+#. drill: what the hidden dataset adds
+msgid "It has more products, and one roastery that doesn’t sell anything yet."
+msgstr "Di situ produknya lebih banyak, dan ada satu roastery yang belum jual apa-apa."
+
+#. drill: task
+msgid "Ayu wants **every** customer with the number of orders that are still `pending`. Customers without one should show `0`. Return `email` and the count. This draft loses people. Fix it."
+msgstr "Ayu mau **semua** pelanggan dengan jumlah pesanannya yang masih `pending`. Pelanggan yang nggak punya pesanan kayak gitu harus muncul dengan `0`. Tampilin `email` dan jumlahnya. Di draf ini ada orang yang hilang. Perbaikin."
+
+#. drill: hint
+msgid "Move the status test from `WHERE` to `ON`."
+msgstr "Pindahin syarat statusnya dari `WHERE` ke `ON`."
+
+#. drill: hint
+msgid "Count `o.id`, not `*`, so that a row full of `NULL` counts as 0."
+msgstr "Hitung `o.id`, bukan `*`, supaya baris yang isinya `NULL` semua dihitung 0."
+
+#. drill: after it is solved
+msgid "The draft had two bugs. The filter in `WHERE` dropped people, and once you had fixed that, `count(*)` would have turned every 0 into a 1."
+msgstr "Draf itu punya dua bug. Filter di `WHERE` bikin ada orang yang hilang, dan begitu kamu perbaikin itu, `count(*)` bakal ngubah tiap 0 jadi 1."
+
+#. drill: what the hidden dataset adds
+msgid "It has another customer with no orders, and one with several pending orders."
+msgstr "Di situ ada satu pelanggan lagi yang nggak punya pesanan, dan satu yang punya beberapa pesanan pending."
+
+#. drill: task
+msgid "Tari wants to pack everything that is paid and hasn't left yet. Return the `id` and `bean` of every `paid` order that has **no** row in `shipments`. You write the whole query."
+msgstr "Tari mau ngepak semua yang udah dibayar dan belum berangkat. Tampilin `id` dan `bean` dari tiap pesanan `paid` yang **nggak** punya baris di `shipments`. Seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "Write the first half on its own: the `id` and `bean` of all paid orders. Then take away those that have a parcel."
+msgstr "Tulis dulu bagian pertamanya: `id` dan `bean` dari semua pesanan paid. Setelah itu, buang yang udah punya paket."
+
+#. drill: hint
+msgid "“There is no such row” is `NOT EXISTS (SELECT 1 FROM … WHERE …)`."
+msgstr "\"Baris kayak gitu nggak ada\" itu `NOT EXISTS (SELECT 1 FROM … WHERE …)`."
+
+#. drill: hint
+msgid "The inner `WHERE` has to compare with the order outside: `s.order_id = o.id`."
+msgstr "`WHERE` yang di dalam harus ngebandingin dengan pesanan yang di luar: `s.order_id = o.id`."
+
+#. drill: after it is solved
+msgid "Order 5001 is not on the list, because its two parcels have already left. Nobody has changed its status to `shipped` yet, so with the status alone, Tari would have packed it again. A `LEFT JOIN` with `WHERE s.id IS NULL` finds the same orders. `NOT EXISTS` says more clearly what you are looking for."
+msgstr "Pesanan 5001 nggak ada di daftar, soalnya dua paketnya udah berangkat. Statusnya belum ada yang ngubah jadi `shipped`, jadi kalau cuma lihat status, Tari bakal ngepak pesanan itu lagi. `LEFT JOIN` dengan `WHERE s.id IS NULL` nemuin pesanan yang sama. `NOT EXISTS` lebih jelas nunjukin apa yang kamu cari."
+
+#. drill: what the hidden dataset adds
+msgid "Other orders there are paid, and other orders have left."
+msgstr "Di situ, pesanan yang udah dibayar beda, dan pesanan yang udah berangkat juga beda."
+
+#. drill: task
+msgid "Maya wants to thank the customers who invited others. Return the `handle` of each person who invited somebody, and how many customers they invited. `customers.referred_by` holds the `id` of the person who sent the invitation. You write the whole query."
+msgstr "Maya mau bilang terima kasih ke pelanggan yang ngajak orang lain. Tampilin `handle` tiap orang yang pernah ngajak, dan berapa pelanggan yang dia ajak. `customers.referred_by` isinya `id` orang yang ngirim undangannya. Seluruh query-nya kamu tulis sendiri."
+
+#. drill: hint
+msgid "You need `customers` twice, once for the people who were invited and once for the people who invited them. Give each copy its own alias."
+msgstr "Kamu butuh `customers` dua kali, sekali buat orang yang diajak dan sekali buat orang yang ngajak. Kasih alias sendiri-sendiri."
+
+#. drill: hint
+msgid "With `c` for the invited customer and `r` for the inviter, the condition is `r.id = c.referred_by`."
+msgstr "Kalau `c` itu pelanggan yang diajak dan `r` itu yang ngajak, syaratnya `r.id = c.referred_by`."
+
+#. drill: hint
+msgid "Then it is one row per inviter: `GROUP BY r.id`, and count the rows. You can still select `r.handle`, because `id` is the primary key."
+msgstr "Setelah itu, bikin satu baris per orang yang ngajak: `GROUP BY r.id`, terus hitung barisnya. Kamu tetap bisa milih `r.handle`, soalnya `id` itu primary key."
+
+#. drill: after it is solved
+msgid "An inner join was right this time. Customers whom nobody invited have `referred_by = NULL`, match nobody and drop out, and nobody asked for them."
+msgstr "Kali ini inner join memang tepat. Pelanggan yang nggak diajak siapa pun punya `referred_by = NULL`, nggak cocok dengan siapa pun, dan hilang dari hasilnya. Memang nggak ada juga yang nanyain mereka."
+
+#. drill: what the hidden dataset adds
+msgid "More people were invited there, by other people as well."
+msgstr "Di situ lebih banyak orang yang diajak, dan yang ngajak juga ada orang lain."
+
+#. link to the documentation
+msgid "Joined tables"
+msgstr "Tabel yang di-join"
+
+#. link to the documentation
+msgid "EXISTS and other subquery expressions"
+msgstr "EXISTS dan ekspresi subquery lainnya"
+
+#. episode: goal
+msgid "Follow a foreign key"
+msgstr "Ikutin foreign key"
+
+#. episode: goal
+msgid "Keep rows that have no match"
+msgstr "Pertahanin baris yang nggak punya pasangan"
+
+#. episode: goal
+msgid "Ask “does one exist?” without a join"
+msgstr "Tanya \"ada nggak?\" tanpa join"

@@ -1,0 +1,270 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Walkthrough layout coordinates three synchronized regions: caption/controls, SQL query, and result rows. */
+  .walk {
+    --quiet: color-mix(in oklab, var(--soft) 88%, var(--well));
+    --head-and-foot: calc(4.5rem + 6px);
+    /* In stacked layout, the growing query pushes the rows down while their combined height stays constant across
+       steps. */
+    --query: calc(var(--sql) + 1.7rem + 2px);
+    --query-least: 0;
+    --rows-least: calc(var(--rest) + var(--head-and-foot));
+    --rows-most: var(--rows-least);
+    --frame: max-content;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: 1rem var(--pad) 1.15rem;
+    outline-offset: -3px;
+  }
+
+  /* Step buttons sit beside the note and wrap underneath when space is tight. */
+  .walk-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 0.7rem 1.5rem;
+  }
+
+  .walk-notes {
+    display: grid;
+    flex: 1 1 22rem;
+
+    & > p {
+      grid-area: 1 / 1;
+      max-width: 41rem;
+      font-size: 1rem;
+    }
+  }
+
+  .walk-code {
+    height: var(--query);
+    min-height: var(--query-least);
+    overflow-y: hidden;
+  }
+
+  .walk-rows {
+    position: relative;
+    display: grid;
+    grid-template: var(--frame) / minmax(0, 1fr);
+    min-height: var(--rows-least);
+
+    /* Query height grows before rows transition; cap max-height mid-move so old rows do not push content below down. */
+    &[data-moving] {
+      max-height: var(--rows-most);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .walk-code,
+    .walk-rows {
+      transition:
+        height 0.42s var(--settle),
+        min-height 0.42s var(--settle);
+    }
+  }
+
+  .walk-rows {
+    & .sheet {
+      display: flex;
+      flex-direction: column;
+
+      & table {
+        /* Never collapse to cards so readers can compare tabular results across steps. */
+        --cards: no;
+      }
+
+      & :is(th, td) {
+        padding-block: 0.3rem;
+        transition: color 0.3s;
+      }
+
+      & th {
+        padding-block: 0.4rem;
+      }
+
+      /* Keep column headers single-line so header height stays uniform. */
+      & :is(th, .words) {
+        white-space: nowrap;
+      }
+
+      & wbr {
+        display: none;
+      }
+
+      & .long {
+        min-width: 0;
+        white-space: nowrap;
+      }
+
+      & [data-quiet] {
+        color: var(--quiet);
+      }
+
+      /* Table headers use a darker surface, so quiet headers need a higher-contrast muted color. */
+      & th[data-quiet] {
+        color: var(--soft);
+      }
+    }
+
+    & .scroller {
+      min-height: 0;
+      max-height: none;
+
+      [data-scrolls] & {
+        max-height: calc(var(--most-rows) + 2.25rem);
+      }
+    }
+
+    & .sheet-foot {
+      margin-block-start: auto;
+    }
+
+    /* Incoming rows may enter from below the visible viewport, so expand the scroller to fill the frame while animating. */
+    &[data-moving] .scroller {
+      flex-grow: 1;
+      overflow: hidden;
+
+      &::after {
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Horizontally sliding cells would expose row gaps, so the first cell paints the full-row background and divider behind
+     all cells while move-rows.ts elevates moving columns. */
+  .walk-rows[data-moving] .sheet {
+    & :is(th, td) {
+      position: relative;
+      z-index: 0;
+      box-shadow: none;
+    }
+
+    & :is(th, td):first-child::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      z-index: -1;
+      width: 100cqi;
+      background: var(--row);
+    }
+
+    & th:first-child::before {
+      box-shadow: 0 1.5px var(--line);
+    }
+
+    & tr + tr > :first-child::before {
+      box-shadow: 0 -1px var(--sheet-line);
+    }
+  }
+
+  /* Ghost clones from move-rows.ts overlay the table and are clipped below the column headers. */
+  .walk-ghosts {
+    position: absolute;
+    inset: 1.5px 1.5px auto;
+    border-radius: 0.55rem 0.55rem 0 0;
+
+    /* Clip wide-table cells that translate outside the frame bounds. */
+    &,
+    & > div:first-child {
+      overflow: clip;
+    }
+
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  /* Side-by-side layout at wider container widths, keeping query and rows matched in height. */
+  @container (min-width: 40rem) {
+    .walk[data-place='beside'] {
+      --query: auto;
+      --query-least: calc(var(--most-sql) + 1.7rem + 2px);
+      --rows-least: calc(var(--most-rows) + var(--head-and-foot));
+      --rows-most: none;
+      --frame: 1fr;
+      grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
+
+      & .walk-rows {
+        grid-area: 1 / 2 / 3 / 3;
+      }
+    }
+  }
+
+  @container (min-width: 46rem) {
+    .walk[data-place='under'] {
+      gap: 0.8rem;
+      --query: auto;
+      --query-least: calc(var(--most-sql) + 1.7rem + 2px);
+      --rows-least: calc(var(--most-rows) + var(--head-and-foot));
+      --rows-most: none;
+      --frame: 1fr;
+      grid-template-columns: minmax(calc(var(--letters) * 0.525rem + 1.8rem), 1fr) minmax(0, 1fr);
+
+      & .walk-caption {
+        grid-column: 1 / -1;
+      }
+
+      & .walk-code pre {
+        padding-inline: 0.85rem;
+      }
+
+      & table {
+        font-size: 0.875rem;
+      }
+
+      & th {
+        font-size: 0.8125rem;
+      }
+    }
+  }
+
+  /* Tighten column padding on narrow containers so four columns fit comfortably. */
+  @container (max-width: 30rem) {
+    .walk-rows .sheet :is(th, td) {
+      padding-inline: 0.3rem;
+
+      &:first-child {
+        padding-inline-start: 0.65rem;
+      }
+
+      &:last-child {
+        padding-inline-end: 0.65rem;
+      }
+    }
+
+    .walk-rows .sheet-foot {
+      padding-inline: 0.65rem;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Magic Move query token transitions */
+
+  .shiki-magic-move-container {
+    position: relative;
+  }
+
+  .shiki-magic-move-item {
+    display: inline-block;
+    transition: color var(--smm-duration, 0s) ease;
+  }
+
+  .shiki-magic-move-enter-active,
+  .shiki-magic-move-leave-active,
+  .shiki-magic-move-move {
+    transition: all var(--smm-duration) var(--smm-easing);
+  }
+
+  .shiki-magic-move-move {
+    transition-delay: calc(var(--smm-duration) * var(--smm-delay-move));
+  }
+
+  .shiki-magic-move-enter-active {
+    transition-delay: calc(var(--smm-duration) * var(--smm-delay-enter));
+  }
+
+  .shiki-magic-move-enter-from,
+  .shiki-magic-move-leave-to {
+    opacity: 0;
+  }
+}

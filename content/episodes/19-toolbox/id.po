@@ -1,0 +1,560 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "The modern toolbox"
+msgstr "Toolbox modern"
+
+#. episode: the question it answers
+msgid "Which tools should I use on top of Postgres, and what can Postgres do by itself?"
+msgstr "Tool apa yang cocok di atas Postgres, dan apa aja yang cukup dikerjain Postgres sendiri?"
+
+#. drill: title
+msgid "Help a customer choose"
+msgstr "Bantu pelanggan milih"
+
+#. message: channel and time
+msgid "DM · month 12"
+msgstr "DM · bulan ke-12"
+
+#. message from rafi
+msgid "I'm back from leave! The baby sleeps through the night now, and the shop is still fast with 10 million orders. Wow! Two new developers start on Monday, and they're already asking: which ORM do we use, how do we test, and do we need a separate search engine? Can you write it down?"
+msgstr "Aku udah balik dari cuti! Bayinya sekarang tidur nyenyak semalaman, dan tokonya masih cepat dengan 10 juta pesanan. Wow! Hari Senin ada dua developer baru yang mulai kerja, dan mereka udah nanya-nanya: kita pakai ORM apa, cara ngetesnya gimana, dan perlu search engine terpisah nggak? Bisa kamu tulisin?"
+
+#. section title
+msgid "ORM, query builder or plain SQL?"
+msgstr "ORM, query builder, atau SQL biasa?"
+
+#. text
+msgid "You can now read whatever SQL a library produces, so choose by how much of it you want to write yourself. They all support bind parameters. Whichever you pick, finding a missing index is still your job."
+msgstr "Sekarang kamu bisa baca SQL apa pun yang dihasilin library, jadi milihnya tinggal soal seberapa banyak SQL yang mau kamu tulis sendiri. Semuanya bisa pakai bind parameter. Apa pun pilihanmu, nemuin index yang kurang tetap jadi tugasmu."
+
+#. table: caption
+msgid "Four ways to talk to Postgres from TypeScript"
+msgstr "Empat cara ngobrol dengan Postgres dari TypeScript"
+
+#. table: head
+msgid "Tool"
+msgstr "Tool"
+
+#. table: head
+msgid "You write"
+msgstr "Kamu tulis"
+
+#. table: head
+msgid "Strong at"
+msgstr "Kuatnya di"
+
+#. table: head
+msgid "Watch out for"
+msgstr "Hati-hati"
+
+#. table: cell
+msgid "`pg`"
+msgstr "`pg`"
+
+#. table: cell
+msgid "SQL"
+msgstr "SQL"
+
+#. table: cell
+msgid "Nothing between you and Postgres"
+msgstr "Nggak ada perantara antara kamu dan Postgres"
+
+#. table: cell
+msgid "You write the row types, and nobody checks them"
+msgstr "Tipe barisnya kamu tulis sendiri, dan nggak ada yang ngecek"
+
+#. table: cell
+msgid "[Kysely](https://kysely.dev)"
+msgstr "[Kysely](https://kysely.dev)"
+
+#. table: cell
+msgid "Typed SQL in method calls"
+msgstr "Typed SQL lewat method"
+
+#. table: cell
+msgid "Close to plain SQL, checked by the compiler"
+msgstr "Dekat dengan SQL biasa, dicek compiler"
+
+#. table: cell
+msgid "You write the migrations and every join yourself"
+msgstr "Migrasi dan semua join kamu tulis sendiri"
+
+#. table: cell
+msgid "[Drizzle](https://orm.drizzle.team)"
+msgstr "[Drizzle](https://orm.drizzle.team)"
+
+#. table: cell
+msgid "Typed SQL, or a relations API"
+msgstr "Typed SQL, atau API relasi"
+
+#. table: cell
+msgid "Schema in TypeScript, generated migrations"
+msgstr "Schema di TypeScript, migrasinya dibuat otomatis"
+
+#. table: cell
+msgid "Some relation queries become large, so read the log"
+msgstr "Beberapa query relasi jadi besar, jadi baca log-nya"
+
+#. table: cell
+msgid "[Prisma](https://www.prisma.io/orm)"
+msgstr "[Prisma](https://www.prisma.io/orm)"
+
+#. table: cell
+msgid "Objects"
+msgstr "Object"
+
+#. table: cell
+msgid "Teams that do not want to think in joins"
+msgstr "Tim yang nggak mau mikirin join"
+
+#. table: cell
+msgid "Reports often need raw SQL. In version 7, locks do too."
+msgstr "Laporan sering butuh SQL mentah. Di versi 7, lock juga."
+
+#. snippet: title
+msgid "Maya’s report in Kysely"
+msgstr "Laporan Maya di Kysely"
+
+#. snippet: text
+msgid "The query from {ep:reports}, with `FILTER`. A misspelled column does not compile."
+msgstr "Query dari {ep:reports}, dengan `FILTER`. Kalau ada kolom yang salah ketik, kodenya nggak bisa di-compile."
+
+#. snippet: title
+msgid "The latest order in Drizzle"
+msgstr "Pesanan terbaru di Drizzle"
+
+#. snippet: text
+msgid "The latest order per customer, as in {ep:ctes}. Drizzle stays close to SQL, and `DISTINCT ON` has its own method."
+msgstr "Pesanan terbaru tiap pelanggan, kayak di {ep:ctes}. Drizzle nggak jauh-jauh dari SQL, dan `DISTINCT ON` punya method sendiri."
+
+#. idea: title
+msgid "Log the SQL, whichever tool you use"
+msgstr "Log SQL-nya, apa pun tool yang kamu pakai"
+
+#. idea
+msgid "Turn on query logging in development and look at it once per feature. If one page prints the same query 50 times, that is an N+1, and you can fix it before anybody notices."
+msgstr "Nyalain log query waktu development, dan lihat sekali buat tiap fitur. Kalau dari satu halaman muncul query yang sama 50 kali, itu N+1, dan bisa kamu beresin sebelum ada yang nyadar."
+
+#. section title
+msgid "Test against a real Postgres"
+msgstr "Tes pakai Postgres beneran"
+
+#. text
+msgid "You always win a quiz when you wrote the answers yourself. A mocked database is such a quiz: it returns what you told it to return, so it can't show you that your SQL is wrong. The in-browser engine of this page is [PGlite](https://pglite.dev), Postgres compiled to WebAssembly. It starts inside your test in about a second, with no Docker. For locks and several connections, use a container."
+msgstr "Kamu pasti menang kuis kalau jawabannya kamu tulis sendiri. Database yang di-mock itu kuis kayak gitu: hasilnya persis yang kamu suruh, jadi nggak bisa nunjukin kalau SQL-mu salah. Engine yang jalan di browser buat halaman ini namanya [PGlite](https://pglite.dev), Postgres yang di-compile ke WebAssembly. Di dalam tesmu, PGlite nyala dalam sekitar satu detik, tanpa Docker. Buat lock dan beberapa koneksi sekaligus, pakai container."
+
+#. snippet: title
+msgid "A test that runs real SQL"
+msgstr "Tes yang jalanin SQL beneran"
+
+#. snippet: text
+msgid "This guide is tested the same way. In its project folder, `bun run test` runs every example you can run here, and every drill."
+msgstr "Panduan ini dites dengan cara yang sama. Di folder proyeknya, `bun run test` jalanin semua contoh yang bisa kamu jalanin di sini, dan semua latihannya."
+
+#. section title
+msgid "Full-text search"
+msgstr "Full-text search"
+
+#. text
+msgid "Somebody searches for \"running shoe\", and you have a text called \"The best shoes for a long run\". `ILIKE` compares letters, so it misses that one. Full-text search works with *words*: it ignores endings, skips \"the\" and \"and\", and ranks the results. For a shop or a help centre, that is often enough."
+msgstr "Ada yang nyari \"running shoe\", dan kamu punya teks berjudul \"The best shoes for a long run\". `ILIKE` ngebandingin huruf, jadi teks itu kelewat. Full-text search kerjanya pakai *kata*: akhiran kata diabaiin, \"the\" dan \"and\" dilewatin, dan hasilnya dikasih peringkat. Buat toko atau pusat bantuan, sering kali itu udah cukup."
+
+#. example: title
+msgid "Search the tasting notes"
+msgstr "Cari di catatan rasa"
+
+#. example: tab
+msgid "Find words"
+msgstr "Cari kata"
+
+#. example: note under the result
+msgid "`websearch_to_tsquery` understands what people type: `\"exact phrase\"`, `or`, and `-without`. It also found \"chocolates\", because both words share one stem."
+msgstr "`websearch_to_tsquery` ngerti apa yang biasa diketik orang: `\"exact phrase\"`, `or`, dan `-without`. \"chocolates\" juga ketemu, soalnya bentuk dasarnya sama dengan \"chocolate\"."
+
+#. example: tab
+msgid "Rank and highlight"
+msgstr "Peringkat dan highlight"
+
+#. example: note under the result
+msgid "The best match comes first, and `ts_headline` marks the words for your result page."
+msgstr "Yang paling cocok muncul duluan, dan `ts_headline` nandain kata-katanya buat halaman hasil pencarianmu."
+
+#. example: tab
+msgid "What is stored"
+msgstr "Yang disimpan"
+
+#. example: note under the result
+msgid "You see word stems with their positions. The column is generated, so it always matches the text."
+msgstr "Yang kamu lihat itu bentuk dasar tiap kata, lengkap dengan posisinya. Kolom ini generated, jadi isinya selalu cocok dengan teksnya."
+
+#. section title
+msgid "Search by meaning with pgvector"
+msgstr "Cari menurut makna dengan pgvector"
+
+#. text
+msgid "In a supermarket, coffee is next to tea and a long way from the dog food. If you know where the coffee is, you will find the tea, even in a shop you have never been to."
+msgstr "Di supermarket, kopi ada di sebelah teh dan jauh dari makanan kucing. Kalau kamu tahu letak kopinya, tehnya pasti ketemu, meski di toko yang belum pernah kamu datangin."
+
+#. text
+msgid "A language model can sort texts like that. It turns a text into a list of numbers, an [[embedding]], where similar meanings lie close together. The `vector` extension stores such lists and finds the nearest ones. The numbers below are made up and have three dimensions, so that you can check them by eye. Real ones have hundreds."
+msgstr "Language model bisa nyusun teks kayak gitu: teks diubah jadi daftar angka bernama [[embedding]], dan teks yang maknanya mirip letaknya jadi berdekatan. Extension `vector` nyimpen daftar angka kayak gitu dan nemuin yang paling dekat. Angka di bawah ini cuma karangan dan punya tiga dimensi, supaya bisa kamu bandingin sendiri. Yang asli punya ratusan."
+
+#. example: title
+msgid "More like this"
+msgstr "Cari yang mirip ini"
+
+#. example: tab
+msgid "Nearest neighbours"
+msgstr "Tetangga terdekat"
+
+#. example: note under the result
+msgid "`<=>` is cosine distance: 0 means the same direction. For large tables, `CREATE INDEX … USING hnsw (embedding vector_cosine_ops)` makes it fast and slightly approximate."
+msgstr "`<=>` itu cosine distance: 0 artinya arahnya sama. Buat tabel besar, `CREATE INDEX … USING hnsw (embedding vector_cosine_ops)` bikin pencariannya cepat, tapi hasilnya jadi sedikit kurang persis."
+
+#. example: tab
+msgid "Like product 3"
+msgstr "Mirip produk 3"
+
+#. example: note under the result
+msgid "This is a normal query, so you can join other tables or filter by price, and row-level security still applies. That is the main reason to keep vectors in the same database as your data."
+msgstr "Ini query biasa, jadi kamu bisa nge-join tabel lain atau nge-filter menurut harga, dan row-level security tetap berlaku. Itu alasan utama kenapa vektor sebaiknya disimpan di database yang sama dengan datamu."
+
+#. section title
+msgid "Views and partitions"
+msgstr "View dan partition"
+
+#. text
+msgid "A view is a saved query with a name. Partitions split one big table into parts, for example by month, and your queries still see a single table."
+msgstr "View itu query yang disimpan dan dikasih nama. Partition ngebagi satu tabel besar jadi beberapa bagian, misalnya per bulan, dan dari sisi query-mu, tabelnya tetap satu."
+
+#. example: title
+msgid "Let the database do it"
+msgstr "Biar database yang ngerjain"
+
+#. example: tab
+msgid "View"
+msgstr "View"
+
+#. example: note under the result
+msgid "A saved query with a name. \"Collected\" is now defined in one place, so nobody can forget to include `shipped`."
+msgstr "Query yang disimpan dan dikasih nama. Arti \"collected\" sekarang ditentuin di satu tempat, jadi nggak ada yang bisa lupa nyertain `shipped`."
+
+#. example: tab
+msgid "Materialized view"
+msgstr "Materialized view"
+
+#. example: note under the result
+msgid "Here Postgres stores the *result*, so a heavy report opens instantly, but it is only as fresh as the last refresh. With a unique index, people can keep reading while it refreshes."
+msgstr "Di sini Postgres nyimpen *hasilnya*, jadi laporan yang berat langsung terbuka, tapi datanya cuma sampai refresh terakhir. Dengan unique index, orang tetap bisa baca selama refresh-nya jalan."
+
+#. example: tab
+msgid "Partitions"
+msgstr "Partition"
+
+#. example: note under the result
+msgid "You see one table, and Postgres keeps one file per month, so this query only reads December. It helps most when you delete old data: dropping a month is a `DROP TABLE`, which is instant and leaves nothing to vacuum. Consider it from about 100 GB."
+msgstr "Yang kamu lihat satu tabel, sedangkan Postgres nyimpen satu file per bulan, jadi query ini cuma baca Desember. Ini paling kerasa gunanya waktu kamu ngehapus data lama: ngebuang satu bulan itu cukup dengan `DROP TABLE`, yang instan dan nggak ninggalin apa-apa buat di-vacuum. Mulai pertimbangin dari sekitar 100 GB."
+
+#. table: caption
+msgid "Do you need another service?"
+msgstr "Kamu perlu layanan lain?"
+
+#. table: head
+msgid "Need"
+msgstr "Kebutuhan"
+
+#. table: head
+msgid "Start with"
+msgstr "Mulai dengan"
+
+#. table: head
+msgid "Move on when"
+msgstr "Pindah kalau"
+
+#. table: cell
+msgid "Search"
+msgstr "Pencarian"
+
+#. table: cell
+msgid "Full-text search, `pg_trgm`"
+msgstr "Full-text search, `pg_trgm`"
+
+#. table: cell
+msgid "Search *is* your product, or you need facets over millions of documents"
+msgstr "Pencarian *itu* produkmu, atau kamu butuh facet dari jutaan dokumen"
+
+#. table: cell
+msgid "Job queue"
+msgstr "Job queue"
+
+#. table: cell
+msgid "`SKIP LOCKED`, or a library such as pg-boss"
+msgstr "`SKIP LOCKED`, atau library kayak pg-boss"
+
+#. table: cell
+msgid "You run many thousands of jobs per second"
+msgstr "Kamu jalanin beribu-ribu job per detik"
+
+#. table: cell
+msgid "Cache"
+msgstr "Cache"
+
+#. table: cell
+msgid "A good index, a materialized view"
+msgstr "Index yang bagus, materialized view"
+
+#. table: cell
+msgid "The same answer is read far more often than it changes"
+msgstr "Jawaban yang sama jauh lebih sering dibaca daripada berubah"
+
+#. table: cell
+msgid "Embeddings"
+msgstr "Embedding"
+
+#. table: cell
+msgid "`pgvector`"
+msgstr "`pgvector`"
+
+#. table: cell
+msgid "You have hundreds of millions of vectors"
+msgstr "Kamu punya ratusan juta vektor"
+
+#. table: cell
+msgid "Analytics"
+msgstr "Analitik"
+
+#. table: cell
+msgid "A read replica"
+msgstr "Read replica"
+
+#. table: cell
+msgid "Reports scan billions of rows. Then a column store."
+msgstr "Laporannya baca miliaran baris. Kalau udah begitu, pakai column store."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Your team switches from plain SQL to an ORM. Which job does it **not** take off your hands?"
+msgstr "Timmu pindah dari SQL biasa ke ORM. Tugas mana yang **nggak** diambil alih ORM itu?"
+
+#. wrong answer
+msgid "Sending values as bind parameters"
+msgstr "Ngirim nilai sebagai bind parameter"
+
+#. hint after a wrong answer
+msgid "An ORM does that for you. Which problem can’t be seen in the code?"
+msgstr "Itu dikerjain ORM buat kamu. Masalah mana yang nggak kelihatan di kodenya?"
+
+#. right answer
+msgid "Noticing that an index is missing"
+msgstr "Nyadar kalau ada index yang kurang"
+
+#. wrong answer
+msgid "Turning rows into objects"
+msgstr "Ngubah baris jadi object"
+
+#. hint after a wrong answer
+msgid "That is what an ORM is made for. Which problem only shows up when the table has grown?"
+msgstr "ORM memang dirancang buat itu. Masalah mana yang baru muncul setelah tabelnya jadi besar?"
+
+#. why the answer is right
+msgid "The library writes the SQL, but it doesn’t know how much data you have. Log what it sends, and read the plans of the slow queries."
+msgstr "SQL-nya memang ditulis library, tapi library nggak tahu seberapa banyak datamu. Log apa yang dikirim, dan baca plan dari query yang lambat."
+
+#. question
+msgid "All tests are green with a mocked database, but in production the same query fails with a syntax error. How can that be?"
+msgstr "Semua tes hijau dengan database yang di-mock, tapi di production, query yang sama gagal karena syntax error. Kenapa bisa begitu?"
+
+#. right answer
+msgid "The mock never looked at the SQL"
+msgstr "Mock-nya nggak pernah lihat SQL-nya"
+
+#. wrong answer
+msgid "The mock uses an older version of Postgres"
+msgstr "Mock-nya pakai versi Postgres yang lebih lama"
+
+#. hint after a wrong answer
+msgid "What does a mock do with the query you pass to it?"
+msgstr "Query yang kamu kasih ke mock itu diapain?"
+
+#. wrong answer
+msgid "Production has more rows than the test"
+msgstr "Baris di production lebih banyak daripada di tes"
+
+#. hint after a wrong answer
+msgid "More rows can make a query slow. Do they change its syntax?"
+msgstr "Baris yang lebih banyak bisa bikin query lambat. Tapi sintaksnya ikut berubah nggak?"
+
+#. why the answer is right
+msgid "A mock returns what you told it to return, whatever the query says. A real Postgres in the test, such as PGlite, would have reported the error."
+msgstr "Mock ngasih apa yang kamu suruh, apa pun isi query-nya. Kalau di tesnya ada Postgres beneran, kayak PGlite, error itu udah ketahuan dari situ."
+
+#. question
+msgid "A customer searches for `berry`. Full-text search finds \"ripe berries\", and `ILIKE '%berry%'` doesn’t. What makes the difference?"
+msgstr "Ada pelanggan yang nyari `berry`. Full-text search nemuin \"ripe berries\", sedangkan `ILIKE '%berry%'` nggak. Apa yang bikin beda?"
+
+#. wrong answer
+msgid "It forgives typing errors"
+msgstr "Salah ketik dimaklumin"
+
+#. hint after a wrong answer
+msgid "Nobody made a typing error here. To you, \"berry\" and \"berries\" are the same word. What are they to `ILIKE`?"
+msgstr "Di sini nggak ada yang salah ketik. Buat kamu, \"berry\" dan \"berries\" itu kata yang sama. Kalau buat `ILIKE`, gimana?"
+
+#. wrong answer
+msgid "It ignores upper and lower case"
+msgstr "Huruf besar dan kecil dianggap sama"
+
+#. hint after a wrong answer
+msgid "`ILIKE` does that as well. Compare the two words letter by letter. Where do they differ?"
+msgstr "`ILIKE` juga begitu. Bandingin dua kata itu huruf demi huruf. Bedanya di mana?"
+
+#. right answer
+msgid "It compares the stems of words"
+msgstr "Yang dibandingin bentuk dasar katanya"
+
+#. why the answer is right
+msgid "Both words have the same stem, so they count as the same word. `ILIKE` compares letters, and \"berries\" doesn’t contain \"berry\"."
+msgstr "Bentuk dasar dua kata itu sama, jadi dihitung sebagai kata yang sama. `ILIKE` ngebandingin huruf, dan \"berries\" nggak berisi \"berry\"."
+
+#. question
+msgid "\"Show me products like this one, but under Rp 100.000 and in stock.\" Why is this easy when the vectors are in Postgres?"
+msgstr "\"Tampilin produk yang mirip ini, tapi di bawah Rp 100.000 dan stoknya masih ada.\" Kenapa ini gampang kalau vektornya ada di Postgres?"
+
+#. wrong answer
+msgid "Postgres always finds the exact nearest ones"
+msgstr "Postgres selalu nemuin yang benar-benar paling dekat"
+
+#. hint after a wrong answer
+msgid "With an `hnsw` index, the result is approximate. What makes the other two conditions easy?"
+msgstr "Dengan index `hnsw`, hasilnya cuma mendekati. Apa yang bikin dua syarat lainnya jadi gampang?"
+
+#. wrong answer
+msgid "Postgres creates the vectors for you"
+msgstr "Postgres yang bikinin vektornya buat kamu"
+
+#. hint after a wrong answer
+msgid "A model outside the database does that. What else is stored in the same Postgres?"
+msgstr "Itu kerjaan model di luar database. Apa lagi yang disimpan di Postgres yang sama?"
+
+#. right answer
+msgid "Distance, price and stock fit into one query"
+msgstr "Jarak, harga, dan stok muat di satu query"
+
+#. why the answer is right
+msgid "It is a normal query, so you can join `inventory` and filter by price while you sort by distance. With a separate service, you would have to combine the two results yourself."
+msgstr "Ini query biasa, jadi kamu bisa nge-join `inventory` dan nge-filter menurut harga sambil ngurutin menurut jarak. Kalau pakai layanan terpisah, dua hasilnya harus kamu gabungin sendiri."
+
+#. question
+msgid "The revenue report is a materialized view. A new order has been paid and committed, and the report still shows the old number. Why?"
+msgstr "Laporan pendapatan itu materialized view. Ada pesanan baru yang udah dibayar dan di-commit, tapi laporannya masih nunjukin angka lama. Kenapa?"
+
+#. right answer
+msgid "It shows the result of the last refresh"
+msgstr "Yang ditampilin itu hasil refresh terakhir"
+
+#. wrong answer
+msgid "A view can only read shipped orders"
+msgstr "View cuma bisa baca pesanan yang udah dikirim"
+
+#. hint after a wrong answer
+msgid "A view reads whatever its query says. When was this query last run?"
+msgstr "View baca apa pun yang ditulis di query-nya. Kapan query ini terakhir dijalanin?"
+
+#. wrong answer
+msgid "It needs a unique index to see new rows"
+msgstr "Harus ada unique index supaya baris baru kelihatan"
+
+#. hint after a wrong answer
+msgid "That index lets people read while it refreshes. What is stored in a materialized view: the query, or its result?"
+msgstr "Index itu bikin orang tetap bisa baca selama refresh. Yang disimpan di materialized view itu apa: query-nya, atau hasilnya?"
+
+#. why the answer is right
+msgid "A normal view runs its query every time you read it. A materialized view stores the result, so reading it is fast, but it is as old as the last `REFRESH`."
+msgstr "View biasa jalanin query-nya tiap kali kamu baca. Materialized view nyimpen hasilnya, jadi bacanya cepat, tapi datanya cuma sampai `REFRESH` terakhir."
+
+#. question
+msgid "Every month, you delete the events that are older than a year. How do monthly partitions help?"
+msgstr "Tiap bulan, kamu ngehapus event yang umurnya lebih dari setahun. Di sini, partition per bulan ngebantu gimana?"
+
+#. wrong answer
+msgid "Postgres deletes old partitions by itself"
+msgstr "Postgres ngehapus partition lama sendiri"
+
+#. hint after a wrong answer
+msgid "It doesn’t know how long you want to keep them. What can you do with a month that is a table of its own?"
+msgstr "Postgres nggak tahu kamu mau nyimpennya berapa lama. Kalau satu bulan itu tabel tersendiri, bisa kamu apain?"
+
+#. wrong answer
+msgid "A `DELETE` leaves no dead rows in a partition"
+msgstr "`DELETE` nggak ninggalin baris mati di partition"
+
+#. hint after a wrong answer
+msgid "A `DELETE` works the same everywhere. Is there a way without a `DELETE`?"
+msgstr "`DELETE` kerjanya sama di mana-mana. Ada cara yang nggak pakai `DELETE`?"
+
+#. right answer
+msgid "You drop the oldest month as a whole"
+msgstr "Bulan yang paling lama kamu drop sekaligus"
+
+#. why the answer is right
+msgid "Dropping a partition is a `DROP TABLE`. It is instant and leaves nothing to vacuum, while a `DELETE` would mark millions of rows as dead."
+msgstr "Ngebuang satu partition itu cukup dengan `DROP TABLE`. Instan, dan nggak ada sisa buat di-vacuum, sedangkan `DELETE` bakal nandain jutaan baris sebagai mati."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "A customer types **berry or chocolate** into the search box. Return the product `name`, best match first by `ts_rank`, then by `name`. The table `tasting_notes (product_id, body, search)` is ready, and `search` is an English `tsvector`."
+msgstr "Ada pelanggan yang ngetik **berry or chocolate** di kolom pencarian. Tampilin `name` produknya, yang paling cocok duluan menurut `ts_rank`, terus menurut `name`. Tabel `tasting_notes (product_id, body, search)` udah siap, dan `search` itu `tsvector` bahasa Inggris."
+
+#. drill: hint
+msgid "The match operator is `@@`: `n.search @@ query`."
+msgstr "Operator buat nyocokin itu `@@`: `n.search @@ query`."
+
+#. drill: hint
+msgid "`websearch_to_tsquery('english', 'berry or chocolate')` builds the query."
+msgstr "`websearch_to_tsquery('english', 'berry or chocolate')` nyusun query-nya."
+
+#. drill: hint
+msgid "Put the query in the `FROM` list with a short name, and use it twice: in `WHERE` and in `ts_rank`."
+msgstr "Taruh query itu di daftar `FROM` dengan nama pendek, terus pakai dua kali: di `WHERE` dan di `ts_rank`."
+
+#. drill: after it is solved
+msgid "`ILIKE '%berry%'` never finds \"berries\". Full-text search stores the stem of each word, and both words have the same stem."
+msgstr "`ILIKE '%berry%'` nggak pernah nemuin \"berries\". Full-text search nyimpen bentuk dasar tiap kata, dan bentuk dasar dua kata itu sama."
+
+#. drill: what the hidden dataset adds
+msgid "It has notes in capital letters and with several plurals."
+msgstr "Di situ ada catatan yang pakai huruf besar dan beberapa bentuk jamak."
+
+#. link to the documentation
+msgid "pgvector"
+msgstr "pgvector"
+
+#. link to the documentation
+msgid "Table partitioning"
+msgstr "Partition tabel"
+
+#. link to the documentation
+msgid "PGlite"
+msgstr "PGlite"
+
+#. episode: goal
+msgid "Choose a query library"
+msgstr "Pilih library buat query"
+
+#. episode: goal
+msgid "Test against a real database"
+msgstr "Tes di database beneran"
+
+#. episode: goal
+msgid "Search, embed, partition without a new service"
+msgstr "Tambah pencarian, embedding, dan partition tanpa layanan baru"

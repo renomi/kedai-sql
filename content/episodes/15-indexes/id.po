@@ -1,0 +1,624 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Indexes, and paging through ten million rows"
+msgstr "Index, dan pagination di sepuluh juta baris"
+
+#. episode: the question it answers
+msgid "Why is this query slow, and which index makes it fast?"
+msgstr "Kenapa query ini lambat, dan index mana yang bikin cepat?"
+
+#. drill: title
+msgid "Let the index work"
+msgstr "Biar index-nya kerja"
+
+#. drill: title
+msgid "Cheapest first, the next five"
+msgstr "Termurah dulu, lima berikutnya"
+
+#. message: channel and time
+msgid "#packing · month 9"
+msgstr "#packing · bulan ke-9"
+
+#. message from tari
+msgid "We've passed **10 million orders**! But page 500 of my order list takes forever, and when I type \"bali\" in the search bar, the whole page freezes."
+msgstr "Pesanan kita udah lewat **10 juta**! Tapi halaman 500 di daftar pesananku lama banget kebukanya, dan begitu aku ngetik \"bali\" di kolom pencarian, seluruh halamannya macet."
+
+#. text
+msgid "All timings in this episode were measured on Postgres 19 with 10 million orders (871 MB) on a laptop, with all data already in memory. Your numbers will be different, so look at the *ratios*."
+msgstr "Semua waktu di episode ini diukur di Postgres 19 dengan 10 juta pesanan (871 MB) di laptop, dan semua datanya udah ada di memori. Angka di tempatmu bakal beda, jadi yang perlu dilihat itu *perbandingannya*."
+
+#. section title
+msgid "What an index is"
+msgstr "Apa itu index"
+
+#. text
+msgid "Postgres stores rows in 8 KB blocks called [[page|pages]], in no useful order. To find one order without help, it must read all of them. A [[B-tree]] index is a sorted copy of one or more columns, with a pointer to each row. Postgres can find a value in it the way you find a word in a dictionary."
+msgstr "Postgres nyimpen baris di blok berukuran 8 KB yang namanya [[page]], tanpa urutan yang bisa diandalin. Buat nemuin satu pesanan tanpa bantuan, semua page harus dibaca. Index [[B-tree]] itu salinan terurut dari satu atau beberapa kolom, lengkap dengan penunjuk ke tiap baris. Postgres nyari nilai di situ kayak kamu nyari kata di kamus."
+
+#. text
+msgid "You pay for an index, too. A new word can't just go at the end of a dictionary, it has to go in its place between the others. In the same way, every `INSERT`, and many `UPDATE`s, must also write to the index, and it takes memory that your data could use. So add one when a real query needs it."
+msgstr "Index juga ada ongkosnya. Kata baru nggak bisa ditaruh begitu aja di akhir kamus, tapi harus masuk ke tempatnya di antara kata-kata lain. Begitu juga di database: tiap `INSERT`, dan banyak `UPDATE`, harus ikut nulis ke index, dan index makan memori yang sebenarnya bisa dipakai datamu. Jadi tambahin index kalau ada query beneran yang butuh."
+
+#. section title
+msgid "The order of columns"
+msgstr "Urutan kolom"
+
+#. text
+msgid "An index on `(roastery_id, created_at)` is sorted by roastery first, and by time *inside* each roastery. Like a phone book sorted by last name, then first name, it is perfect for \"Tan, Nadia\" and poor for \"everyone called Nadia\"."
+msgstr "Index di `(roastery_id, created_at)` diurutin menurut roastery dulu, baru menurut waktu *di dalam* tiap roastery. Kayak buku telepon yang diurutin menurut nama belakang, terus nama depan: cocok banget buat nyari \"Tan, Nadia\", tapi payah buat nyari \"semua orang yang namanya Nadia\"."
+
+#. table: caption
+msgid "What an index on (roastery_id, created_at) can do"
+msgstr "Yang bisa dibantu index di (roastery_id, created_at)"
+
+#. table: head
+msgid "Query"
+msgstr "Query"
+
+#. table: head
+msgid "Uses the index?"
+msgstr "Pakai index?"
+
+#. table: cell
+msgid "`WHERE roastery_id = 3`"
+msgstr "`WHERE roastery_id = 3`"
+
+#. table: cell
+msgid "Yes"
+msgstr "Ya"
+
+#. table: cell
+msgid "`WHERE roastery_id = 3 AND created_at > …`"
+msgstr "`WHERE roastery_id = 3 AND created_at > …`"
+
+#. table: cell
+msgid "Yes, with both columns"
+msgstr "Ya, dua kolomnya kepakai"
+
+#. table: cell
+msgid "`WHERE roastery_id = 3 ORDER BY created_at`"
+msgstr "`WHERE roastery_id = 3 ORDER BY created_at`"
+
+#. table: cell
+msgid "Yes, and no sort is needed"
+msgstr "Ya, dan nggak perlu ngurutin lagi"
+
+#. table: cell
+msgid "`WHERE created_at > …`"
+msgstr "`WHERE created_at > …`"
+
+#. table: cell
+msgid "Sometimes. Since Postgres 18, a *skip scan* can jump from roastery to roastery. With 4 roasteries that took 0.11 ms. With a million, it would not pay."
+msgstr "Kadang-kadang. Sejak Postgres 18, *skip scan* bisa lompat dari roastery ke roastery. Dengan 4 roastery, itu butuh 0.11 ms. Kalau roastery-nya sejuta, nggak bakal sepadan."
+
+#. idea: title
+msgid "Equality first, then range or sort"
+msgstr "Equality dulu, baru rentang atau urutan"
+
+#. idea
+msgid "Put the columns you compare with `=` first, and after them the one you use for a range or a sort. If you get the order right, one index can often replace three."
+msgstr "Taruh kolom yang kamu bandingin dengan `=` di depan, dan setelahnya kolom yang kamu pakai buat rentang atau buat ngurutin. Kalau susunannya pas, satu index sering bisa gantiin tiga."
+
+#. section title
+msgid "Write conditions the index can use"
+msgstr "Tulis syarat yang bisa pakai index"
+
+#. text
+msgid "A phone book is no help if you want everybody whose last name has five letters. They are all in there, but the book isn't sorted by length."
+msgstr "Buku telepon nggak ada gunanya kalau kamu nyari semua orang yang nama belakangnya lima huruf. Mereka semua ada di situ, tapi bukunya nggak diurutin menurut panjang nama."
+
+#. text
+msgid "An index on `created_at` is sorted by the plain value of `created_at`. If you write `date_trunc('month', created_at)`, you ask for something the index isn't sorted by, so Postgres can't search it."
+msgstr "Index di `created_at` diurutin menurut nilai `created_at` apa adanya. Kalau kamu nulis `date_trunc('month', created_at)`, yang kamu cari itu nilai yang nggak dipakai buat ngurutin index-nya, jadi Postgres nggak bisa nyari di situ."
+
+#. example: title
+msgid "Read the plan"
+msgstr "Baca plan-nya"
+
+#. example: tab
+msgid "Function on the column"
+msgstr "Fungsi di kolomnya"
+
+#. example: note under the result
+msgid "`Seq Scan` means that Postgres reads every row. At 10 million rows, the same kind of query took 674 ms. (This example first adds 8,000 orders and an index on `created_at`.)"
+msgstr "`Seq Scan` artinya Postgres baca semua baris. Di 10 juta baris, query sejenis ini butuh 674 ms. (Contoh ini nambahin 8.000 pesanan dan index di `created_at` dulu.)"
+
+#. example: tab
+msgid "Range on the column"
+msgstr "Rentang di kolomnya"
+
+#. example: note under the result
+msgid "With an `Index Only Scan`, Postgres jumps to the first match and reads until the last. At 10 million rows that took 2 ms instead of 674."
+msgstr "Dengan `Index Only Scan`, Postgres lompat ke entri pertama yang cocok, terus baca sampai yang terakhir. Di 10 juta baris, itu butuh 2 ms, bukan 674."
+
+#. example: tab
+msgid "Index the function"
+msgstr "Index buat fungsinya"
+
+#. example: note under the result
+msgid "If you can't avoid the function, index its result. The query and the index must then use exactly the same expression."
+msgstr "Kalau fungsinya nggak bisa dihindarin, bikin index dari hasil fungsinya. Tapi ekspresi di query dan di index harus persis sama."
+
+#. table: caption
+msgid "Pick the right index"
+msgstr "Pilih index yang pas"
+
+#. table: head
+msgid "You have"
+msgstr "Kamu punya"
+
+#. table: head
+msgid "You want"
+msgstr "Kamu butuh"
+
+#. table: head
+msgid "Because"
+msgstr "Alasannya"
+
+#. table: cell
+msgid "Queries that always say `status = 'pending'`"
+msgstr "Query yang selalu nyebut `status = 'pending'`"
+
+#. table: cell
+msgid "**Partial**: `… WHERE status = 'pending'`"
+msgstr "**Partial**: `… WHERE status = 'pending'`"
+
+#. table: cell
+msgid "1.5 MB instead of hundreds. Only the rows you look for are in it."
+msgstr "1.5 MB, bukan ratusan MB. Isinya cuma baris yang kamu cari."
+
+#. table: cell
+msgid "A query that reads one extra column"
+msgstr "Query yang baca satu kolom tambahan"
+
+#. table: cell
+msgid "**Covering**: `(…) INCLUDE (total_idr)`"
+msgstr "**Covering**: `(…) INCLUDE (total_idr)`"
+
+#. table: cell
+msgid "The answer is in the index, so the table is not opened."
+msgstr "Jawabannya udah ada di index, jadi tabelnya nggak dibuka."
+
+#. table: cell
+msgid "`LIKE 'bali%'`"
+msgstr "`LIKE 'bali%'`"
+
+#. table: cell
+msgid "**B-tree** with `text_pattern_ops`"
+msgstr "**B-tree** dengan `text_pattern_ops`"
+
+#. table: cell
+msgid "In most languages, sort order is not byte order, so a plain index cannot serve a prefix."
+msgstr "Di kebanyakan bahasa, urutan abjad beda dari urutan byte, jadi index biasa nggak bisa dipakai buat nyari awalan."
+
+#. table: cell
+msgid "`ILIKE '%bali%'`"
+msgstr "`ILIKE '%bali%'`"
+
+#. table: cell
+msgid "**GIN** with `gin_trgm_ops`"
+msgstr "**GIN** dengan `gin_trgm_ops`"
+
+#. table: cell
+msgid "Indexes every group of three letters."
+msgstr "Yang di-index itu tiap potongan tiga huruf."
+
+#. table: cell
+msgid "JSON and arrays"
+msgstr "JSON dan array"
+
+#. table: cell
+msgid "**GIN**"
+msgstr "**GIN**"
+
+#. table: cell
+msgid "Indexes what is inside the value."
+msgstr "Yang di-index itu isi di dalam nilainya."
+
+#. table: cell
+msgid "Huge logs in time order"
+msgstr "Log raksasa yang urut waktu"
+
+#. table: cell
+msgid "**BRIN**"
+msgstr "**BRIN**"
+
+#. table: cell
+msgid "Stores only the lowest and highest value per range of pages. Tiny."
+msgstr "Cuma nyimpen nilai terendah dan tertinggi per rentang page. Kecil banget."
+
+#. table: cell
+msgid "Rooms, shifts, bookings"
+msgstr "Ruangan, shift, booking"
+
+#. table: cell
+msgid "**GiST**"
+msgstr "**GiST**"
+
+#. table: cell
+msgid "Finds overlapping ranges, and can forbid them."
+msgstr "Nemuin rentang yang tumpang tindih, dan bisa ngelarangnya."
+
+#. debt: paid
+msgid "In {ep:search} we shipped `ILIKE '%bali%'`. At 10 million rows it takes **737 ms** per keystroke. With a trigram index, the search for a rare word such as \"balinese\" (200 matches) drops from 709 ms to **4.9 ms**. But \"bali\" matches 1.4 million orders, and there the index hardly helps: the search still takes 638 ms. Returning a seventh of a table is slow with any index. So ask for at least three letters, wait until the user stops typing, and add `LIMIT 20`."
+msgstr "Di {ep:search}, yang kita rilis itu `ILIKE '%bali%'`. Di 10 juta baris, itu butuh **737 ms** tiap kali satu huruf diketik. Dengan index trigram, pencarian kata yang jarang kayak \"balinese\" (200 baris yang cocok) turun dari 709 ms ke **4.9 ms**. Tapi \"bali\" cocok dengan 1,4 juta pesanan, dan di situ index-nya hampir nggak ngebantu: pencariannya masih butuh 638 ms. Ngambil sepertujuh isi tabel itu lambat, pakai index apa pun. Jadi minta minimal tiga huruf, tunggu sampai user berhenti ngetik, dan tambahin `LIMIT 20`."
+
+#. example: title
+msgid "Search inside a word, with an index"
+msgstr "Cari di tengah kata, pakai index"
+
+#. example: tab
+msgid "Rare word"
+msgstr "Kata langka"
+
+#. example: note under the result
+msgid "The index finds candidates that contain `bal`, `ali`, `lin` and so on. Then Postgres checks the real text of each."
+msgstr "Index-nya nemuin kandidat yang berisi `bal`, `ali`, `lin`, dan seterusnya. Habis itu Postgres ngecek teks aslinya satu per satu."
+
+#. example: tab
+msgid "Two letters"
+msgstr "Dua huruf"
+
+#. example: question before the result
+msgid "The pattern has only two letters. Can an index of three-letter groups help?"
+msgstr "Polanya cuma dua huruf. Index yang isinya potongan tiga huruf bisa ngebantu nggak?"
+
+#. example: note under the result
+msgid "It can't, so Postgres reads the whole table. That is one reason why search boxes wait for the third letter."
+msgstr "Nggak bisa, jadi Postgres baca seluruh tabel. Itu salah satu alasan kenapa kolom pencarian nunggu huruf ketiga."
+
+#. section title
+msgid "Page 500 without OFFSET"
+msgstr "Halaman 500 tanpa OFFSET"
+
+#. text
+msgid "`OFFSET 24950` doesn't jump to row 24,951. Postgres produces 25,000 rows, throws 24,950 of them away, and gives you 50. Tari's page was slow for two reasons, so let's fix them one at a time."
+msgstr "`OFFSET 24950` nggak lompat ke baris 24.951. Postgres nyiapin 25.000 baris, ngebuang 24.950 di antaranya, terus ngasih kamu 50. Halaman Tari lambat karena dua hal, jadi kita beresin satu-satu."
+
+#. table: caption
+msgid "50 orders, newest first, from 10 million"
+msgstr "50 pesanan, yang terbaru dulu, dari 10 juta"
+
+#. table: head
+msgid "Time"
+msgstr "Waktu"
+
+#. table: head
+msgid "Pages read"
+msgstr "Page yang dibaca"
+
+#. table: cell
+msgid "Page 500, no index on the sort"
+msgstr "Halaman 500, tanpa index buat urutannya"
+
+#. table: cell
+msgid "820 ms"
+msgstr "820 ms"
+
+#. table: cell
+msgid "107,115, plus a sort on disk"
+msgstr "107.115, plus pengurutan di disk"
+
+#. table: cell
+msgid "Page 500, index on `(created_at DESC, id DESC)`"
+msgstr "Halaman 500, index di `(created_at DESC, id DESC)`"
+
+#. table: cell
+msgid "2.2 ms"
+msgstr "2.2 ms"
+
+#. table: cell
+msgid "367"
+msgstr "367"
+
+#. table: cell
+msgid "Page 100,000, same index"
+msgstr "Halaman 100.000, index yang sama"
+
+#. table: cell
+msgid "470 ms"
+msgstr "470 ms"
+
+#. table: cell
+msgid "72,675"
+msgstr "72.675"
+
+#. table: cell
+msgid "Any page, [[keyset pagination|keyset]]"
+msgstr "Halaman mana aja, [[keyset pagination|keyset]]"
+
+#. table: cell
+msgid "0.012 ms"
+msgstr "0.012 ms"
+
+#. table: cell
+msgid "4"
+msgstr "4"
+
+#. text
+msgid "On page 500, the missing index was the real problem. `OFFSET` only starts to hurt on much deeper pages. Keyset pagination puts a bookmark in the book instead of counting. It remembers the **last row you showed** and continues after it, so every page is equally fast. It also never skips or repeats a row when new orders arrive while somebody is reading."
+msgstr "Di halaman 500, masalah sebenarnya itu index yang nggak ada. `OFFSET` baru kerasa berat di halaman yang jauh lebih dalam. Keyset pagination itu kayak nyelipin pembatas buku, bukan ngitung dari depan. Yang diingat itu **baris terakhir yang kamu tampilin**, terus lanjut dari situ, jadi semua halaman sama cepatnya. Baris juga nggak pernah kelewat atau muncul dua kali waktu ada pesanan baru masuk selagi orang masih baca."
+
+#. example: title
+msgid "Continue after the last row"
+msgstr "Lanjut setelah baris terakhir"
+
+#. example: tab
+msgid "First page"
+msgstr "Halaman pertama"
+
+#. example: note under the result
+msgid "Remember the `created_at` and the `id` of the last row. That pair is your cursor."
+msgstr "Ingat `created_at` dan `id` dari baris terakhir. Pasangan itu yang jadi cursor-mu."
+
+#. example: tab
+msgid "Next page"
+msgstr "Halaman berikutnya"
+
+#. example: note under the result
+msgid "Comparing two pairs works like sorting. Postgres looks at the time first, and at the id when the time is equal. An index on `(created_at DESC, id DESC)` serves it directly."
+msgstr "Ngebandingin dua pasangan itu cara kerjanya kayak ngurutin. Postgres lihat waktunya dulu, dan baru lihat id kalau waktunya sama. Index di `(created_at DESC, id DESC)` langsung kepakai di sini."
+
+#. example: tab
+msgid "Without the id"
+msgstr "Tanpa id"
+
+#. example: question before the result
+msgid "Three orders now share one timestamp, and page 1 ended with the first of them. What happens to the other two?"
+msgstr "Sekarang ada tiga pesanan dengan timestamp yang sama, dan halaman 1 berhenti di pesanan pertama dari tiga itu. Dua yang lain gimana nasibnya?"
+
+#. example: note under the result
+msgid "They are skipped, and nobody will ever see them in the list. This happens after a bulk import, for example, when thousands of rows have the same time. Always add a unique column to the cursor."
+msgstr "Dua-duanya kelewat, dan nggak bakal pernah ada yang lihat di daftar itu. Ini kejadian misalnya setelah import massal, waktu ribuan baris punya waktu yang sama. Selalu tambahin kolom yang unik ke cursor-nya."
+
+#. snippet: title
+msgid "A cursor that keeps its microseconds"
+msgstr "Cursor yang mikrodetiknya nggak hilang"
+
+#. snippet: text
+msgid "Postgres stores microseconds and a JavaScript `Date` stores milliseconds. If you send a `Date` back as the cursor, it points slightly *before* the row, so the next page can skip orders from the same millisecond. Ask Postgres for the timestamp as text and return it unchanged."
+msgstr "Postgres nyimpen mikrodetik, sedangkan `Date` di JavaScript nyimpen milidetik. Kalau kamu ngirim balik `Date` sebagai cursor, posisinya jatuh sedikit *sebelum* barisnya, jadi halaman berikutnya bisa ngelewatin pesanan dari milidetik yang sama. Minta timestamp-nya ke Postgres sebagai teks, terus kirim balik tanpa diubah."
+
+#. comparison: title
+msgid "Create an index while people are shopping"
+msgstr "Bikin index waktu orang lagi belanja"
+
+#. comparison: label
+msgid "Blocks every write until it is done"
+msgstr "Semua yang mau nulis nunggu sampai selesai"
+
+#. comparison: label
+msgid "Slower to build, nobody waits"
+msgstr "Bikinnya lebih lama, nggak ada yang nunggu"
+
+#. comparison: why
+msgid "With 20 rows you won't notice a difference, but with 10 million the plain version is an outage. `CONCURRENTLY` cannot run inside a transaction, so tell your migration tool. If it fails, it leaves an *invalid* index behind that you must drop."
+msgstr "Dengan 20 baris bedanya nggak kerasa, tapi dengan 10 juta baris, versi yang biasa bikin tokonya down. `CONCURRENTLY` nggak bisa jalan di dalam transaction, jadi kasih tahu tool migrasimu. Kalau gagal, ada index *invalid* yang tertinggal dan harus kamu drop."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Indexes make queries fast. Why not just put one on every column?"
+msgstr "Index bikin query cepat. Kenapa nggak dipasang aja di semua kolom?"
+
+#. wrong answer
+msgid "Too many indexes confuse the planner"
+msgstr "Kalau index-nya kebanyakan, planner jadi bingung"
+
+#. hint after a wrong answer
+msgid "The planner compares their costs and picks one. What do the other indexes cost while nobody uses them?"
+msgstr "Planner ngebandingin cost-nya, terus milih satu. Index lainnya makan ongkos apa selagi nggak ada yang pakai?"
+
+#. right answer
+msgid "Every new row has to go into all of them"
+msgstr "Tiap baris baru harus masuk ke semua index itu"
+
+#. wrong answer
+msgid "An index only works on a primary key"
+msgstr "Index cuma bisa dipasang di primary key"
+
+#. hint after a wrong answer
+msgid "You can index any column. What has to happen to each index when an order comes in?"
+msgstr "Kolom apa aja bisa di-index. Waktu ada pesanan masuk, tiap index harus diapain?"
+
+#. why the answer is right
+msgid "Each `INSERT` writes to every index of the table, and all of them take up memory that your data could use. Add an index when you have a query that needs it."
+msgstr "Tiap `INSERT` nulis ke semua index di tabel itu, dan semuanya makan memori yang sebenarnya bisa dipakai datamu. Tambahin index kalau kamu punya query yang butuh."
+
+#. question
+msgid "A dashboard asks for the orders of **one roastery** from the **last seven days**. Which index fits best?"
+msgstr "Ada dashboard yang minta pesanan **satu roastery** dari **tujuh hari terakhir**. Index mana yang paling cocok?"
+
+#. right answer
+msgid "`(roastery_id, created_at)`"
+msgstr "`(roastery_id, created_at)`"
+
+#. wrong answer
+msgid "One index on each of the two columns"
+msgstr "Satu index di masing-masing kolom"
+
+#. hint after a wrong answer
+msgid "Each of them finds half of the answer. Which single index has the rows you need in one place?"
+msgstr "Masing-masing cuma nemuin separuh jawabannya. Satu index mana yang nyimpen baris yang kamu butuhin di satu tempat?"
+
+#. wrong answer
+msgid "`(created_at, roastery_id)`"
+msgstr "`(created_at, roastery_id)`"
+
+#. hint after a wrong answer
+msgid "Think of a phone book sorted like this. Are the orders of one roastery next to each other in it?"
+msgstr "Bayangin buku telepon yang diurutin kayak gini. Di situ, pesanan dari satu roastery letaknya berdampingan nggak?"
+
+#. why the answer is right
+msgid "Put the column you compare with `=` first, then the range. The week you want is then one unbroken stretch of the index."
+msgstr "Kolom yang dibandingin dengan `=` ditaruh duluan, baru rentangnya. Dengan begitu, minggu yang kamu cari jadi satu bagian yang nyambung di index-nya."
+
+#. question
+msgid "There is an index on `created_at`, but this query reads the whole table. What do you change?"
+msgstr "Ada index di `created_at`, tapi query ini baca seluruh tabel. Apa yang kamu ubah?"
+
+#. right answer
+msgid "Compare `created_at` with the start and the end of the day"
+msgstr "Bandingin `created_at` dengan awal dan akhir hari itu"
+
+#. wrong answer
+msgid "Write `'2026-11-20'::date`, so that both sides match"
+msgstr "Tulis `'2026-11-20'::date`, supaya dua sisinya cocok"
+
+#. hint after a wrong answer
+msgid "The value on the right was never the problem. What is on the left, and is the index sorted by that?"
+msgstr "Nilai di sebelah kanan memang bukan masalahnya. Di sebelah kiri ada apa, dan index-nya diurutin menurut itu nggak?"
+
+#. wrong answer
+msgid "Build the index again"
+msgstr "Bikin ulang index-nya"
+
+#. hint after a wrong answer
+msgid "A new one would be sorted the same way. What is it sorted by, and what does the query ask for?"
+msgstr "Index yang baru bakal diurutin dengan cara yang sama. Urutannya menurut apa, dan yang diminta query-nya apa?"
+
+#. why the answer is right
+msgid "The index is sorted by `created_at`, and the cast turns that into something else. With `created_at >= … AND created_at < …`, you compare the column itself, and Postgres can search the index again."
+msgstr "Index-nya diurutin menurut `created_at`, dan cast itu ngubahnya jadi nilai lain. Dengan `created_at >= … AND created_at < …`, yang kamu bandingin itu kolomnya sendiri, jadi Postgres bisa nyari di index lagi."
+
+#. question
+msgid "You run `ORDER BY id LIMIT 50 OFFSET 100000`, and `id` has an index. What does Postgres do?"
+msgstr "Kamu jalanin `ORDER BY id LIMIT 50 OFFSET 100000`, dan `id` punya index. Postgres ngapain?"
+
+#. wrong answer
+msgid "It sorts the table and reads the last 50"
+msgstr "Ngurutin tabelnya, terus baca 50 yang terakhir"
+
+#. hint after a wrong answer
+msgid "The index is sorted already. How does Postgres know where entry 100,001 is?"
+msgstr "Index-nya udah urut. Dari mana Postgres tahu letak entri ke-100.001?"
+
+#. wrong answer
+msgid "It jumps to entry 100,001 and reads 50"
+msgstr "Lompat ke entri ke-100.001, terus baca 50"
+
+#. hint after a wrong answer
+msgid "The entries are sorted, but are they numbered?"
+msgstr "Entrinya memang urut, tapi ada nomornya nggak?"
+
+#. right answer
+msgid "It reads 100,050 entries and throws 100,000 away"
+msgstr "Baca 100.050 entri, terus ngebuang 100.000"
+
+#. why the answer is right
+msgid "The index is sorted by id, but it doesn’t know which entry is number 100,001, so Postgres has to count its way there. With `WHERE id > …` you give it a value, and it can go straight to that."
+msgstr "Index-nya diurutin menurut id, tapi index nggak tahu entri mana yang ke-100.001, jadi Postgres harus ngitung satu-satu sampai ke situ. Dengan `WHERE id > …`, yang kamu kasih itu nilai, dan Postgres bisa langsung ke sana."
+
+#. question
+msgid "A shop shows products by price, 20 per page. For the next page it asks for `price_idr > $1`, with the last price on the screen. Thirty products cost exactly Rp 90.000. What goes wrong?"
+msgstr "Ada toko yang nampilin produk menurut harga, 20 per halaman. Buat halaman berikutnya, toko itu minta `price_idr > $1`, dengan harga terakhir yang ada di layar. Ada tiga puluh produk yang harganya persis Rp 90.000. Apa yang jadi masalah?"
+
+#. right answer
+msgid "Some of the thirty are never shown"
+msgstr "Sebagian dari tiga puluh itu nggak pernah muncul"
+
+#. wrong answer
+msgid "Nothing, they just fill more than one page"
+msgstr "Nggak ada, cuma butuh lebih dari satu halaman"
+
+#. hint after a wrong answer
+msgid "The first page ends in the middle of the thirty. Which prices does the next page ask for?"
+msgstr "Halaman pertama berakhir di tengah-tengah tiga puluh produk itu. Halaman berikutnya minta harga yang mana?"
+
+#. wrong answer
+msgid "Some of the thirty are shown twice"
+msgstr "Sebagian dari tiga puluh itu muncul dua kali"
+
+#. hint after a wrong answer
+msgid "With `>`, can a price come back that was already on the screen?"
+msgstr "Dengan `>`, harga yang udah ada di layar bisa muncul lagi nggak?"
+
+#. why the answer is right
+msgid "The next page starts above Rp 90.000, so it skips the rest of the thirty. Add a unique column to the cursor: `(price_idr, id) > ($1, $2)`."
+msgstr "Halaman berikutnya mulai dari harga di atas Rp 90.000, jadi sisa dari tiga puluh produk itu kelewat. Tambahin kolom yang unik ke cursor-nya: `(price_idr, id) > ($1, $2)`."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "This report asks for November's orders (UTC), but it wraps `created_at` in a function, so the index on `created_at` is useless. Return the same `id` and `total_idr`, in a way that **can use the index**."
+msgstr "Laporan ini minta pesanan bulan November (UTC), tapi `created_at` dibungkus fungsi, jadi index di `created_at` nggak ada gunanya. Tampilin `id` dan `total_idr` yang sama, dengan cara yang **bisa pakai index-nya**."
+
+#. drill: hint
+msgid "Compare the bare column with two dates."
+msgstr "Bandingin kolomnya apa adanya dengan dua tanggal."
+
+#. drill: hint
+msgid "From the first of November, up to but **not including** the first of December."
+msgstr "Dari tanggal 1 November sampai tanggal 1 Desember, tapi 1 Desember-nya **nggak ikut**."
+
+#. drill: after it is solved
+msgid "The grader ran `EXPLAIN` on your query and looked for an index condition. You can do the same for any query, and {ep:explain} shows how to read the answer."
+msgstr "Waktu jawabanmu dicek, query-mu dijalanin pakai `EXPLAIN`, dan yang dicari itu index condition. Kamu juga bisa ngecek query apa aja pakai cara yang sama, dan {ep:explain} nunjukin cara baca hasilnya."
+
+#. drill: what the hidden dataset adds
+msgid "It has orders right at the edges of the month."
+msgstr "Di situ ada pesanan yang waktunya persis di batas bulan."
+
+#. drill: feedback
+msgid "The rows are right, but Postgres still reads the whole table, because it can't search the index. Leave `created_at` alone on one side of the comparison."
+msgstr "Barisnya udah benar, tapi Postgres masih baca seluruh tabel, soalnya nggak bisa nyari di index. Biarin `created_at` sendirian di satu sisi perbandingan."
+
+#. drill: task
+msgid "The shop lists orders by `total_idr` **ascending**, then `id` ascending. The last order on the screen is **5015** at **Rp 85.000**. Return `id` and `total_idr` of the next five, without `OFFSET`."
+msgstr "Toko ini nampilin pesanan menurut `total_idr` **dari yang terkecil**, terus menurut `id`, juga dari yang terkecil. Pesanan terakhir di layar itu **5015**, harganya **Rp 85.000**. Tampilin `id` dan `total_idr` dari lima pesanan berikutnya, tanpa `OFFSET`."
+
+#. drill: hint
+msgid "Going up means \"greater than the last row\"."
+msgstr "Urutannya naik, berarti \"lebih besar dari baris terakhir\"."
+
+#. drill: hint
+msgid "Compare pairs: `(total_idr, id) > (…, …)`."
+msgstr "Bandingin pasangannya: `(total_idr, id) > (…, …)`."
+
+#. drill: after it is solved
+msgid "`total_idr > 85000` alone would skip the other orders at that price, and `>=` would show 5015 twice. Comparing the pair avoids both."
+msgstr "`total_idr > 85000` aja bakal ngelewatin pesanan lain dengan harga itu, dan `>=` bakal nampilin 5015 dua kali. Kalau yang dibandingin pasangannya, dua-duanya nggak kejadian."
+
+#. drill: what the hidden dataset adds
+msgid "More orders cost exactly Rp 85.000 there."
+msgstr "Di situ ada lebih banyak pesanan yang harganya persis Rp 85.000."
+
+#. drill: feedback
+msgid "No `OFFSET` this time. Use the last row on the screen as the starting point."
+msgstr "Kali ini tanpa `OFFSET`. Pakai baris terakhir di layar sebagai titik mulainya."
+
+#. link to the documentation
+msgid "Indexes"
+msgstr "Index"
+
+#. link to the documentation
+msgid "pg_trgm"
+msgstr "pg_trgm"
+
+#. link to the documentation
+msgid "Use The Index, Luke: no offset"
+msgstr "Use The Index, Luke: tanpa offset"
+
+#. link to the documentation
+msgid "CREATE INDEX CONCURRENTLY"
+msgstr "CREATE INDEX CONCURRENTLY"
+
+#. episode: goal
+msgid "Know what an index is"
+msgstr "Tahu apa itu index"
+
+#. episode: goal
+msgid "Write conditions an index can use"
+msgstr "Tulis syarat yang bisa pakai index"
+
+#. episode: goal
+msgid "Page without OFFSET"
+msgstr "Pindah halaman tanpa OFFSET"

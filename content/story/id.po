@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. part of the year
+msgid "Warm-up"
+msgstr "Pemanasan"
+
+#. part of the year
+msgid "The first day"
+msgstr "Hari pertama"
+
+#. part of the year
+msgid "The first month"
+msgstr "Bulan pertama"
+
+#. part of the year
+msgid "Busy days"
+msgstr "Hari-hari sibuk"
+
+#. part of the year
+msgid "Ten million orders"
+msgstr "Sepuluh juta pesanan"
+
+#. part of the year
+msgid "On your own"
+msgstr "Jalan sendiri"
+
+#. role of Rafi
+msgid "Backend developer"
+msgstr "Backend developer"
+
+#. role of Maya
+msgid "Shop owner"
+msgstr "Pemilik toko"
+
+#. role of Ayu
+msgid "Marketing"
+msgstr "Marketing"
+
+#. role of Tari
+msgid "Packing and shipping"
+msgstr "Packing dan pengiriman"
+
+#. role of Shop alarm
+msgid "Watches the database"
+msgstr "Mantau database"

@@ -1,0 +1,21 @@
+@media print {
+  /* Print only the receipt when open, hiding the surrounding page, backdrop, and dialog chrome. */
+  body:has(.year) > :not(:has(.year)),
+  :has(> .year) > :not(.year) {
+    display: none;
+  }
+
+  .year {
+    all: unset;
+    display: block;
+    max-width: 23rem;
+    margin-inline: auto;
+
+    /* Dashed cut border. */
+    & .paper {
+      border: 1px dashed var(--soft);
+      mask: none;
+      rotate: none;
+    }
+  }
+}

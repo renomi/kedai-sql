@@ -1,0 +1,50 @@
+@layer theme, base, components, utilities, letters;
+
+@layer components {
+  /* Schema tables are compact enough to display all columns without inner scrolling. */
+  .table-columns.sheet .scroller {
+    max-height: none;
+  }
+
+  /* In card layout, render each column as a two-line row: name and type on top, constraints below. */
+  .table-columns.sheet[data-fit='cards'] {
+    & table tr {
+      padding: 0.55rem 0.8rem;
+      background: var(--row);
+    }
+
+    & table tr:nth-child(even) {
+      --row: var(--sheet-alt);
+    }
+
+    & table tr + tr {
+      border-block-start: 1px solid var(--sheet-line);
+    }
+
+    & table tr > * {
+      display: block;
+      grid-column: auto;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    & table tr > :nth-child(2) {
+      text-align: end;
+    }
+
+    & table tr > :nth-child(3) {
+      grid-column: 1 / -1;
+      margin-block-start: 0.15rem;
+      color: var(--soft);
+    }
+
+    & code {
+      white-space: nowrap;
+    }
+
+    & td:empty {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,616 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Design tables that refuse bad data"
+msgstr "Rancang tabel yang nolak data salah"
+
+#. episode: the question it answers
+msgid "Which tables, types and rules should I choose?"
+msgstr "Tabel, tipe, dan aturan mana yang tepat buat datamu?"
+
+#. drill: title
+msgid "Create the reviews table"
+msgstr "Bikin tabel reviews"
+
+#. drill: title
+msgid "Save it for later"
+msgstr "Simpan buat nanti"
+
+#. message: channel and time
+msgid "#packing · Tuesday, 8:20 AM"
+msgstr "#packing · Selasa, 08.20"
+
+#. message from tari
+msgid "The packing list says 3 bags of \"Bali Kintamani\" **and** 1 bag of \"Bali Kintamni\". Same bean, right? The label printer thinks we sell two products."
+msgstr "Di daftar packing ada 3 bungkus \"Bali Kintamani\" **dan** 1 bungkus \"Bali Kintamni\". Itu kopi yang sama, kan? Printer labelnya ngira kita jual dua produk."
+
+#. section title
+msgid "One fact, one place"
+msgstr "Satu fakta, satu tempat"
+
+#. text
+msgid "Write the Wi-Fi password on five sticky notes around the house, change it a month later, and a guest will find the note you forgot."
+msgstr "Tulis password Wi-Fi di lima sticky note di seluruh rumah, ganti password-nya sebulan kemudian, dan tamumu bakal nemu kertas yang lupa kamu ganti."
+
+#. text
+msgid "When the shop was new, Rafi stored the bean as free text because that was quick. But the name of a bean is a fact about a **product**, and here every order has its own copy of it. Each copy can be wrong on its own, and this morning Tari found one."
+msgstr "Waktu tokonya masih baru, Rafi nyimpen nama kopi sebagai teks bebas, soalnya itu cepat. Padahal nama kopi itu fakta soal **produk**, dan di sini tiap pesanan punya salinannya sendiri. Tiap salinan bisa salah sendiri-sendiri, dan pagi ini Tari nemu satu."
+
+#. example: title
+msgid "What free text does to a report"
+msgstr "Akibat teks bebas di laporan"
+
+#. example: tab
+msgid "Group by free text"
+msgstr "Grup per teks bebas"
+
+#. example: note under the result
+msgid "The typo shows up as an extra product, and no query can tell a typo from a new bean."
+msgstr "Salah ketiknya muncul sebagai produk tambahan, dan nggak ada query yang bisa ngebedain salah ketik dari kopi baru."
+
+#. example: tab
+msgid "Group by product"
+msgstr "Grup per produk"
+
+#. example: note under the result
+msgid "`order_items` stores a `product_id`. Postgres refuses an id that doesn't exist, so a typo can't get in."
+msgstr "`order_items` nyimpen `product_id`. Postgres nolak id yang nggak ada, jadi salah ketik nggak bisa masuk."
+
+#. debt: planted
+msgid "Kedai now has both, the old `orders.bean` text and the proper `order_items` table. Some running code still reads the old column, so you can't just drop it. {ep:migrations} removes it without downtime."
+msgstr "Sekarang Kedai punya dua-duanya, teks `orders.bean` yang lama dan tabel `order_items` yang benar. Beberapa kode yang masih jalan baca kolom lama itu, jadi kolomnya nggak bisa langsung kamu drop. Di {ep:migrations}, kolom itu di-drop tanpa downtime."
+
+#. idea: title
+msgid "A copy that isn’t really a copy"
+msgstr "Salinan yang sebenarnya bukan salinan"
+
+#. idea
+msgid "Storing each fact in one place is called [[normalization]]. One column here seems to break that rule: `order_items.unit_idr` looks like a copy of `products.price_idr`. But it holds a different fact, *the price at the time of purchase*. If the price goes up tomorrow, old receipts must not change."
+msgstr "Nyimpen tiap fakta di satu tempat namanya [[normalization|normalisasi]]. Ada satu kolom di sini yang kelihatannya ngelanggar aturan itu: `order_items.unit_idr` mirip salinan dari `products.price_idr`. Padahal isinya fakta yang beda: *harga waktu dibeli*. Kalau besok harganya naik, struk lama nggak boleh ikut berubah."
+
+#. section title
+msgid "The map"
+msgstr "Petanya"
+
+#. text
+msgid "\"3 eggs\" is a line in a pancake recipe. The number belongs to neither the pancakes nor the eggs, but to the two of them together, because eggs go into many recipes and a recipe needs many ingredients."
+msgstr "\"3 butir telur\" itu satu baris di resep pancake. Angkanya bukan milik pancake-nya, bukan juga milik telurnya, tapi milik dua-duanya bareng, soalnya telur dipakai di banyak resep, dan satu resep butuh banyak bahan."
+
+#. text
+msgid "Orders and products are related in the same way. One order has many products, and one product appears in many orders. A many-to-many relation like this needs a table in the middle, with a row for every line of the recipe. Here that is `order_items`, and its primary key is the *pair* `(order_id, product_id)`. Select a table to see its columns and rules."
+msgstr "Hubungan pesanan dan produk juga begitu. Satu pesanan punya banyak produk, dan satu produk muncul di banyak pesanan. Hubungan many-to-many kayak gini butuh tabel di tengahnya, dengan satu baris buat tiap baris resep. Di sini, tabel itu `order_items`, dan primary key-nya itu *pasangan* `(order_id, product_id)`. Pilih satu tabel buat lihat kolom dan aturannya."
+
+#. section title
+msgid "Choosing column types"
+msgstr "Pilih tipe kolom"
+
+#. text
+msgid "An egg box takes eggs, and a shoebox takes anything. Column types differ in the same way: `DATE` refuses \"next Tuesday\", while `TEXT` stores it without a word. Pick a type that only takes what you expect."
+msgstr "Kotak telur cuma muat telur, kotak sepatu bisa diisi apa aja. Bedanya tipe kolom juga kayak gitu: `DATE` nolak \"Selasa depan\", sedangkan `TEXT` nyimpen itu tanpa protes. Pilih tipe yang cuma nerima isi yang kamu harapin."
+
+#. table: caption
+msgid "Good defaults for column types"
+msgstr "Pilihan awal yang bagus buat tipe kolom"
+
+#. table: head
+msgid "For"
+msgstr "Buat"
+
+#. table: head
+msgid "Use"
+msgstr "Pakai"
+
+#. table: head
+msgid "Because"
+msgstr "Alasannya"
+
+#. table: cell
+msgid "Ids"
+msgstr "Id"
+
+#. table: cell
+msgid "`BIGINT GENERATED ALWAYS AS IDENTITY`"
+msgstr "`BIGINT GENERATED ALWAYS AS IDENTITY`"
+
+#. table: cell
+msgid "`INT` runs out at 2.1 billion. `SERIAL` is the older way and lets anyone insert their own number by accident."
+msgstr "`INT` habis di 2,1 miliar. `SERIAL` itu cara lama, dan siapa aja bisa nggak sengaja masukin nomornya sendiri."
+
+#. table: cell
+msgid "Ids in URLs"
+msgstr "Id di URL"
+
+#. table: cell
+msgid "`UUID DEFAULT uuidv7()`"
+msgstr "`UUID DEFAULT uuidv7()`"
+
+#. table: cell
+msgid "Hides how many orders you have. Version 7 starts with a timestamp, so new keys land together in the index. It does reveal the creation time."
+msgstr "Nyembunyiin berapa banyak pesananmu. Versi 7 diawali timestamp, jadi key baru letaknya berdekatan di index. Tapi waktu pembuatannya memang kelihatan."
+
+#. table: cell
+msgid "Text"
+msgstr "Teks"
+
+#. table: cell
+msgid "`TEXT`"
+msgstr "`TEXT`"
+
+#. table: cell
+msgid "`VARCHAR(255)` is not faster in Postgres. Need a limit? Add a `CHECK (length(name) <= 80)`."
+msgstr "Di Postgres, `VARCHAR(255)` nggak lebih cepat. Butuh batas? Tambahin `CHECK (length(name) <= 80)`."
+
+#. table: cell
+msgid "Money"
+msgstr "Uang"
+
+#. table: cell
+msgid "`INT` or `BIGINT` in whole rupiah, or `NUMERIC`"
+msgstr "`INT` atau `BIGINT` dalam rupiah utuh, atau `NUMERIC`"
+
+#. table: cell
+msgid "Never `FLOAT`. It cannot hold 0.1. An `INT` stops at Rp 2.147.483.647, so use `BIGINT` if an amount can get bigger."
+msgstr "Jangan pernah `FLOAT`. Tipe itu nggak bisa nyimpen 0.1. `INT` mentok di Rp 2.147.483.647, jadi pakai `BIGINT` kalau nominalnya bisa lebih besar."
+
+#. table: cell
+msgid "A moment in time"
+msgstr "Satu titik waktu"
+
+#. table: cell
+msgid "`TIMESTAMPTZ`"
+msgstr "`TIMESTAMPTZ`"
+
+#. table: cell
+msgid "Plain `TIMESTAMP` is a wall clock with no time zone: nobody can tell which instant it means."
+msgstr "`TIMESTAMP` biasa itu jam dinding tanpa zona waktu: nggak ada yang tahu persisnya itu kapan."
+
+#. table: cell
+msgid "A birthday"
+msgstr "Tanggal lahir"
+
+#. table: cell
+msgid "`DATE`"
+msgstr "`DATE`"
+
+#. table: cell
+msgid "It is the same day everywhere."
+msgstr "Harinya sama di mana pun."
+
+#. table: cell
+msgid "A few fixed states"
+msgstr "Beberapa status yang tetap"
+
+#. table: cell
+msgid "`TEXT` with a `CHECK`"
+msgstr "`TEXT` dengan `CHECK`"
+
+#. table: cell
+msgid "Easy to change. A native `ENUM` type works too, but you cannot remove a value from it."
+msgstr "Gampang diubah. Tipe `ENUM` bawaan juga bisa, tapi nilai di dalamnya nggak bisa kamu hapus."
+
+#. table: cell
+msgid "Flexible extras"
+msgstr "Tambahan yang fleksibel"
+
+#. table: cell
+msgid "`JSONB`"
+msgstr "`JSONB`"
+
+#. table: cell
+msgid "For data you store but rarely filter by. {ep:jsonb} has the details."
+msgstr "Buat data yang kamu simpan tapi jarang kamu pakai buat nge-filter. Detailnya ada di {ep:jsonb}."
+
+#. section title
+msgid "Put the rules in the table"
+msgstr "Taruh aturannya di tabel"
+
+#. text
+msgid "At the station, a sign tells you that you need a ticket, and a gate doesn't open without one. The gate also stops the people who never saw the sign."
+msgstr "Di stasiun ada tulisan kalau kamu harus punya tiket, dan ada gerbang yang nggak mau terbuka tanpa tiket. Gerbang itu juga nahan orang yang nggak pernah lihat tulisannya."
+
+#. text
+msgid "Your form is the sign. It checks the input so that people get quick feedback, and your API checks it again because you can't trust a browser. But scripts, webhooks and the next service will write to this table too, and none of them run your React code. The gate is the table's [[constraint|constraints]]. Every write has to pass them, wherever it comes from."
+msgstr "Form-mu itu tulisannya. Form ngecek input supaya orang cepat tahu kalau ada yang salah, dan API-mu ngecek sekali lagi karena browser nggak bisa kamu percaya. Tapi script, webhook, dan layanan berikutnya bakal nulis ke tabel ini juga, dan nggak satu pun dari mereka jalanin kode React-mu. Gerbangnya itu [[constraint]] di tabelnya. Semua yang mau nulis harus lewat situ, dari mana pun datangnya."
+
+#. example: title
+msgid "Try to store nonsense"
+msgstr "Coba simpan data ngawur"
+
+#. example: tab
+msgid "CHECK"
+msgstr "CHECK"
+
+#. example: note under the result
+msgid "The rule has a name, `products_price_idr_check`. Your API can turn that name into a friendly message."
+msgstr "Aturannya punya nama, `products_price_idr_check`. API-mu bisa ngubah nama itu jadi pesan yang ramah."
+
+#. example: tab
+msgid "UNIQUE"
+msgstr "UNIQUE"
+
+#. example: note under the result
+msgid "If your code first checks \"is this email free?\", two sign-ups at the same moment can both get \"yes\". With the constraint, only one of them gets in."
+msgstr "Kalau kodemu ngecek dulu \"email ini masih bisa dipakai nggak?\", dua orang yang daftar di saat yang sama bisa sama-sama dapat jawaban \"masih\". Kalau ada constraint, cuma satu yang bisa masuk."
+
+#. example: tab
+msgid "FOREIGN KEY"
+msgstr "FOREIGN KEY"
+
+#. example: note under the result
+msgid "There is no product 999, so there cannot be an order for it."
+msgstr "Produk 999 nggak ada, jadi pesanan buat produk itu juga nggak mungkin ada."
+
+#. example: tab
+msgid "NULL slips through"
+msgstr "NULL lolos"
+
+#. example: question before the result
+msgid "`NULL` is not between 1 and 100. Does the `CHECK` stop it?"
+msgstr "`NULL` nggak ada di antara 1 dan 100. Bakal ditahan `CHECK` nggak?"
+
+#. example: note under the result
+msgid "It doesn't. A `CHECK` only rejects a row when the answer is *false*, and here it is *unknown*. Add `NOT NULL` to every column that must have a value. {ep:nulls} explains why."
+msgstr "Nggak. `CHECK` cuma nolak satu baris kalau jawabannya *false*, dan di sini jawabannya *unknown*. Tambahin `NOT NULL` ke tiap kolom yang harus punya nilai. Alasannya ada di {ep:nulls}."
+
+#. section title
+msgid "What happens to the children?"
+msgstr "Child-nya bakal gimana?"
+
+#. text
+msgid "When a gym closes, its timetable goes in the bin, and its members carry on without a gym. And as long as there are unpaid bills, it can't close at all. A parent row in a table has children too, and the foreign key decides what a delete does to them: remove them as well, keep them without a parent, or refuse. You pick that rule when you create the table."
+msgstr "Kalau satu gym tutup, jadwal kelasnya dibuang, dan anggotanya tetap lanjut tanpa gym. Dan selama masih ada tagihan yang belum lunas, gym itu malah nggak bisa tutup. Baris parent di tabel juga punya child, dan foreign key yang nentuin child-nya diapain waktu parent-nya dihapus: ikut dihapus, tetap ada tanpa parent, atau penghapusannya ditolak. Aturan itu kamu pilih waktu bikin tabelnya."
+
+#. table: caption
+msgid "ON DELETE choices"
+msgstr "Pilihan ON DELETE"
+
+#. table: head
+msgid "Rule"
+msgstr "Aturan"
+
+#. table: head
+msgid "Effect"
+msgstr "Efeknya"
+
+#. table: head
+msgid "Fits"
+msgstr "Cocok buat"
+
+#. table: cell
+msgid "`NO ACTION` (default)"
+msgstr "`NO ACTION` (default)"
+
+#. table: cell
+msgid "Refuse while children exist"
+msgstr "Tolak selama masih ada child"
+
+#. table: cell
+msgid "Orders of a customer. Money needs a history."
+msgstr "Pesanan milik satu pelanggan. Urusan uang butuh riwayat."
+
+#. table: cell
+msgid "`CASCADE`"
+msgstr "`CASCADE`"
+
+#. table: cell
+msgid "Delete the children too"
+msgstr "Hapus juga child-nya"
+
+#. table: cell
+msgid "Items of an order. They mean nothing alone."
+msgstr "Item di satu pesanan. Kalau sendirian, item nggak ada artinya."
+
+#. table: cell
+msgid "`SET NULL`"
+msgstr "`SET NULL`"
+
+#. table: cell
+msgid "Keep the child, forget the parent"
+msgstr "Simpan child-nya, lupain parent-nya"
+
+#. table: cell
+msgid "“Referred by” when the referrer leaves."
+msgstr "\"Diajak siapa\", waktu yang ngajak udah pergi."
+
+#. example: title
+msgid "Delete a parent"
+msgstr "Hapus satu parent"
+
+#. example: tab
+msgid "CASCADE"
+msgstr "CASCADE"
+
+#. example: note under the result
+msgid "The tag says `DELETE 1`, yet two items are gone as well. Postgres doesn't mention a cascade, so use it only for rows that mean nothing without their parent."
+msgstr "Tulisannya `DELETE 1`, padahal ada dua item yang ikut hilang. Postgres nggak bilang apa-apa soal cascade, jadi pakai ini cuma buat baris yang nggak ada artinya tanpa parent-nya."
+
+#. example: tab
+msgid "NO ACTION"
+msgstr "NO ACTION"
+
+#. example: note under the result
+msgid "Krisna has orders. For a real \"delete my account\", most teams blank the personal columns and keep the row."
+msgstr "Krisna punya pesanan. Buat fitur \"hapus akunku\" yang beneran, kebanyakan tim ngosongin kolom data pribadinya dan barisnya tetap disimpan."
+
+#. section title
+msgid "Index your foreign keys"
+msgstr "Kasih index ke foreign key-mu"
+
+#. text
+msgid "A foreign key makes sure that the parent exists. It doesn't make it fast to go from a parent to its children."
+msgstr "Foreign key mastiin parent-nya ada. Tapi foreign key nggak bikin pencarian dari parent ke child-nya jadi cepat."
+
+#. comparison: title
+msgid "Foreign keys are not indexed for you"
+msgstr "Foreign key nggak otomatis di-index"
+
+#. comparison: label
+msgid "Works, then gets slow"
+msgstr "Jalan, lama-lama jadi lambat"
+
+#. comparison: label
+msgid "Index the column you join on"
+msgstr "Index di kolom yang di-join"
+
+#. comparison: why
+msgid "Postgres creates an index for `PRIMARY KEY` and `UNIQUE`, because it needs one to enforce them. It does **not** create one for a foreign key. Without it, every join from the parent, and every delete of a parent, reads the whole child table."
+msgstr "Postgres bikin index buat `PRIMARY KEY` dan `UNIQUE`, soalnya tanpa index aturan itu nggak bisa ditegakin. Buat foreign key, Postgres **nggak** bikin index. Tanpa index itu, seluruh tabel child dibaca tiap kali kamu nge-join dari parent atau ngehapus parent."
+
+#. snippet: title
+msgid "Turn a constraint into a form error"
+msgstr "Ubah constraint jadi error di form"
+
+#. snippet: text
+msgid "Try the write and see what the database says. Every Postgres error has a stable five-character code, and constraint errors also carry the constraint's name, so you can turn them into a message for the form."
+msgstr "Coba aja tulis datanya, dan lihat apa kata database-nya. Tiap error Postgres punya kode lima karakter yang nggak berubah-ubah, dan error dari constraint juga bawa nama constraint-nya, jadi bisa kamu ubah jadi pesan buat form."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Every order stores its delivery address, although the customer’s address is in `customers` as well. Is that a mistake?"
+msgstr "Tiap pesanan nyimpen alamat pengirimannya, padahal alamat pelanggannya juga ada di `customers`. Itu kesalahan nggak?"
+
+#. wrong answer
+msgid "No, because text takes up little space"
+msgstr "Nggak, karena teks cuma makan sedikit tempat"
+
+#. hint after a wrong answer
+msgid "Leave the space aside. Could the two addresses differ one day, and should they?"
+msgstr "Kesampingin dulu soal tempat. Suatu hari nanti dua alamat itu bisa beda nggak, dan memang harusnya begitu nggak?"
+
+#. right answer
+msgid "No, it says where this parcel went"
+msgstr "Nggak, itu nyatet paket ini dikirim ke mana"
+
+#. wrong answer
+msgid "Yes, every fact belongs in one place"
+msgstr "Ya, tiap fakta tempatnya cuma satu"
+
+#. hint after a wrong answer
+msgid "Suppose the customer moves next month. What should the old order say then?"
+msgstr "Misalnya bulan depan pelanggannya pindah. Di pesanan yang lama, harusnya tertulis apa?"
+
+#. why the answer is right
+msgid "It looks like a copy, but it is a different fact, just like the price at the time of purchase. When the customer moves, the old order must keep the old address."
+msgstr "Kelihatannya kayak salinan, tapi ini fakta yang beda, sama kayak harga waktu dibeli. Kalau pelanggannya pindah, pesanan yang lama harus tetap nyimpen alamat yang lama."
+
+#. question
+msgid "A product can have many tags, and a tag belongs to many products. Where do you store which tag goes with which product?"
+msgstr "Satu produk bisa punya banyak tag, dan satu tag bisa dipakai banyak produk. Tag mana buat produk mana, itu kamu simpan di mana?"
+
+#. wrong answer
+msgid "In a text column such as `'fruity, organic'`"
+msgstr "Di kolom teks, misalnya `'fruity, organic'`"
+
+#. hint after a wrong answer
+msgid "What do you have to do to rename a tag, and who notices a typo?"
+msgstr "Kalau satu tag mau ganti nama, kamu harus ngapain, dan siapa yang bakal sadar kalau ada salah ketik?"
+
+#. wrong answer
+msgid "In a `tag_id` column of `products`"
+msgstr "Di kolom `tag_id` di `products`"
+
+#. hint after a wrong answer
+msgid "How many tags fit into one cell?"
+msgstr "Satu sel muat berapa tag?"
+
+#. right answer
+msgid "In a third table with one row per pair"
+msgstr "Di tabel ketiga, satu baris per pasangan"
+
+#. why the answer is right
+msgid "A many-to-many relation needs a table in the middle, as `order_items` does for orders and products. The pair of ids is its primary key."
+msgstr "Hubungan many-to-many butuh tabel di tengahnya, kayak `order_items` buat pesanan dan produk. Pasangan id-nya jadi primary key."
+
+#. question
+msgid "Somebody designs a table for gift cards. Which of these columns will cause trouble?"
+msgstr "Ada yang ngerancang tabel buat gift card. Kolom mana yang bakal bikin masalah?"
+
+#. right answer
+msgid "`balance FLOAT NOT NULL`"
+msgstr "`balance FLOAT NOT NULL`"
+
+#. wrong answer
+msgid "`expires_at TIMESTAMPTZ`"
+msgstr "`expires_at TIMESTAMPTZ`"
+
+#. hint after a wrong answer
+msgid "A card expires at one moment, all over the world. Is that what this type stores?"
+msgstr "Satu kartu kedaluwarsa di satu titik waktu, di seluruh dunia. Itu yang disimpan tipe ini nggak?"
+
+#. wrong answer
+msgid "`code TEXT NOT NULL UNIQUE`"
+msgstr "`code TEXT NOT NULL UNIQUE`"
+
+#. hint after a wrong answer
+msgid "Two cards with the same code would be a problem. What does `UNIQUE` do about that?"
+msgstr "Dua kartu dengan kode yang sama memang masalah. Soal itu, `UNIQUE` ngapain?"
+
+#. why the answer is right
+msgid "`FLOAT` can’t hold most fractions exactly. After many discounts and taxes, the balance is slightly off. Store whole rupiah in an `INT` or `BIGINT`, or use `NUMERIC`."
+msgstr "`FLOAT` nggak bisa nyimpen sebagian besar pecahan dengan persis. Setelah banyak diskon dan pajak, saldonya meleset sedikit. Simpan rupiah utuh di `INT` atau `BIGINT`, atau pakai `NUMERIC`."
+
+#. question
+msgid "Your form requires a name, and your API checks it again. Why should the column be `NOT NULL` as well?"
+msgstr "Di form-mu, nama wajib diisi, dan API-mu ngecek sekali lagi. Kenapa kolomnya harus `NOT NULL` juga?"
+
+#. wrong answer
+msgid "So that you can leave the check out of the form"
+msgstr "Supaya pengecekan di form-nya bisa kamu hilangin"
+
+#. hint after a wrong answer
+msgid "Then people would only find out after they press Save. Who else writes to this table and never sees your form?"
+msgstr "Kalau begitu, orang baru tahu setelah mencet Simpan. Siapa lagi yang nulis ke tabel ini dan nggak pernah lihat form-mu?"
+
+#. right answer
+msgid "Because scripts and other services write to the table too"
+msgstr "Karena script dan layanan lain juga nulis ke tabel itu"
+
+#. wrong answer
+msgid "Because it makes the table faster to read"
+msgstr "Karena tabelnya jadi lebih cepat dibaca"
+
+#. hint after a wrong answer
+msgid "This is about wrong data. Which writes don’t go through your API at all?"
+msgstr "Ini soal data yang salah. Data mana yang masuk tanpa lewat API-mu sama sekali?"
+
+#. why the answer is right
+msgid "The form is there for quick feedback. The constraint is the only check that every write has to pass, wherever it comes from."
+msgstr "Form ada supaya orang cepat tahu kalau ada yang salah. Constraint itu satu-satunya pengecekan yang harus dilewatin semua yang nulis, dari mana pun datangnya."
+
+#. question
+msgid "In a blog, comments should disappear together with their post. When an author leaves, their posts should stay. Which rules fit?"
+msgstr "Di satu blog, komentar harus ikut hilang bareng postingannya. Kalau penulisnya pergi, postingannya harus tetap ada. Aturan mana yang cocok?"
+
+#. wrong answer
+msgid "`NO ACTION` for both"
+msgstr "`NO ACTION` buat dua-duanya"
+
+#. hint after a wrong answer
+msgid "Try to delete a post with two comments. What does Postgres say?"
+msgstr "Coba hapus satu postingan yang punya dua komentar. Kata Postgres apa?"
+
+#. right answer
+msgid "`CASCADE` for the comments, `SET NULL` for the author"
+msgstr "`CASCADE` buat komentar, `SET NULL` buat penulis"
+
+#. wrong answer
+msgid "`CASCADE` for both"
+msgstr "`CASCADE` buat dua-duanya"
+
+#. hint after a wrong answer
+msgid "Think about the author who leaves. What happens to all of their posts?"
+msgstr "Bayangin penulis yang pergi itu. Semua postingannya bakal gimana?"
+
+#. why the answer is right
+msgid "A comment means nothing without its post, so it can go with it. A post is still worth reading without its author, so it only loses the link."
+msgstr "Komentar nggak ada artinya tanpa postingannya, jadi boleh ikut hilang. Postingan tetap layak dibaca tanpa penulisnya, jadi yang hilang cuma hubungannya."
+
+#. question
+msgid "You create `reviews` with `order_id BIGINT REFERENCES orders (id)`. What do you still have to do yourself?"
+msgstr "Kamu bikin `reviews` dengan `order_id BIGINT REFERENCES orders (id)`. Apa yang masih harus kamu kerjain sendiri?"
+
+#. wrong answer
+msgid "Check that the order exists before you insert"
+msgstr "Cek pesanannya ada atau nggak sebelum kamu insert"
+
+#. hint after a wrong answer
+msgid "What does Postgres do with an `order_id` that isn’t in `orders`?"
+msgstr "Kalau ada `order_id` yang nggak ada di `orders`, Postgres ngapain?"
+
+#. wrong answer
+msgid "Stop people from deleting orders with reviews"
+msgstr "Cegah orang ngehapus pesanan yang punya review"
+
+#. hint after a wrong answer
+msgid "The default rule already does that. How does Postgres find the reviews of an order, and how fast?"
+msgstr "Aturan default-nya udah ngurusin itu. Gimana cara Postgres nemuin review dari satu pesanan, dan secepat apa?"
+
+#. right answer
+msgid "Create an index on `order_id`"
+msgstr "Bikin index di `order_id`"
+
+#. why the answer is right
+msgid "The foreign key checks the values, but it doesn’t create an index. Without one, finding the reviews of an order means reading the whole table."
+msgstr "Foreign key ngecek nilainya, tapi nggak bikin index. Tanpa index, nyari review dari satu pesanan berarti baca seluruh tabel."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "Create a table `reviews` with `id` (identity primary key), `order_id` (required, must be a real order, reviews disappear with the order), `rating` (required, 1 to 5) and `body` (optional text). **One review per order.**"
+msgstr "Bikin tabel `reviews` dengan `id` (primary key identity), `order_id` (wajib, harus pesanan yang benar-benar ada, review-nya hilang bareng pesanannya), `rating` (wajib, 1 sampai 5), dan `body` (teks opsional). **Satu review per pesanan.**"
+
+#. drill: hint
+msgid "Four rules sit on `order_id`: `NOT NULL`, `UNIQUE`, `REFERENCES orders (id)` and `ON DELETE CASCADE`."
+msgstr "Ada empat aturan di `order_id`: `NOT NULL`, `UNIQUE`, `REFERENCES orders (id)`, dan `ON DELETE CASCADE`."
+
+#. drill: hint
+msgid "For the rating: `INT NOT NULL CHECK (rating BETWEEN 1 AND 5)`."
+msgstr "Buat rating-nya: `INT NOT NULL CHECK (rating BETWEEN 1 AND 5)`."
+
+#. drill: after it is solved
+msgid "`UNIQUE` also gave you the index on `order_id`, so this foreign key needs no extra one."
+msgstr "`UNIQUE` sekalian ngasih kamu index di `order_id`, jadi foreign key ini nggak butuh index tambahan."
+
+#. drill: what the hidden dataset adds
+msgid "It tries the same inserts with more orders."
+msgstr "Di situ insert yang sama dicoba lagi, dengan lebih banyak pesanan."
+
+#. drill: task
+msgid "Customers can save products for later. Create the table `favorites` with `customer_id`, `product_id` and `created_at`, which the database fills in by itself. Both ids are required and must exist, a customer can save a product only **once**, and the rows disappear with the customer. Both “what did Nadia save?” and “who saved product 1?” should find an **index**."
+msgstr "Pelanggan bisa nyimpen produk buat nanti. Bikin tabel `favorites` dengan `customer_id`, `product_id`, dan `created_at`, yang diisi database-nya sendiri. Dua id itu wajib diisi dan harus benar-benar ada, produk yang sama cuma bisa disimpan **sekali** per pelanggan, dan barisnya hilang bareng pelanggannya. Pertanyaan \"Nadia nyimpen apa aja?\" dan \"siapa yang nyimpen produk 1?\" dua-duanya harus bisa pakai **index**."
+
+#. drill: hint
+msgid "A pair that may exist only once makes a good primary key: `PRIMARY KEY (customer_id, product_id)`."
+msgstr "Pasangan yang cuma boleh ada sekali itu cocok jadi primary key: `PRIMARY KEY (customer_id, product_id)`."
+
+#. drill: hint
+msgid "That key is also an index, but it is sorted by `customer_id` first. It doesn’t help you to find a product."
+msgstr "Key itu juga index, tapi diurutin menurut `customer_id` dulu. Buat nyari produk, itu nggak ngebantu."
+
+#. drill: hint
+msgid "Add `CREATE INDEX ON favorites (product_id);` after the table."
+msgstr "Tambahin `CREATE INDEX ON favorites (product_id);` setelah tabelnya."
+
+#. drill: after it is solved
+msgid "Two foreign keys and a primary key over both of them: every many-to-many table looks like this. `order_items` is built the same way, with `qty` and `unit_idr` on top. A primary key also means `NOT NULL`. If you chose `UNIQUE` instead, you need `NOT NULL` as well, because a `UNIQUE` rule lets rows with a `NULL` in again and again."
+msgstr "Dua foreign key, dan satu primary key yang isinya dua-duanya: semua tabel many-to-many bentuknya kayak gini. `order_items` juga dibuat dengan cara yang sama, ditambah `qty` dan `unit_idr`. Primary key juga berarti `NOT NULL`. Kalau kamu milih `UNIQUE`, kamu butuh `NOT NULL` juga, soalnya aturan `UNIQUE` ngebolehin baris yang ada `NULL` di dalamnya masuk berkali-kali."
+
+#. drill: what the hidden dataset adds
+msgid "It tries the same inserts with one more product."
+msgstr "Di situ insert yang sama dicoba lagi, dengan satu produk tambahan."
+
+#. link to the documentation
+msgid "Constraints"
+msgstr "Constraint"
+
+#. link to the documentation
+msgid "Data types"
+msgstr "Tipe data"
+
+#. link to the documentation
+msgid "Don’t Do This (Postgres wiki)"
+msgstr "Jangan lakuin ini (wiki Postgres)"
+
+#. link to the documentation
+msgid "UUID functions"
+msgstr "Fungsi UUID"
+
+#. episode: goal
+msgid "Store every fact once"
+msgstr "Simpan tiap fakta sekali aja"
+
+#. episode: goal
+msgid "Pick the right column types"
+msgstr "Pilih tipe kolom yang tepat"
+
+#. episode: goal
+msgid "Reject bad rows with constraints"
+msgstr "Tolak baris yang salah pakai constraint"

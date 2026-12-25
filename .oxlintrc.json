@@ -1,0 +1,358 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y", "import"],
+  "jsPlugins": ["@stylistic/eslint-plugin", "eslint-plugin-better-tailwindcss"],
+  "settings": {
+    "better-tailwindcss": {
+      // Point at Tailwind's default theme rather than ours, so custom tokens like `mt-drawer` aren't suggested wherever a
+      // numeric value happens to match.
+      "entryPoint": "node_modules/tailwindcss/index.css",
+      "rootFontSize": 16,
+      // Also scan classes in constants and object values, not only `className` and `cn()`.
+      "selectors": {
+        "extends": [{ "kind": "variable", "name": ".*", "match": [{ "type": "strings" }, { "type": "objectValues" }] }]
+      }
+    }
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  // Other tool outputs are listed in .gitignore, which the linter also reads.
+  "ignorePatterns": ["src/routeTree.gen.ts"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/no-danger": "error",
+    "no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_", "destructuredArrayIgnorePattern": "^_" }
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+    "typescript/consistent-type-definitions": ["error", "type"],
+    // Require blank lines between statement blocks while allowing consecutive single-line statements.
+    "@stylistic/padding-line-between-statements": [
+      "error",
+      { "blankLine": "always", "prev": "if", "next": "*" },
+      { "blankLine": "any", "prev": "if", "next": "if" },
+      { "blankLine": "always", "prev": "*", "next": "return" },
+      {
+        "blankLine": "always",
+        "prev": "*",
+        "next": [
+          "multiline-expression",
+          "multiline-const",
+          "multiline-let",
+          "multiline-block-like",
+          "multiline-export",
+          "function",
+          "class",
+          "multiline-type"
+        ]
+      },
+      {
+        "blankLine": "always",
+        "prev": [
+          "multiline-expression",
+          "multiline-const",
+          "multiline-let",
+          "multiline-block-like",
+          "multiline-export",
+          "function",
+          "class",
+          "multiline-type"
+        ],
+        "next": "*"
+      }
+    ],
+    // Stylesheets are imported purely for side effects.
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
+    // Paraglide invokes `markup` callbacks directly as functions; they look like components, but React never sees them as
+    // components.
+    "react/no-unstable-nested-components": ["error", { "propNamePattern": "markup" }],
+    // Some effects read page state rather than a reactive value and list dependencies only to trigger on page changes.
+    "react/exhaustive-effect-dependencies": "off",
+    // Allow co-locating small single-use helpers inside the function that calls them.
+    "unicorn/consistent-function-scoping": "off",
+    // `engine/client.ts` detaches worker handlers on shutdown; `onmessage` and `onerror` make cleanup a single line.
+    "unicorn/prefer-add-event-listener": "off",
+    // Target origin applies to cross-window messaging; we only post messages to a worker, which has no origin.
+    "unicorn/require-post-message-target-origin": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/**", "engine/**"],
+      "rules": { "typescript/no-non-null-assertion": "error" }
+    },
+    {
+      // Disable `collapse` so `w-4 h-4` isn't forced into `size-4`.
+      "files": ["src/**"],
+      "rules": { "better-tailwindcss/enforce-canonical-classes": ["error", { "collapse": false }] }
+    },
+    {
+      // Allow comments attached directly to the preceding line without blank-line padding.
+      "files": ["content/episodes/*/snippets.ts"],
+      "rules": { "@stylistic/padding-line-between-statements": "off" }
+    },
+    {
+      // Omit `.ts`/`.tsx`/`.js` extensions for Vite and Playwright resolution; keep extensions for stylesheets and data.
+      "files": ["src/**", "e2e/**"],
+      "rules": {
+        "import/extensions": [
+          "error",
+          { "checkTypeImports": true, "pattern": { "ts": "never", "tsx": "never", "js": "never" } }
+        ]
+      }
+    },
+    {
+      // Node executes these files directly and requires full file extensions.
+      "files": ["content/**", "database/**", "engine/**", "scripts/**"],
+      "rules": { "import/extensions": ["error", "ignorePackages", { "checkTypeImports": true }] }
+    },
+    // Layer import boundaries (bottom-up); see "Where things are" in CONTRIBUTING.md.
+    // Only the last matching `no-restricted-imports` block applies per file, so some patterns are repeated.
+    {
+      "files": ["engine/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/|^([#@]|(\\.\\./)+)(content|database|generated|scripts|src)(/|$)",
+                "message": "The engine knows nothing about the rest of the project. Let the caller pass in what it needs, as src/lib/postgres.ts and scripts/postgres.ts do."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["content/**", "database/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/|^([#@]|(\\.\\./)+)(generated|scripts|src)(/|$)|^react|^@base-ui/",
+                "message": "Content is plain data. Describe here what a page needs, let scripts/compile/ write it to generated/, and draw it in src/features."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^@/|^(\\.\\./)+src(/|$)",
+                "message": "Scripts write generated/ and never read the app. Move what both need to engine/ or content/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/lib/**", "src/stores/**", "src/i18n/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                // Source directories sit at least two levels up; `../content` resolves to `src/lib/content.ts`.
+                "regex": "^([#@]|(\\.\\./){2,})(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^(@/|(\\.\\./)+)(components|features|layouts|routes|routeTree|router|server)([/.]|$)",
+                "message": "There are no components here, and these files don't know who uses them. Put a component into src/components, and let the caller pass in what this file needs."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/ui/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([#@]|(\\.\\./)+)(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^(@/components/|(\\.\\./)+(components/)?)sql(/|$)",
+                "message": "A component in ui would fit into any app. When it needs one from sql, it belongs in src/components/sql itself."
+              },
+              {
+                "regex": "^(@/|(\\.\\./)+)(features|layouts|routes|routeTree|router|server)([/.]|$)",
+                "message": "A shared component doesn't know who uses it. Let the caller pass in what it needs, as a prop or as children."
+              },
+              {
+                "regex": "^(@/|(\\.\\./)+)(i18n|stores)(/|$)|^[@#](generated|engine)(/|$)|^(@/|(\\.\\./)+)lib/(content|focus|postgres|progress|release|sound|use-fit|use-is-target|use-job)(/|$)",
+                "message": "UI primitives stay app-agnostic: no stores, i18n, generated data, or app side effects. Move domain-aware components to src/components/sql, or accept callbacks and labels as props."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/sql/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([#@]|(\\.\\./)+)(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^(@/|(\\.\\./)+)(features|layouts|routes|routeTree|router|server)([/.]|$)",
+                "message": "A shared component doesn't know who uses it. Let the caller pass in what it needs, as a prop or as children."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([#@]|(\\.\\./)+)(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^zustand|/stores/",
+                "importNamePattern": "^create|^persist|^devtools|Store$",
+                "message": "Only src/stores makes stores. Import a hook for the one value you need, such as `useVolume` from @/stores/settings."
+              },
+              {
+                "regex": "^[#@]engine/",
+                "allowTypeImports": true,
+                "message": "Features talk to Postgres through src/lib/postgres.ts. From the engine, they only import types."
+              },
+              {
+                "regex": "^@/features(/|$)",
+                "message": "Features never import each other. Move what both need to src/components, src/stores or src/lib, or let the page put them together."
+              },
+              {
+                "regex": "^\\.\\.(/\\.\\.|/?$)",
+                "message": "This leads out of the feature. Write what is outside with @/, such as @/lib/cn. Another feature is never allowed."
+              },
+              {
+                "regex": "^@/(layouts|routes|routeTree|router|server)([/.]|$)",
+                "message": "A feature doesn't know the pages and layouts that use it. Let them pass in what it needs, as a prop or as children."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // At a feature's top level, `../drill` reaches another feature; deeper inside, `../picture` is internal, and the
+      // block above can't tell the two apart.
+      "files": ["src/features/*/*"],
+      "rules": { "import/no-relative-parent-imports": "error" }
+    },
+    {
+      "files": ["src/layouts/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([#@]|(\\.\\./)+)(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^zustand|/stores/",
+                "importNamePattern": "^create|^persist|^devtools|Store$",
+                "message": "Only src/stores makes stores. Import a hook for the one value you need, such as `useVolume` from @/stores/settings."
+              },
+              {
+                "regex": "^([#@]|(\\.\\./)+)engine(/|$)",
+                "message": "Pages and layouts leave queries to the features. What they need from Postgres is in src/lib/postgres.ts."
+              },
+              {
+                "regex": "^\\.\\.?/(\\.\\./)*(components|features|i18n|layouts|lib|stores|styles)(/|$)",
+                "message": "Only files in the same folder start with `./`. Write everything else in src/ with @/, such as @/lib/cn."
+              },
+              {
+                "group": ["@/features/*/*", "@/features/*/*/**"],
+                "message": "Import the feature itself, such as @/features/drill. When something is missing there, export it from the index.ts of that feature."
+              },
+              {
+                "regex": "^(@/|(\\.\\./)+)(routes|routeTree|router|server)([/.]|$)",
+                "message": "A layout doesn't know the pages inside it. Let the page pass in what the layout needs, as a prop or as children."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/routes/**", "src/*.ts", "src/*.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^([#@]|(\\.\\./)+)(content|database|scripts)(/|$)",
+                "message": "The app never reads the sources. Import from @generated, and let scripts/compile/ write there what is missing."
+              },
+              {
+                "regex": "^zustand|/stores/",
+                "importNamePattern": "^create|^persist|^devtools|Store$",
+                "message": "Only src/stores makes stores. Import a hook for the one value you need, such as `useVolume` from @/stores/settings."
+              },
+              {
+                "regex": "^([#@]|(\\.\\./)+)engine(/|$)",
+                "message": "Pages and layouts leave queries to the features. What they need from Postgres is in src/lib/postgres.ts."
+              },
+              {
+                "regex": "^\\.\\.?/(\\.\\./)*(components|features|i18n|layouts|lib|stores|styles)(/|$)",
+                "message": "Only files in the same folder start with `./`. Write everything else in src/ with @/, such as @/lib/cn."
+              },
+              {
+                // Allow lazy-loading walkthrough code on demand; importing the feature index would bundle it eagerly.
+                "group": ["@/features/*/*", "@/features/*/*/**", "!@/features/walkthrough/on-demand"],
+                "message": "Import the feature itself, such as @/features/drill. When something is missing there, export it from the index.ts of that feature."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      // Tests integrate across layers and may import from anywhere.
+      "files": ["engine/**/*.test.ts", "src/**/*.test.ts", "content/**/__tests__/**"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      // Allow non-null assertions in tests so missing values fail directly at the assertion line.
+      "files": ["**/__tests__/**"],
+      "rules": { "typescript/no-non-null-assertion": "off" }
+    }
+  ]
+}

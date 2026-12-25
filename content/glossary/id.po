@@ -1,0 +1,192 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. glossary: Table
+msgid "A named list of rows that all have the same columns, close to a typed `Order[]` that lives on disk."
+msgstr "Daftar baris yang punya nama, dengan kolom yang sama di tiap barisnya. Mirip `Order[]` bertipe, tapi disimpan di disk."
+
+#. glossary: Primary key
+msgid "The column, or columns, that identify one row. Always unique, never `NULL`."
+msgstr "Satu kolom atau lebih yang jadi tanda pengenal satu baris. Selalu unik, nggak pernah `NULL`."
+
+#. glossary: Foreign key
+msgid "A column that points to a row in another table. Postgres refuses a value that points to nothing."
+msgstr "Kolom yang nunjuk ke satu baris di tabel lain. Postgres nolak nilai yang nggak nunjuk ke mana-mana."
+
+#. glossary: NULL
+msgid "A missing or unknown value. Comparing anything with it gives *unknown*, not true or false."
+msgstr "Nilai yang nggak ada atau nggak diketahui. Dibandingin dengan apa pun, hasilnya *unknown*, bukan true atau false."
+
+#. glossary: Aggregate
+msgid "A function that turns many rows into one value: `count`, `sum`, `avg`, `min`, `max`, `jsonb_agg`."
+msgstr "Fungsi yang ngubah banyak baris jadi satu nilai: `count`, `sum`, `avg`, `min`, `max`, `jsonb_agg`."
+
+#. glossary: Query
+msgid "A question to the database, written in SQL."
+msgstr "Pertanyaan ke database, ditulis dalam SQL."
+
+#. glossary: Clause
+msgid "One part of a query, named after the word it starts with, such as `WHERE` or `ORDER BY`."
+msgstr "Satu bagian dari query. Namanya diambil dari kata pertamanya, misalnya `WHERE` atau `ORDER BY`."
+
+#. glossary: Alias
+msgid "A temporary name for a column or table inside one query, written with `AS`."
+msgstr "Nama sementara buat kolom atau tabel di dalam satu query, ditulis pakai `AS`."
+
+#. glossary: Bind parameter
+msgid "A placeholder such as `$1`. The value travels separately from the SQL, so it can never become code."
+msgstr "Placeholder kayak `$1`. Nilainya dikirim terpisah dari SQL, jadi nggak pernah bisa berubah jadi kode."
+
+#. glossary: SQL injection
+msgid "An attack where user input is glued into a query and runs as SQL."
+msgstr "Serangan lewat input user yang ditempel ke query, terus ikut jalan sebagai SQL."
+
+#. glossary: Join
+msgid "Puts matching rows of two tables side by side. *Inner* keeps matches only, *left* keeps every row of the left table."
+msgstr "Naruh baris yang cocok dari dua tabel berdampingan. *Inner* cuma ngambil yang cocok, *left* tetap ngambil semua baris dari tabel kiri."
+
+#. glossary: Cardinality
+msgid "How many rows on one side match a row on the other: one-to-one, one-to-many or many-to-many."
+msgstr "Berapa baris di satu sisi yang cocok dengan satu baris di sisi lain: one-to-one, one-to-many, atau many-to-many."
+
+#. glossary: Fan-out
+msgid "When a join repeats a row once per match, so that totals become too large."
+msgstr "Waktu join ngulang satu baris buat tiap pasangannya, sampai totalnya jadi terlalu besar."
+
+#. glossary: Lateral
+msgid "A subquery that runs once per row on its left and may use that row, like a `flatMap` callback."
+msgstr "Subquery yang jalan sekali buat tiap baris di sebelah kirinya dan boleh pakai baris itu, kayak callback `flatMap`."
+
+#. glossary: Normalization
+msgid "Designing tables so that every fact is stored in exactly one place."
+msgstr "Ngerancang tabel supaya tiap fakta disimpan di satu tempat aja."
+
+#. glossary: Constraint
+msgid "A rule that Postgres checks on every write: `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY`."
+msgstr "Aturan yang dicek Postgres tiap kali ada data yang ditulis: `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY`."
+
+#. glossary: Window function
+msgid "Computes over a group of rows but keeps every row. Written with `OVER (…)`."
+msgstr "Ngitung dari satu grup baris, tapi semua barisnya tetap ada. Ditulis pakai `OVER (…)`."
+
+#. glossary: CTE
+msgid "Common table expression: a named step of a query, written with `WITH name AS (…)`."
+msgstr "Common table expression: satu langkah query yang dikasih nama, ditulis pakai `WITH name AS (…)`."
+
+#. glossary: Transaction
+msgid "A group of statements between `BEGIN` and `COMMIT` that all take effect, or none."
+msgstr "Beberapa perintah di antara `BEGIN` dan `COMMIT` yang berlaku semuanya, atau nggak sama sekali."
+
+#. glossary: Upsert
+msgid "Insert a row, or update it if it already exists: `INSERT … ON CONFLICT … DO UPDATE`."
+msgstr "Masukin satu baris, atau ubah barisnya kalau udah ada: `INSERT … ON CONFLICT … DO UPDATE`."
+
+#. glossary: Idempotency
+msgid "Running the same operation twice leaves the same result as running it once."
+msgstr "Operasi yang sama dijalanin dua kali, hasil akhirnya sama kayak dijalanin sekali."
+
+#. glossary: Outbox
+msgid "A table of work that still has to be done, such as emails to send. You write to it in the same transaction as your data, so a crash can’t lose the work."
+msgstr "Tabel berisi pekerjaan yang belum selesai, misalnya email yang harus dikirim. Kamu nulis ke situ dalam transaction yang sama dengan datamu, jadi pekerjaannya nggak bakal hilang gara-gara crash."
+
+#. glossary: Row lock
+msgid "An `UPDATE` holds the row until its transaction ends. Other writers of that row wait. Readers do not."
+msgstr "`UPDATE` megang barisnya sampai transaction-nya selesai. Yang lain, kalau mau nulis ke baris itu, harus nunggu. Yang cuma baca nggak perlu."
+
+#. glossary: Deadlock
+msgid "Two transactions wait for each other. Postgres cancels one of them."
+msgstr "Dua transaction saling nunggu. Postgres ngebatalin salah satunya."
+
+#. glossary: Isolation level
+msgid "Decides which changes of other transactions a running transaction can see. The default is `READ COMMITTED`."
+msgstr "Nentuin perubahan mana dari transaction lain yang bisa dilihat transaction yang lagi jalan. Default-nya `READ COMMITTED`."
+
+#. glossary: JSONB
+msgid "JSON stored in a parsed, binary form. Postgres can search and index it."
+msgstr "JSON yang disimpan dalam bentuk biner yang udah di-parse. Postgres bisa nyari di dalamnya dan nge-index isinya."
+
+#. glossary: N+1
+msgid "One query for a list, then one more for every item. The network waiting adds up."
+msgstr "Satu query buat daftarnya, terus satu query lagi buat tiap item. Waktu tunggu di jaringannya jadi numpuk."
+
+#. glossary: Function
+msgid "Reusable code in SQL or PL/pgSQL that returns a value or rows. You call it inside a query. It belongs to the transaction of that query, so it can’t `COMMIT` or `ROLLBACK`."
+msgstr "Kode SQL atau PL/pgSQL yang bisa dipakai berulang kali dan ngasih satu nilai atau beberapa baris. Kamu manggilnya di dalam query. Fungsi ikut transaction dari query itu, jadi nggak bisa `COMMIT` atau `ROLLBACK`."
+
+#. glossary: Trigger
+msgid "A rule on a table that runs a function by itself before or after an `INSERT`, `UPDATE` or `DELETE`, whoever sends it."
+msgstr "Aturan di satu tabel yang otomatis jalanin fungsi sebelum atau setelah `INSERT`, `UPDATE`, atau `DELETE`, siapa pun yang ngirim."
+
+#. glossary: Stored procedure
+msgid "Code that is saved in the database and run with `CALL`. Unlike a function, it can `COMMIT` or `ROLLBACK` between two steps, which helps with work in batches."
+msgstr "Kode yang disimpan di database dan dijalanin pakai `CALL`. Beda dari fungsi, stored procedure bisa `COMMIT` atau `ROLLBACK` di antara dua langkah, dan itu berguna buat kerja per batch."
+
+#. glossary: Page
+msgid "The 8 KB block in which Postgres reads and writes tables and indexes."
+msgstr "Blok 8 KB, satuan yang dipakai Postgres buat baca dan nulis tabel atau index."
+
+#. glossary: Index
+msgid "A sorted or structured copy of some columns that finds rows without reading the whole table."
+msgstr "Salinan beberapa kolom yang diurutin atau disusun khusus, supaya barisnya ketemu tanpa harus baca seluruh tabel."
+
+#. glossary: B-tree
+msgid "The default index: a sorted tree, good for `=`, ranges and `ORDER BY`."
+msgstr "Index default: tree yang terurut, cocok buat `=`, rentang nilai, dan `ORDER BY`."
+
+#. glossary: GIN index
+msgid "An index of the parts inside a value: JSON keys, array items, words or three-letter groups."
+msgstr "Index dari bagian-bagian di dalam satu nilai: key JSON, isi array, kata, atau potongan tiga huruf."
+
+#. glossary: Partial index
+msgid "An index with a `WHERE` clause. It holds only the rows you search for, so it stays small."
+msgstr "Index yang punya klausa `WHERE`. Isinya cuma baris yang kamu cari, jadi ukurannya tetap kecil."
+
+#. glossary: Keyset pagination
+msgid "Asking for the rows *after* the last one shown, instead of counting rows to skip."
+msgstr "Minta baris *setelah* baris terakhir yang ditampilin, bukan ngitung berapa baris yang harus dilewatin."
+
+#. glossary: Planner
+msgid "The part of Postgres that chooses how to run a query, based on statistics about your data."
+msgstr "Bagian dari Postgres yang milih cara jalanin query, berdasarkan statistik soal datamu."
+
+#. glossary: Sequential scan
+msgid "Reading a whole table from start to end. Fine for small tables or when you need most rows."
+msgstr "Baca seluruh tabel dari awal sampai akhir. Nggak masalah buat tabel kecil, atau kalau kamu butuh sebagian besar barisnya."
+
+#. glossary: MVCC
+msgid "Multi-version concurrency control: a change writes a new row version, so readers never wait for writers."
+msgstr "Multi-version concurrency control: tiap perubahan nulis versi baris yang baru, jadi yang baca nggak pernah nunggu yang nulis."
+
+#. glossary: Dead tuple
+msgid "An old version of a row that nobody can see any more. `VACUUM` makes its space reusable."
+msgstr "Versi lama dari satu baris yang udah nggak bisa dilihat siapa pun. `VACUUM` bikin tempatnya bisa dipakai lagi."
+
+#. glossary: Vacuum
+msgid "Cleans up dead row versions. Autovacuum does it in the background. Leave it on."
+msgstr "Bersihin versi baris yang udah mati. Autovacuum ngerjain ini di background. Biarin tetap nyala."
+
+#. glossary: Migration
+msgid "A versioned script that changes the schema, run in the same order everywhere."
+msgstr "Script dengan nomor versi yang ngubah schema, dijalanin dengan urutan yang sama di semua tempat."
+
+#. glossary: Role
+msgid "A user or a group in Postgres. Rights are granted to roles."
+msgstr "User atau grup di Postgres. Hak akses dikasihnya ke role."
+
+#. glossary: Row-level security
+msgid "Policies on a table that decide which rows a role can see or change."
+msgstr "Policy di tabel yang nentuin tiap role boleh lihat atau ngubah baris yang mana."
+
+#. glossary: Connection pooler
+msgid "A program between app and database that lets many clients share few connections."
+msgstr "Program di antara aplikasi dan database yang bikin banyak client bisa berbagi sedikit koneksi."
+
+#. glossary: WAL
+msgid "Write-ahead log: every change is written here first. It makes crash recovery, replicas and point-in-time restore possible."
+msgstr "Write-ahead log: semua perubahan ditulis ke sini dulu. Ini yang bikin crash recovery, replica, dan point-in-time restore bisa jalan."
+
+#. glossary: Embedding
+msgid "A list of numbers that represents the meaning of a text, so that similar texts lie close together."
+msgstr "Daftar angka yang mewakili makna satu teks, jadi teks yang maknanya mirip letaknya berdekatan."

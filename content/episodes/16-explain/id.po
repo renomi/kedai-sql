@@ -1,0 +1,472 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "The 2 AM alarm: EXPLAIN and MVCC"
+msgstr "Alarm jam 2 pagi: EXPLAIN dan MVCC"
+
+#. episode: the question it answers
+msgid "The shop is suddenly slow. Where do I look?"
+msgstr "Toko tiba-tiba lambat. Mulai ngecek dari mana dulu?"
+
+#. drill: title
+msgid "Write the 2:31 AM fix"
+msgstr "Tulis perbaikan jam 02.31"
+
+#. message: channel and time
+msgid "Text message · 2:14 AM"
+msgstr "SMS · 02.14"
+
+#. message from pager
+msgid "**The shop is very slow.** The database has been at 98% CPU for 5 minutes. Busiest query: `SELECT … FROM orders WHERE roastery_id = $1 AND status = 'pending' ORDER BY created_at LIMIT 50`"
+msgstr "**Tokonya lambat banget.** CPU database-nya udah 5 menit di 98%. Query paling sibuk: `SELECT … FROM orders WHERE roastery_id = $1 AND status = 'pending' ORDER BY created_at LIMIT 50`"
+
+#. message: channel and time
+msgid "Text message · 2:16 AM"
+msgstr "SMS · 02.16"
+
+#. message from bima
+msgid "It woke me up too. Don't restart anything yet. Ask Postgres for the plan with `EXPLAIN ANALYZE`, so we can look before we guess."
+msgstr "Aku juga kebangun. Jangan restart apa-apa dulu. Minta plan-nya ke Postgres pakai `EXPLAIN ANALYZE`, supaya kita lihat dulu sebelum nebak."
+
+#. section title
+msgid "Find the query first"
+msgstr "Temuin dulu query-nya"
+
+#. text
+msgid "`pg_stat_statements` keeps a total for every query shape: how often it ran and how long that took altogether. Sort by **total** time instead of by the slowest single run, because a 150 ms query that runs 40 times a second hurts far more than a 10-second report at night."
+msgstr "`pg_stat_statements` nyatet total buat tiap bentuk query: berapa kali jalan, dan berapa lama semuanya kalau digabung. Urutin menurut waktu **total**, bukan menurut satu kali jalan yang paling lambat, soalnya query 150 ms yang jalan 40 kali per detik jauh lebih berat daripada laporan 10 detik di malam hari."
+
+#. code: title
+msgid "The five queries that cost the most"
+msgstr "Lima query yang paling makan waktu"
+
+#. code: text
+msgid "It is an extension. Add it to `shared_preload_libraries` before you need it. Most hosted databases have it switched on."
+msgstr "Ini extension. Tambahin ke `shared_preload_libraries` sebelum kamu butuh. Di kebanyakan hosted database, ini udah nyala."
+
+#. section title
+msgid "Read the plan"
+msgstr "Baca plan-nya"
+
+#. text
+msgid "Before you leave, a navigation app picks a route and says \"35 minutes\". How long it really takes, you know when you arrive."
+msgstr "Sebelum kamu berangkat, aplikasi navigasi milih rute dan bilang \"35 menit\". Lama sebenarnya baru kamu tahu begitu sampai."
+
+#. text
+msgid "The [[planner]] picks its route, too, from what it knows about your data. `EXPLAIN` prints that plan with its estimates, before the trip. `EXPLAIN ANALYZE` also **runs** the query and prints what really happened. Start at the most indented line, where the rows come from, and read outwards."
+msgstr "[[planner|Planner]] juga milih rute, dari apa yang dia tahu soal datamu. `EXPLAIN` nampilin plan itu lengkap dengan perkiraannya, sebelum berangkat. `EXPLAIN ANALYZE` sekalian **jalanin** query-nya dan nampilin apa yang benar-benar terjadi. Mulai dari baris plan yang paling menjorok ke dalam, tempat datanya berasal, terus baca ke arah luar."
+
+#. text
+msgid "These plans were recorded on 10 million orders. In your terminal, a step and all its numbers stand on one long line. Here the two brackets have lines of their own, the estimate above and the measurement below it. The numbers in the circles match the notes under each plan."
+msgstr "Semua plan ini direkam dengan 10 juta pesanan. Di terminalmu, satu langkah dan semua angkanya ada di satu baris panjang. Di sini, dua tanda kurungnya dapat baris sendiri-sendiri: perkiraan di atas, hasil ukurnya di bawah. Angka di dalam lingkaran cocok dengan catatan di bawah tiap plan."
+
+#. plan: title
+msgid "The query that woke you up"
+msgstr "Query yang ngebangunin kamu"
+
+#. plan: note on a line
+msgid "Start here. Three processes together read the whole table, because no index fits this query."
+msgstr "Mulai dari sini. Tiga proses bareng-bareng baca seluruh tabel, soalnya nggak ada index yang cocok buat query ini."
+
+#. plan: note on a line
+msgid "This is the problem. Each process read 3.3 million rows and threw them away to keep about 4,250. A large number here nearly always means a missing index."
+msgstr "Ini masalahnya. Tiap proses baca 3,3 juta baris, terus ngebuangnya demi nyisain sekitar 4.250. Kalau angka di sini besar, hampir pasti ada index yang kurang."
+
+#. plan: note on a line
+msgid "The rows that are left get sorted, only to find the first 50. With an index in the right order, Postgres could skip this step."
+msgstr "Baris yang tersisa diurutin, cuma buat nemuin 50 yang pertama. Dengan index yang urutannya pas, Postgres bisa ngelewatin langkah ini."
+
+#. plan: note on a line
+msgid "For 50 rows, Postgres touches 107,101 pages of 8 KB, which is 837 MB of memory traffic. And that happens for every dashboard that is open."
+msgstr "Demi 50 baris, Postgres nyentuh 107.101 page berukuran 8 KB, alias 837 MB traffic memori. Dan itu terjadi buat tiap dashboard yang lagi dibuka."
+
+#. plan: note on a line
+msgid "151 ms doesn't sound like much. But at 40 calls per second it adds up to six seconds of work every second, and each call uses three processes."
+msgstr "151 ms kedengarannya nggak seberapa. Tapi kalau jalan 40 kali per detik, totalnya jadi enam detik kerja tiap detik, dan tiap kali jalan pakai tiga proses."
+
+#. text
+msgid "The dashboard only ever asks for pending orders, and only 0.5% of all orders are pending. A [[partial index]] holds just those, already sorted by time within each roastery."
+msgstr "Yang diminta dashboard itu selalu cuma pesanan pending, dan yang pending cuma 0,5% dari semua pesanan. [[partial index|Partial index]] isinya cuma pesanan itu, dan di dalam tiap roastery udah urut menurut waktu."
+
+#. code: title
+msgid "The fix, at 2:31 AM"
+msgstr "Perbaikannya, jam 02.31"
+
+#. plan: title
+msgid "The same query, one minute later"
+msgstr "Query yang sama, semenit kemudian"
+
+#. plan: note on a line
+msgid "The sort and the filter line are gone. The index is already in the right order, so Postgres reads 50 entries and stops."
+msgstr "Langkah ngurutin dan baris filternya udah nggak ada. Index-nya memang udah urut kayak yang diminta, jadi Postgres baca 50 entri, terus berhenti."
+
+#. plan: note on a line
+msgid "50 pages instead of 107,101."
+msgstr "50 page, bukan 107.101."
+
+#. plan: note on a line
+msgid "From 151 ms to 0.016 ms, with an index of 1.5 MB. Go back to sleep."
+msgstr "Dari 151 ms jadi 0.016 ms, dengan index sebesar 1.5 MB. Sana, tidur lagi."
+
+#. idea: title
+msgid "Compare the estimate with the real count"
+msgstr "Bandingin perkiraan dengan jumlah aslinya"
+
+#. idea
+msgid "Each step has two row counts, the estimate in the first bracket and the real count in the second. If they differ by ten times or more, the planner chose its strategy for a very different table from the one you have. Fix the *estimate* before you add an index."
+msgstr "Tiap langkah punya dua jumlah baris: perkiraannya di kurung pertama, jumlah aslinya di kurung kedua. Kalau bedanya sepuluh kali lipat atau lebih, planner milih strategi buat tabel yang jauh beda dari tabel yang kamu punya. Beresin *perkiraannya* dulu sebelum kamu nambahin index."
+
+#. section title
+msgid "When the estimate is wrong"
+msgstr "Kalau perkiraannya meleset"
+
+#. text
+msgid "The planner estimates from statistics that Postgres collects about each table, and those can be out of date. Here, a script moved 400,000 orders to a new status, `on_hold`, and the statistics still say that status does not exist."
+msgstr "Planner bikin perkiraan dari statistik yang dikumpulin Postgres soal tiap tabel, dan statistik itu bisa basi. Di sini ada script yang mindahin 400.000 pesanan ke status baru, `on_hold`, sedangkan statistiknya masih bilang status itu nggak ada."
+
+#. plan: title
+msgid "Planned for 1 row, got 400,000"
+msgstr "Dikira 1 baris, ternyata 400.000"
+
+#. plan: note on a line
+msgid "Postgres expected `rows=1` and got `rows=400000`. A loop is the best plan for one row, but a bad one for 400,000."
+msgstr "Postgres ngira bakal dapat `rows=1`, ternyata dapat `rows=400000`. Loop itu plan terbaik buat satu baris, tapi buruk buat 400.000 baris."
+
+#. plan: note on a line
+msgid "The lookup ran once per order. The times and row counts on a line are *per loop*, so multiply them by `loops`."
+msgstr "Pencariannya jalan sekali per pesanan. Waktu dan jumlah baris yang tertulis di satu langkah itu *per loop*, jadi kaliin dengan `loops`."
+
+#. plan: note on a line
+msgid "578 ms. After `ANALYZE orders;` the planner expects 381,077 rows, switches to a *hash join*, and needs 247 ms. That join reads the customers once into a hash map and then looks up every order in it. You don't have to add an index or change any code for that."
+msgstr "578 ms. Setelah `ANALYZE orders;`, planner ngira bakal dapat 381.077 baris, pindah ke *hash join*, dan cuma butuh 247 ms. Join itu baca data pelanggan sekali ke dalam hash map, terus tiap pesanan tinggal dicocokin ke situ. Buat itu, kamu nggak perlu nambahin index atau ngubah kode."
+
+#. plan: text
+msgid "Autovacuum refreshes statistics by itself, but not in the second after a bulk change. End every large import or backfill with `ANALYZE table_name;`."
+msgstr "Autovacuum nge-refresh statistiknya sendiri, tapi nggak di detik pertama setelah perubahan massal. Tutup tiap import atau backfill besar dengan `ANALYZE table_name;`."
+
+#. section title
+msgid "EXPLAIN ANALYZE runs the statement"
+msgstr "EXPLAIN ANALYZE benar-benar jalanin perintahnya"
+
+#. text
+msgid "The real times have to come from somewhere, so `ANALYZE` executes whatever you put behind it. For a `SELECT` that is harmless."
+msgstr "Waktu aslinya nggak datang begitu aja, jadi `ANALYZE` jalanin apa pun yang kamu taruh di belakangnya. Buat `SELECT`, itu nggak masalah."
+
+#. comparison: title
+msgid "Measuring a DELETE"
+msgstr "Ngukur DELETE"
+
+#. comparison: label
+msgid "You just deleted them"
+msgstr "Datanya barusan kamu hapus"
+
+#. comparison: label
+msgid "Measure, then undo"
+msgstr "Ukur, terus batalin"
+
+#. comparison: why
+msgid "Plain `EXPLAIN` only plans. `ANALYZE` executes, also for `DELETE` and `UPDATE`. A rollback undoes the changes, but while the statement runs, it still holds its locks."
+msgstr "`EXPLAIN` biasa cuma bikin plan. `ANALYZE` jalanin perintahnya, termasuk `DELETE` dan `UPDATE`. Rollback ngebatalin perubahannya, tapi selama perintahnya jalan, lock-nya tetap dipegang."
+
+#. section title
+msgid "What an UPDATE really does"
+msgstr "Yang sebenarnya dilakuin UPDATE"
+
+#. text
+msgid "In a paper cash book, you don't erase a mistake. You cross out the line and write a new one below it. Everybody can still read the old line, and the book fills up faster."
+msgstr "Di buku kas kertas, catatan yang salah nggak dihapus. Barisnya kamu coret, terus yang baru kamu tulis di bawahnya. Semua orang masih bisa baca baris yang lama, dan bukunya jadi lebih cepat penuh."
+
+#. text
+msgid "An `UPDATE` works like that. Postgres never overwrites a row. It writes a **new version** and marks the old one as dead, so that readers who started earlier can still see it. That is [[MVCC]], and it is the reason why readers never have to wait."
+msgstr "`UPDATE` kerjanya kayak gitu. Postgres nggak pernah nimpa baris: **versi baru** ditulis dan yang lama ditandain mati, jadi siapa pun yang mulai baca lebih dulu masih bisa lihat versi lamanya. Itu namanya [[MVCC]], makanya yang baca nggak pernah harus nunggu."
+
+#. text
+msgid "You can see this happen. `ctid` is the physical place of a row: page number and position."
+msgstr "Kamu bisa lihat sendiri ini terjadi. `ctid` itu tempat fisik satu baris: nomor page dan posisinya."
+
+#. example: title
+msgid "Watch a row move"
+msgstr "Lihat baris pindah tempat"
+
+#. example: tab
+msgid "UPDATE moves it"
+msgstr "UPDATE mindahin baris"
+
+#. example: note under the result
+msgid "Same `id`, new place. The old version is still in the file, as a [[dead tuple]]."
+msgstr "`id` masih sama, tempatnya baru. Versi lamanya masih ada di file, sebagai [[dead tuple]]."
+
+#. example: tab
+msgid "DELETE frees nothing"
+msgstr "DELETE nggak bikin lega"
+
+#. example: question before the result
+msgid "98% of the rows are deleted. How much smaller is the table?"
+msgstr "98% barisnya dihapus. Tabelnya mengecil seberapa banyak?"
+
+#. example: note under the result
+msgid "It isn't. The table has as many pages as before, because the rows are only marked as dead."
+msgstr "Nggak mengecil. Jumlah page-nya sama kayak sebelumnya, soalnya baris-barisnya cuma ditandain mati."
+
+#. example: tab
+msgid "VACUUM reuses it"
+msgstr "VACUUM daur ulang"
+
+#. example: note under the result
+msgid "`VACUUM` keeps the file size, but marks the space as free, and the 4,000 new rows fit into it. To give space back to the disk, Postgres 19 has `REPACK (CONCURRENTLY)`. `VACUUM FULL` does it too, but locks the table."
+msgstr "`VACUUM` nggak ngubah ukuran file-nya, tapi nandain ruangnya sebagai kosong, dan 4.000 baris yang baru muat di situ. Buat ngembaliin ruang ke disk, Postgres 19 punya `REPACK (CONCURRENTLY)`. `VACUUM FULL` juga bisa, tapi nge-lock tabelnya."
+
+#. plan: title
+msgid "A covering index before VACUUM"
+msgstr "Covering index sebelum VACUUM"
+
+#. plan: note on a line
+msgid "The index contains every column the query needs, so the table should not be opened at all."
+msgstr "Index-nya punya semua kolom yang dibutuhin query ini, jadi seharusnya tabelnya nggak perlu dibuka sama sekali."
+
+#. plan: note on a line
+msgid "It was opened anyway, 30,470 times. After many updates, the index can't know which versions are visible, so Postgres checks the table. `VACUUM` records which pages are clean, and this number returns to 0."
+msgstr "Ternyata tetap dibuka, 30.470 kali. Setelah banyak update, index nggak bisa tahu versi mana yang boleh dilihat, jadi Postgres ngecek ke tabelnya. `VACUUM` nyatet page mana yang udah bersih, dan angka ini balik lagi ke 0."
+
+#. plan: note on a line
+msgid "The same query read 292 pages on a freshly vacuumed table."
+msgstr "Di tabel yang baru aja di-vacuum, query yang sama baca 292 page."
+
+#. plan: text
+msgid "Autovacuum does this in the background. **Never switch it off.** What stops it from working is a transaction that stays open for hours: old versions cannot be removed while somebody might still need them."
+msgstr "Autovacuum ngerjain ini di background. **Jangan pernah dimatiin.** Yang bikin autovacuum nggak bisa kerja itu transaction yang terbuka berjam-jam: versi lama nggak bisa dibuang selama mungkin masih ada yang butuh."
+
+#. snippet: title
+msgid "Find slow queries before they wake you up"
+msgstr "Temuin query lambat sebelum kamu dibangunin"
+
+#. snippet: text
+msgid "Name your queries and time them in one place. On the server, `log_min_duration_statement` and `auto_explain` do the same without any code."
+msgstr "Kasih nama ke query-mu dan ukur waktunya di satu tempat. Di server, `log_min_duration_statement` dan `auto_explain` nyatet hal yang sama tanpa kode apa pun."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Query A takes 8 seconds and runs once a night. Query B takes 90 ms and runs 30 times a second. Which one do you look at first?"
+msgstr "Query A butuh 8 detik dan jalan sekali tiap malam. Query B butuh 90 ms dan jalan 30 kali per detik. Mana yang kamu periksa duluan?"
+
+#. right answer
+msgid "B, because its time adds up to more"
+msgstr "B, karena total waktunya lebih besar"
+
+#. wrong answer
+msgid "A, because it is the slowest"
+msgstr "A, karena itu yang paling lambat"
+
+#. hint after a wrong answer
+msgid "Add it up for one hour. How many seconds of work does each of them cause?"
+msgstr "Totalin buat satu jam. Masing-masing bikin berapa detik kerja?"
+
+#. wrong answer
+msgid "Neither, both are fast enough"
+msgstr "Nggak ada, dua-duanya udah cukup cepat"
+
+#. hint after a wrong answer
+msgid "90 ms is fine for one visitor. What do 30 of them add up to in a second?"
+msgstr "90 ms itu nggak masalah buat satu pengunjung. Kalau ada 30, totalnya jadi berapa dalam satu detik?"
+
+#. why the answer is right
+msgid "B causes 2.7 seconds of work every second, all day long. A causes 8 seconds a night. This is why you sort by total time."
+msgstr "B bikin 2,7 detik kerja tiap detik, sepanjang hari. A bikin 8 detik tiap malam. Makanya kamu ngurutinnya menurut waktu total."
+
+#. question
+msgid "A query returns 12 rows, and its plan says `Rows Removed by Filter: 2400000`. What does that tell you?"
+msgstr "Ada query yang hasilnya 12 baris, dan di plan-nya tertulis `Rows Removed by Filter: 2400000`. Artinya apa?"
+
+#. wrong answer
+msgid "It deletes millions of rows"
+msgstr "Query itu ngehapus jutaan baris"
+
+#. hint after a wrong answer
+msgid "A `SELECT` deletes nothing. What did Postgres have to do with these rows before it could leave them out?"
+msgstr "`SELECT` nggak ngehapus apa-apa. Postgres harus ngapain dulu dengan baris-baris itu sebelum bisa nyingkirinnya dari hasil?"
+
+#. right answer
+msgid "It reads millions of rows to find 12"
+msgstr "Query itu baca jutaan baris buat nemuin 12"
+
+#. wrong answer
+msgid "The table is full of dead rows"
+msgstr "Tabelnya penuh baris mati"
+
+#. hint after a wrong answer
+msgid "Dead rows don’t get as far as the filter. Which part of your query is the filter?"
+msgstr "Baris mati nggak sampai ke filter. Bagian mana dari query-mu yang jadi filternya?"
+
+#. why the answer is right
+msgid "Postgres read every one of them, checked your `WHERE`, and dropped them. When so many rows are read for so few results, an index is usually missing."
+msgstr "Postgres baca semuanya satu per satu, ngecek syarat di `WHERE`, terus ngebuangnya. Kalau baris yang dibaca sebanyak itu buat hasil sesedikit itu, biasanya ada index yang kurang."
+
+#. question
+msgid "A line in a plan says `actual time=0.001..0.002 rows=1 loops=500000`. How long did this step take in total?"
+msgstr "Di satu plan, ada langkah dengan tulisan `actual time=0.001..0.002 rows=1 loops=500000`. Total waktu langkah ini berapa?"
+
+#. right answer
+msgid "About one second"
+msgstr "Sekitar satu detik"
+
+#. wrong answer
+msgid "You can’t tell from this line"
+msgstr "Nggak bisa ketahuan dari tulisan ini"
+
+#. hint after a wrong answer
+msgid "Everything you need is there. Which two numbers do you multiply?"
+msgstr "Semua yang kamu butuhin udah ada di situ. Dua angka mana yang harus kamu kaliin?"
+
+#. wrong answer
+msgid "0.002 ms"
+msgstr "0.002 ms"
+
+#. hint after a wrong answer
+msgid "The times on a line are for one loop. How many loops were there?"
+msgstr "Waktu yang tertulis di situ buat satu loop. Loop-nya ada berapa?"
+
+#. why the answer is right
+msgid "0.002 ms × 500,000 loops makes 1000 ms. A step that looks tiny can still be the most expensive one in the plan."
+msgstr "0.002 ms × 500.000 loop itu 1000 ms. Langkah yang kelihatannya sepele tetap bisa jadi yang paling mahal di seluruh plan."
+
+#. question
+msgid "You want to know how long a large `DELETE` will take, so you put `EXPLAIN ANALYZE` in front of it and run it in production. What happens?"
+msgstr "Kamu mau tahu berapa lama `DELETE` yang besar bakal jalan, jadi kamu taruh `EXPLAIN ANALYZE` di depannya dan jalanin di production. Jadinya gimana?"
+
+#. wrong answer
+msgid "You see the plan, and the data stays as it is"
+msgstr "Plan-nya kelihatan, dan datanya nggak berubah"
+
+#. hint after a wrong answer
+msgid "That is what `EXPLAIN` does without `ANALYZE`. Where would the real times come from?"
+msgstr "Itu yang dilakuin `EXPLAIN` tanpa `ANALYZE`. Kalau begitu, waktu yang asli datangnya dari mana?"
+
+#. right answer
+msgid "The rows are deleted"
+msgstr "Baris-barisnya terhapus"
+
+#. wrong answer
+msgid "Postgres refuses, because it isn’t a `SELECT`"
+msgstr "Postgres nolak, soalnya itu bukan `SELECT`"
+
+#. hint after a wrong answer
+msgid "It accepts an `UPDATE` or a `DELETE` just as well. What does `ANALYZE` do that `EXPLAIN` doesn’t?"
+msgstr "`UPDATE` atau `DELETE` juga diterima. Apa yang dilakuin `ANALYZE` tapi nggak dilakuin `EXPLAIN`?"
+
+#. why the answer is right
+msgid "`ANALYZE` gets its times by really running the statement. Put it between `BEGIN` and `ROLLBACK`, and remember that it still takes its locks while it runs."
+msgstr "`ANALYZE` dapat angka waktunya dengan benar-benar jalanin perintahnya. Taruh di antara `BEGIN` dan `ROLLBACK`, dan ingat, selama perintahnya jalan, lock-nya tetap diambil."
+
+#. question
+msgid "The disk is nearly full, so you delete 90% of the log table. The free space doesn’t change. Why?"
+msgstr "Disk-nya hampir penuh, jadi kamu ngehapus 90% isi tabel log. Ruang kosongnya nggak berubah. Kenapa?"
+
+#. wrong answer
+msgid "The `DELETE` hasn’t been committed yet"
+msgstr "`DELETE` itu belum di-commit"
+
+#. hint after a wrong answer
+msgid "Suppose you did commit it. What does Postgres leave in the file for readers who started earlier?"
+msgstr "Anggap aja udah kamu commit. Apa yang ditinggalin Postgres di file buat siapa pun yang mulai baca lebih dulu?"
+
+#. wrong answer
+msgid "The indexes still hold a copy of the rows"
+msgstr "Index-nya masih nyimpen salinan baris-barisnya"
+
+#. hint after a wrong answer
+msgid "Look at the table itself, which hasn’t become smaller either. What happened to the old rows in it?"
+msgstr "Lihat tabelnya sendiri, yang juga nggak mengecil. Baris-baris lama di dalamnya diapain?"
+
+#. right answer
+msgid "The rows are only marked as dead"
+msgstr "Baris-barisnya cuma ditandain mati"
+
+#. why the answer is right
+msgid "`VACUUM` later frees that space for new rows in the same table, but the file keeps its size. To give the space back to the disk, you need `REPACK` or `VACUUM FULL`."
+msgstr "Nantinya `VACUUM` ngosongin ruang itu buat baris baru di tabel yang sama, tapi ukuran file-nya tetap. Buat ngembaliin ruangnya ke disk, kamu butuh `REPACK` atau `VACUUM FULL`."
+
+#. question
+msgid "Autovacuum is on, but the number of dead rows keeps growing. What do you look for?"
+msgstr "Autovacuum nyala, tapi jumlah baris mati terus bertambah. Apa yang kamu cari?"
+
+#. wrong answer
+msgid "A query without an index"
+msgstr "Query tanpa index"
+
+#. hint after a wrong answer
+msgid "That makes reading slow. Who might still need the old versions of these rows?"
+msgstr "Itu bikin baca data jadi lambat. Siapa yang mungkin masih butuh versi lama dari baris-baris ini?"
+
+#. right answer
+msgid "A transaction that has been open for hours"
+msgstr "Transaction yang udah terbuka berjam-jam"
+
+#. wrong answer
+msgid "Statistics that are out of date"
+msgstr "Statistik yang udah basi"
+
+#. hint after a wrong answer
+msgid "Those lead to bad plans. What stops Postgres from throwing old versions away?"
+msgstr "Itu bikin plan-nya jelek. Apa yang nahan Postgres buat ngebuang versi lama?"
+
+#. why the answer is right
+msgid "As long as an old transaction might still look at a row version, `VACUUM` has to keep it. End that transaction, and the next run can clean up."
+msgstr "Selama masih ada transaction lama yang mungkin butuh satu versi baris, `VACUUM` harus nyimpen versi itu. Tutup transaction-nya, dan `VACUUM` berikutnya bisa bersih-bersih."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "The table has about 8,000 orders and no useful index. Create **one** index that lets this query run **without a sequential scan and without a sort**, and that contains **only pending orders**: `SELECT id FROM orders WHERE roastery_id = 3 AND status = 'pending' ORDER BY created_at LIMIT 50`."
+msgstr "Tabelnya berisi sekitar 8.000 pesanan dan nggak punya index yang berguna. Bikin **satu** index supaya query ini jalan **tanpa sequential scan dan tanpa ngurutin**, dan isinya **cuma pesanan pending**: `SELECT id FROM orders WHERE roastery_id = 3 AND status = 'pending' ORDER BY created_at LIMIT 50`."
+
+#. drill: hint
+msgid "Equality first, then the sort column: `(roastery_id, created_at)`."
+msgstr "Equality dulu, baru kolom buat ngurutin: `(roastery_id, created_at)`."
+
+#. drill: hint
+msgid "A partial index ends with its own `WHERE status = 'pending'`."
+msgstr "Partial index diakhiri dengan `WHERE status = 'pending'` miliknya sendiri."
+
+#. drill: after it is solved
+msgid "The grader checked the plan, so it doesn't matter how you wrote the index. With only 8,000 rows a scan and a sort can still be cheapest, so it switched those off to see what your index *can* do. You can leave `status` out of the column list, because every entry has the same status."
+msgstr "Yang dicek tadi plan-nya, jadi index-nya bebas kamu tulis dengan cara apa pun. Dengan cuma 8.000 baris, scan dan sort bisa jadi masih yang paling murah, jadi dua-duanya dimatiin waktu ngecek, supaya kelihatan index-mu *bisa* apa. `status` nggak perlu masuk ke daftar kolom, soalnya semua entrinya punya status yang sama."
+
+#. drill: what the hidden dataset adds
+msgid "It has fewer rows."
+msgstr "Di situ barisnya lebih sedikit."
+
+#. link to the documentation
+msgid "Using EXPLAIN"
+msgstr "Cara pakai EXPLAIN"
+
+#. link to the documentation
+msgid "pg_stat_statements"
+msgstr "pg_stat_statements"
+
+#. link to the documentation
+msgid "Routine vacuuming"
+msgstr "Vacuum rutin"
+
+#. link to the documentation
+msgid "Partial indexes"
+msgstr "Partial index"
+
+#. episode: goal
+msgid "Read a plan from the inside out"
+msgstr "Baca plan dari dalam ke luar"
+
+#. episode: goal
+msgid "Spot the three classic problems"
+msgstr "Kenalin tiga masalah klasik"
+
+#. episode: goal
+msgid "Understand dead rows and VACUUM"
+msgstr "Paham soal baris mati dan VACUUM"

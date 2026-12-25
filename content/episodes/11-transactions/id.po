@@ -1,0 +1,484 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. episode: title
+msgid "Transactions and UPSERT: surviving retries and crashes"
+msgstr "Transaction dan UPSERT: tahan retry, tahan crash"
+
+#. episode: the question it answers
+msgid "What happens when the same request arrives twice, or dies halfway?"
+msgstr "Jadinya gimana kalau request yang sama datang dua kali, atau mati di tengah jalan?"
+
+#. drill: title
+msgid "A delivery arrives"
+msgstr "Kiriman stok datang"
+
+#. drill: title
+msgid "One order, one receipt"
+msgstr "Satu pesanan, satu struk"
+
+#. message: channel and time
+msgid "#packing · Thursday, 11:40 AM"
+msgstr "#packing · Kamis, 11.40"
+
+#. message from tari
+msgid "Midtrans reported the same payment **three times** in a quarter of an hour, and our printer made three shipping labels for one order. And Putri writes that she has paid, but we have no order from her at all."
+msgstr "Midtrans ngelaporin pembayaran yang sama **tiga kali** dalam 15 menit, dan printer kita nyetak tiga label pengiriman buat satu pesanan. Terus Putri ngabarin dia udah bayar, padahal kita sama sekali nggak punya pesanan dari dia."
+
+#. text
+msgid "You text \"Can you pick up the kids at four?\" and hear nothing back. Maybe your message got lost, maybe the answer did, so you send it again."
+msgstr "Kamu kirim chat \"Bisa jemput anak-anak jam empat?\" dan nggak ada balasan. Mungkin chat-mu nggak sampai, mungkin balasannya yang nggak sampai, jadi kamu kirim lagi."
+
+#. text
+msgid "Midtrans, which handles Kedai's payments, has the same problem. It reports every payment to your server in a message called a webhook. If no answer comes back, Midtrans can't tell whether the message arrived, so it sends the same message again. Your handler can also crash between two writes. You can't prevent either, so your code has to cope with both."
+msgstr "Midtrans, yang ngurus pembayaran di Kedai, punya masalah yang sama. Tiap pembayaran dilaporin ke server-mu lewat pesan yang namanya webhook. Kalau nggak ada jawaban, Midtrans nggak bisa tahu pesannya sampai atau nggak, jadi pesan yang sama dikirim lagi. Handler-mu juga bisa crash di antara dua operasi tulis. Keduanya nggak bisa kamu cegah, jadi kodemu harus siap ngadepin dua-duanya."
+
+#. section title
+msgid "Make a retry harmless"
+msgstr "Bikin retry jadi aman"
+
+#. text
+msgid "An operation is [[idempotency|idempotent]] when running it twice leaves the same result as running it once. To get there, give each request a unique key and put a `UNIQUE` constraint on it. Postgres then refuses the second one."
+msgstr "Operasi disebut [[idempotency|idempotent]] kalau dijalanin dua kali hasil akhirnya sama kayak dijalanin sekali. Caranya, kasih tiap request key yang unik dan pasang constraint `UNIQUE` di situ. Setelah itu, Postgres nolak yang kedua."
+
+#. text
+msgid "Our checkout gives every payment its own code, such as `BEAN-99`. Midtrans sends that code back in the webhook as `order_id`, and we store it as `idempotency_key`."
+msgstr "Checkout kita ngasih kode sendiri ke tiap pembayaran, misalnya `BEAN-99`. Midtrans ngirim balik kode itu di webhook sebagai `order_id`, dan kita nyimpennya sebagai `idempotency_key`."
+
+#. example: title
+msgid "The same webhook, twice"
+msgstr "Webhook yang sama, dua kali"
+
+#. example: tab
+msgid "Plain INSERT"
+msgstr "INSERT biasa"
+
+#. example: note under the result
+msgid "The constraint prevented a second order. But now your handler throws and answers with a 500. Midtrans takes that as a failed message and sends it once more."
+msgstr "Constraint-nya udah nyegah pesanan kedua. Tapi sekarang handler-mu ngelempar error dan ngejawab dengan 500. Buat Midtrans itu artinya pesannya gagal, jadi dikirim sekali lagi."
+
+#. example: tab
+msgid "DO NOTHING"
+msgstr "DO NOTHING"
+
+#. example: note under the result
+msgid "There is no error, and you get no row back either, because nothing was inserted. When your code sees that empty result, it knows that the order exists already."
+msgstr "Nggak ada error, dan kamu juga nggak dapat baris apa pun, soalnya nggak ada yang di-insert. Begitu lihat hasil kosong itu, kodemu tahu pesanannya udah ada."
+
+#. example: tab
+msgid "DO UPDATE"
+msgstr "DO UPDATE"
+
+#. example: note under the result
+msgid "This inserts the row, or changes the one that is already there. It is called an [[upsert]]. Inside `DO UPDATE`, `EXCLUDED` is the row you tried to insert."
+msgstr "Ini nge-insert barisnya, atau ngubah baris yang udah ada. Namanya [[upsert]]. Di dalam `DO UPDATE`, `EXCLUDED` itu baris yang tadinya mau kamu insert."
+
+#. example: tab
+msgid "DO SELECT (19)"
+msgstr "DO SELECT (19)"
+
+#. example: note under the result
+msgid "New in Postgres 19: you get the existing row back without changing it. Before that, people wrote a pointless `DO UPDATE` just to get the id back."
+msgstr "Baru di Postgres 19: kamu dapat baris yang udah ada, tanpa ngubah apa-apa. Sebelumnya, orang nulis `DO UPDATE` yang nggak ada gunanya cuma demi dapat id-nya."
+
+#. comparison: title
+msgid "Looking first does not help"
+msgstr "Ngecek dulu nggak ngebantu"
+
+#. comparison: label
+msgid "A race in three lines"
+msgstr "Race condition dalam tiga baris"
+
+#. comparison: label
+msgid "The index decides"
+msgstr "Index yang mutusin"
+
+#. comparison: why
+msgid "In a browser tab, your code is the only one touching its data. On a server, a second request can arrive between your `SELECT` and your `INSERT`, and then both requests find nothing and both insert. A unique index lets exactly one insert through, however many arrive at once."
+msgstr "Di tab browser, cuma kodemu yang nyentuh datanya. Di server, request kedua bisa datang di antara `SELECT` dan `INSERT` punyamu, terus dua-duanya nggak nemu apa-apa dan dua-duanya nge-insert. Unique index ngelolosin persis satu insert, berapa pun yang datang barengan."
+
+#. section title
+msgid "All or nothing"
+msgstr "Semua atau nggak sama sekali"
+
+#. text
+msgid "Accepting Putri's payment takes three writes: create the order, add its items, mark the event as processed. If the server dies after the first, you have an order that nobody will pack. A [[transaction]] ties the three together: after `COMMIT` all of them exist, and until then none of them do."
+msgstr "Buat nerima pembayaran Putri, ada tiga operasi tulis: bikin pesanannya, tambahin item-nya, tandain event-nya udah diproses. Kalau server-nya mati setelah yang pertama, kamu punya pesanan yang nggak bakal dikemas siapa pun. [[transaction]] ngiket ketiganya jadi satu: setelah `COMMIT`, semuanya ada, dan sebelum itu belum ada satu pun."
+
+#. example: title
+msgid "Find Putri’s order"
+msgstr "Cari pesanan Putri"
+
+#. example: tab
+msgid "What got lost"
+msgstr "Apa yang hilang"
+
+#. example: note under the result
+msgid "So Midtrans did report Putri’s payment. The handler saved the event and crashed before it created the order. Nothing is lost, because the raw event is stored first."
+msgstr "Jadi Midtrans memang udah ngelaporin pembayaran Putri. Handler-nya nyimpen event itu, terus crash sebelum sempat bikin pesanannya. Nggak ada yang hilang, soalnya event mentahnya disimpan duluan."
+
+#. example: tab
+msgid "Repair it"
+msgstr "Perbaikin"
+
+#. example: note under the result
+msgid "You can run this again without harm. The second time, the key is taken, so it inserts no items and updates no event."
+msgstr "Ini bisa kamu jalanin lagi tanpa bahaya. Waktu dijalanin kedua kalinya, key-nya udah kepakai, jadi nggak ada item yang di-insert dan nggak ada event yang di-update."
+
+#. example: tab
+msgid "Fails halfway"
+msgstr "Gagal di tengah"
+
+#. example: question before the result
+msgid "The first `UPDATE` worked. Is one bag gone at the end?"
+msgstr "`UPDATE` yang pertama berhasil. Di akhir, stoknya berkurang satu bungkus nggak?"
+
+#. example: note under the result
+msgid "No, there are still 12 bags. After an error, Postgres refuses everything until the transaction ends, and even a `COMMIT` rolls it back."
+msgstr "Nggak, masih ada 12 bungkus. Setelah ada error, Postgres nolak semuanya sampai transaction-nya berakhir, dan `COMMIT` pun ujungnya jadi rollback."
+
+#. section title
+msgid "What a rollback can't undo"
+msgstr "Yang nggak bisa dibatalin rollback"
+
+#. text
+msgid "`ROLLBACK` takes back rows. It can't take back a label that was printed or an email that was sent. So when should the handler print?"
+msgstr "`ROLLBACK` bisa narik balik baris. Label yang udah dicetak atau email yang udah dikirim nggak bisa ditarik balik. Jadi kapan handler-nya harus nyetak?"
+
+#. text
+msgid ""
+"- **Before the commit**: if the transaction then fails, you have a label for an order that doesn't exist.\n"
+"- **After the commit**: if the server dies in between, you have an order without a label. A second webhook doesn't help, because your handler finds the order already there."
+msgstr ""
+"- **Sebelum commit**: kalau setelah itu transaction-nya gagal, kamu punya label buat pesanan yang nggak ada.\n"
+"- **Setelah commit**: kalau server-nya mati di antara commit dan nyetak, kamu punya pesanan tanpa label. Webhook kedua nggak ngebantu, soalnya handler-mu nemuin pesanannya udah ada."
+
+#. text
+msgid "The way out is to save the work as a row, in the same transaction as the order. A separate worker reads that table, prints the label and marks the row as done. If the worker crashes, the row is still there. This is called an [[outbox]], and {ep:locks} builds the worker."
+msgstr "Jalan keluarnya, simpan pekerjaan itu sebagai satu baris, di transaction yang sama dengan pesanannya. Ada worker terpisah yang baca tabel itu, nyetak labelnya, terus nandain barisnya udah selesai. Kalau worker-nya crash, barisnya masih ada. Ini namanya [[outbox]], dan worker-nya dibuat di {ep:locks}."
+
+#. example: title
+msgid "The order and its label, saved together"
+msgstr "Pesanan dan labelnya, disimpan barengan"
+
+#. example: tab
+msgid "First webhook"
+msgstr "Webhook pertama"
+
+#. example: note under the result
+msgid "The order and its job are written by one statement, so you always get both or neither. `printed_at` is still empty, which tells the worker that there is something to print. (This example first creates the table `label_jobs`.)"
+msgstr "Pesanan dan job-nya ditulis dalam satu perintah, jadi kamu selalu dapat dua-duanya atau nggak sama sekali. `printed_at` masih kosong, dan dari situ worker-nya tahu ada yang harus dicetak. (Contoh ini bikin tabel `label_jobs` dulu.)"
+
+#. example: tab
+msgid "The same one again"
+msgstr "Webhook yang sama lagi"
+
+#. example: question before the result
+msgid "The first webhook has saved the order and the job. How many jobs are there after the second one?"
+msgstr "Webhook pertama udah nyimpen pesanan dan job-nya. Setelah webhook kedua, ada berapa job?"
+
+#. example: note under the result
+msgid "Still one. No order was inserted, so `new_order` is empty, and no job is added either."
+msgstr "Tetap satu. Nggak ada pesanan yang di-insert, jadi `new_order` kosong, dan nggak ada job yang ditambahin juga."
+
+#. section title
+msgid "Don't sell the same bag twice"
+msgstr "Jangan jual bungkus yang sama dua kali"
+
+#. text
+msgid "There is one bag left, and two people press \"Buy\" at the same moment. If your code reads the number, subtracts one and writes it back, two buyers can both read the same number. {ep:locks} shows step by step how that goes wrong. The way around it is to check and change the number in one statement."
+msgstr "Sisa satu bungkus, dan dua orang mencet \"Beli\" di saat yang sama. Kalau kodemu baca angkanya, ngurangin satu, terus nulis balik, dua pembeli bisa baca angka yang sama. {ep:locks} nunjukin selangkah demi selangkah gimana itu bisa kacau. Cara ngehindarinnya: cek dan ubah angkanya dalam satu perintah."
+
+#. example: title
+msgid "The last bag of Toraja Sapan"
+msgstr "Bungkus terakhir Toraja Sapan"
+
+#. example: tab
+msgid "Guard in WHERE"
+msgstr "Penjaga di WHERE"
+
+#. example: note under the result
+msgid "The first buyer gets the bag. The second one gets zero rows back, and your code can answer \"sold out\"."
+msgstr "Pembeli pertama dapat bungkusnya. Yang kedua dapat nol baris, dan kodemu bisa jawab \"stok habis\"."
+
+#. example: tab
+msgid "Safety net"
+msgstr "Jaring pengaman"
+
+#. example: note under the result
+msgid "If somebody forgets the guard, `CHECK (bags >= 0)` still refuses. You want both, because the guard gives the customer a friendly answer and the constraint covers the code that forgot it."
+msgstr "Kalau ada yang lupa pasang penjaganya, `CHECK (bags >= 0)` tetap nolak. Kamu butuh dua-duanya: penjaga ngasih pesan yang ramah ke pelanggan, dan constraint jaga-jaga kalau ada kode yang lupa pasang penjaganya."
+
+#. example: tab
+msgid "Old and new"
+msgstr "Lama dan baru"
+
+#. example: note under the result
+msgid "Since Postgres 18, `RETURNING` can show the row before and after the change, which is handy for an audit log."
+msgstr "Sejak Postgres 18, `RETURNING` bisa nampilin baris sebelum dan setelah diubah. Ini berguna buat audit log."
+
+#. idea: title
+msgid "What if the customer has paid and the stock is gone?"
+msgstr "Gimana kalau pelanggan udah bayar, tapi stoknya habis?"
+
+#. idea
+msgid "Don't roll back the order. You did receive the money, so there has to be a record of it. Save the order as `paid`, and let a person or a job refund it or restock. A transaction should only hold things that must be true *together*, and \"we received money\" is true whether or not there is a bag left."
+msgstr "Jangan rollback pesanannya. Uangnya memang udah kamu terima, jadi harus ada catatannya. Simpan pesanannya sebagai `paid`, dan biar orang atau job yang nge-refund atau nambah stok. Isi transaction cukup hal-hal yang harus benar *bareng-bareng*, dan \"kita udah terima uangnya\" itu benar, entah masih ada bungkus yang tersisa atau nggak."
+
+#. snippet: title
+msgid "A small transaction helper"
+msgstr "Helper kecil buat transaction"
+
+#. snippet: text
+msgid "Every statement of a transaction must use the **same connection**. `pool.query()` may pick a different one each time, so check out a client. Don't wait for another service, such as Midtrans or your email provider, while a transaction is open, because the transaction holds its locks the whole time."
+msgstr "Semua perintah dalam satu transaction harus pakai **koneksi yang sama**. `pool.query()` bisa milih koneksi yang beda tiap kali, jadi pinjam satu client dari pool-nya. Jangan nunggu layanan lain, kayak Midtrans atau penyedia emailmu, selama transaction masih terbuka, soalnya transaction itu megang lock-nya selama itu juga."
+
+#. section title
+msgid "Check yourself"
+msgstr "Cek pemahamanmu"
+
+#. question
+msgid "Your handler runs `INSERT … ON CONFLICT DO NOTHING RETURNING id`. The same webhook arrives twice. How does the handler notice that the second one is a repeat?"
+msgstr "Handler-mu jalanin `INSERT … ON CONFLICT DO NOTHING RETURNING id`. Webhook yang sama datang dua kali. Dari mana handler-nya tahu kalau yang kedua itu kiriman ulang?"
+
+#. right answer
+msgid "It gets no row back"
+msgstr "Hasilnya nol baris"
+
+#. wrong answer
+msgid "It gets the id of the old order"
+msgstr "Dapat id pesanan yang lama"
+
+#. hint after a wrong answer
+msgid "`RETURNING` reports the rows that this statement wrote. Did it write one?"
+msgstr "`RETURNING` ngelaporin baris yang ditulis perintah ini. Ada yang ditulis nggak?"
+
+#. wrong answer
+msgid "It gets an error"
+msgstr "Dapat error"
+
+#. hint after a wrong answer
+msgid "A plain `INSERT` would fail. With `DO NOTHING`, the statement succeeds. What is different about its result?"
+msgstr "`INSERT` biasa memang bakal gagal. Dengan `DO NOTHING`, perintahnya berhasil. Apa yang beda dari hasilnya?"
+
+#. why the answer is right
+msgid "Nothing was inserted, so `RETURNING` has nothing to report. An empty result tells your code that the order was there already."
+msgstr "Nggak ada yang di-insert, jadi nggak ada yang bisa dilaporin `RETURNING`. Dari hasil yang kosong itu, kodemu tahu pesanannya udah ada."
+
+#. question
+msgid "Your handler saves the order, commits, and then prints the shipping label. This time the server dies right after the commit. Midtrans sends the webhook again. What happens to the label?"
+msgstr "Handler-mu nyimpen pesanan, commit, terus nyetak label pengirimannya. Kali ini server-nya mati tepat setelah commit. Midtrans ngirim webhook-nya lagi. Labelnya jadi gimana?"
+
+#. wrong answer
+msgid "It is printed twice"
+msgstr "Dicetak dua kali"
+
+#. hint after a wrong answer
+msgid "How often did the handler get as far as the printer?"
+msgstr "Berapa kali handler-nya sempat sampai ke printer?"
+
+#. right answer
+msgid "It is never printed"
+msgstr "Nggak pernah dicetak"
+
+#. wrong answer
+msgid "It is printed on the second try"
+msgstr "Dicetak di percobaan kedua"
+
+#. hint after a wrong answer
+msgid "The second try inserts the order again. What does it get back, and what does the handler make of that?"
+msgstr "Percobaan kedua nge-insert pesanannya lagi. Apa yang didapat, dan handler-nya nyimpulin apa dari situ?"
+
+#. why the answer is right
+msgid "The second try finds the order already there, so the handler thinks that all the work is done. If you save a label job in the same transaction as the order, the job survives the crash, and a worker prints it later."
+msgstr "Percobaan kedua nemuin pesanannya udah ada, jadi handler-nya ngira semua pekerjaan udah beres. Kalau job labelnya kamu simpan di transaction yang sama dengan pesanannya, job itu selamat dari crash, dan worker nyetak labelnya belakangan."
+
+#. question
+msgid "A handler looks for the order first and only inserts it if it isn’t there. This works in every test. Why can it still create two orders in production?"
+msgstr "Ada handler yang nyari pesanannya dulu, dan baru nge-insert kalau belum ada. Di semua tes, ini jalan. Kenapa di production tetap bisa muncul dua pesanan?"
+
+#. wrong answer
+msgid "The `SELECT` may read an old copy of the table"
+msgstr "`SELECT` bisa aja baca salinan tabel yang lama"
+
+#. hint after a wrong answer
+msgid "It sees everything that was saved before it started. What hasn’t been saved yet at that moment?"
+msgstr "Semua yang disimpan sebelum perintahnya mulai pasti kelihatan. Di saat itu, apa yang belum disimpan?"
+
+#. wrong answer
+msgid "With many orders, the `SELECT` becomes too slow"
+msgstr "Kalau pesanannya banyak, `SELECT` jadi terlalu lambat"
+
+#. hint after a wrong answer
+msgid "Even if it takes a tenth of a millisecond, what can happen in that time?"
+msgstr "Biarpun cuma butuh sepersepuluh milidetik, apa yang bisa terjadi dalam waktu itu?"
+
+#. right answer
+msgid "Two requests can both look before either of them inserts"
+msgstr "Dua request bisa sama-sama ngecek sebelum salah satunya nge-insert"
+
+#. why the answer is right
+msgid "There is a gap between the look and the insert, and a second request can slip into it. A unique index leaves no gap: it lets one insert through and stops the other."
+msgstr "Ada celah di antara ngecek dan nge-insert, dan request kedua bisa nyelip di situ. Unique index nggak nyisain celah: satu insert dilolosin, yang lain dihentiin."
+
+#. question
+msgid "A transaction has three statements, and the second one fails. Your code ignores the error, runs the third and sends `COMMIT`. What is saved?"
+msgstr "Satu transaction punya tiga perintah, dan yang kedua gagal. Kodemu ngabaiin error-nya, jalanin yang ketiga, terus ngirim `COMMIT`. Apa yang tersimpan?"
+
+#. wrong answer
+msgid "The first and the third statement"
+msgstr "Perintah pertama dan ketiga"
+
+#. hint after a wrong answer
+msgid "After an error, does Postgres still carry out the next statement?"
+msgstr "Setelah ada error, Postgres masih ngerjain perintah berikutnya nggak?"
+
+#. wrong answer
+msgid "The first statement"
+msgstr "Perintah pertama"
+
+#. hint after a wrong answer
+msgid "What does `COMMIT` do in a transaction that has already failed?"
+msgstr "Di transaction yang udah gagal, `COMMIT` ngapain?"
+
+#. right answer
+msgid "Nothing"
+msgstr "Nggak ada"
+
+#. why the answer is right
+msgid "After the error, Postgres refuses every statement until the transaction ends, and the `COMMIT` turns into a `ROLLBACK`. So the first statement is undone as well."
+msgstr "Setelah error itu, Postgres nolak semua perintah sampai transaction-nya berakhir, dan `COMMIT` berubah jadi `ROLLBACK`. Jadi perintah pertama ikut dibatalin."
+
+#. question
+msgid "A coupon may be used 100 times. Which statement counts a use and keeps to the limit, even with many checkouts at once?"
+msgstr "Satu kupon boleh dipakai 100 kali. Perintah mana yang ngitung pemakaiannya dan tetap ngejaga batas itu, meski banyak checkout jalan barengan?"
+
+#. wrong answer
+msgid "`UPDATE … SET used = used + 1 WHERE id = 1`"
+msgstr "`UPDATE … SET used = used + 1 WHERE id = 1`"
+
+#. hint after a wrong answer
+msgid "It counts every use correctly. What stops number 101?"
+msgstr "Tiap pemakaian memang dihitung dengan benar. Apa yang ngehentiin pemakaian ke-101?"
+
+#. wrong answer
+msgid "`SELECT used …`, then `UPDATE … SET used = $1`"
+msgstr "`SELECT used …`, terus `UPDATE … SET used = $1`"
+
+#. hint after a wrong answer
+msgid "Two checkouts read 99 at the same moment. What does each of them write?"
+msgstr "Dua checkout baca 99 di saat yang sama. Masing-masing nulis berapa?"
+
+#. right answer
+msgid "`UPDATE … SET used = used + 1 WHERE id = 1 AND used < 100`"
+msgstr "`UPDATE … SET used = used + 1 WHERE id = 1 AND used < 100`"
+
+#. why the answer is right
+msgid "It checks and changes the number in one statement. For checkout number 101 it changes zero rows, and your code can say that the coupon is used up."
+msgstr "Angkanya dicek dan diubah dalam satu perintah. Buat checkout ke-101, yang berubah nol baris, dan kodemu bisa bilang kuponnya udah habis."
+
+#. question
+msgid "A handler opens a transaction, takes a bag out of the stock, waits for the email provider to send the receipt, and commits. What is the danger?"
+msgstr "Ada handler yang buka transaction, ngambil satu bungkus dari stok, nunggu penyedia email ngirim struknya, terus commit. Bahayanya apa?"
+
+#. right answer
+msgid "It holds its locks while it waits"
+msgstr "Lock-nya tetap dipegang selama nunggu"
+
+#. wrong answer
+msgid "The bag could be taken out twice"
+msgstr "Bungkusnya bisa terambil dua kali"
+
+#. hint after a wrong answer
+msgid "One transaction changes the stock once. But if the provider takes 30 seconds, who else might want the same row?"
+msgstr "Satu transaction ngubah stoknya sekali. Tapi kalau penyedia emailnya butuh 30 detik, siapa lagi yang mungkin mau baris yang sama?"
+
+#. wrong answer
+msgid "An open transaction can’t reach other services"
+msgstr "Transaction yang terbuka nggak bisa ngehubungin layanan lain"
+
+#. hint after a wrong answer
+msgid "Your code can call whatever it likes. But what does Postgres keep for you until you commit?"
+msgstr "Kodemu bebas manggil apa aja. Tapi apa yang dijaga Postgres buat kamu sampai kamu commit?"
+
+#. why the answer is right
+msgid "As long as the transaction is open, everybody else who buys the same product waits for the email provider too. Save an email job in the transaction, commit, and let a worker send it."
+msgstr "Selama transaction-nya terbuka, semua orang lain yang beli produk yang sama ikut nunggu penyedia email itu. Simpan job email di dalam transaction, commit, dan biar worker yang ngirim."
+
+#. section title
+msgid "Your turn"
+msgstr "Giliranmu"
+
+#. drill: task
+msgid "The truck brings **10 bags of product 7** and **24 bags of product 9**. Product 9 is new and has no row in `inventory` yet. Write **one** statement that adds to the stock where a row exists and creates it where it does not."
+msgstr "Truk datang bawa **10 bungkus produk 7** dan **24 bungkus produk 9**. Produk 9 itu baru dan belum punya baris di `inventory`. Tulis **satu** perintah yang nambahin stok kalau barisnya udah ada, dan bikin barisnya kalau belum ada."
+
+#. drill: hint
+msgid "Add `ON CONFLICT (product_id) DO UPDATE SET …`."
+msgstr "Tambahin `ON CONFLICT (product_id) DO UPDATE SET …`."
+
+#. drill: hint
+msgid "The old value is `inventory.bags`. The value you tried to insert is `EXCLUDED.bags`."
+msgstr "Nilai lamanya itu `inventory.bags`. Nilai yang tadinya mau kamu insert itu `EXCLUDED.bags`."
+
+#. drill: after it is solved
+msgid "This is safe under load but it is **not** idempotent: running it twice adds the bags twice. A real warehouse stores each delivery with its own unique number and adds the stock in the same transaction."
+msgstr "Ini aman biarpun lagi ramai, tapi **nggak** idempotent: kalau dijalanin dua kali, stoknya nambah dua kali. Gudang beneran nyimpen tiap kiriman dengan nomor uniknya sendiri, dan nambahin stoknya di transaction yang sama."
+
+#. drill: what the hidden dataset adds
+msgid "The stock there starts from different numbers, and product 9 already has a row."
+msgstr "Di situ stok awalnya beda, dan produk 9 udah punya baris."
+
+#. drill: task
+msgid "Midtrans reports a payment for `BEAN-21`: Nadia (customer `101`) has bought again, for **Rp 145.000** from roastery `1`. Save the order as `paid`, and put a `receipt` job for her into `email_jobs`. The receipt for her last order is already in that table."
+msgstr "Midtrans ngelaporin pembayaran buat `BEAN-21`: Nadia (pelanggan `101`) belanja lagi, **Rp 145.000** dari roastery `1`. Simpan pesanannya sebagai `paid`, dan masukin job `receipt` buat dia ke `email_jobs`. Struk dari pesanan dia sebelumnya udah ada di tabel itu."
+
+#. drill: task
+msgid "Midtrans may send the same webhook again. When it does, there must still be only one order `BEAN-21` with one receipt, and no error. If the server stops halfway, there must never be an order without its receipt job."
+msgstr "Midtrans bisa aja ngirim webhook yang sama lagi. Kalau itu terjadi, tetap cuma boleh ada satu pesanan `BEAN-21` dengan satu struk, dan nggak boleh ada error. Kalau server-nya berhenti di tengah jalan, nggak boleh ada pesanan tanpa job struknya."
+
+#. drill: hint
+msgid "`ON CONFLICT (idempotency_key) DO NOTHING` takes care of the order."
+msgstr "`ON CONFLICT (idempotency_key) DO NOTHING` udah ngurus pesanannya."
+
+#. drill: hint
+msgid "The job should only be created if the order is new. What does `RETURNING` give you when nothing was inserted?"
+msgstr "Job-nya cuma boleh dibuat kalau pesanannya baru. Kalau nggak ada yang di-insert, `RETURNING` ngasih apa?"
+
+#. drill: hint
+msgid "Put the first `INSERT` into a `WITH new_order AS (…)`, and write `INSERT INTO email_jobs … SELECT … FROM new_order`."
+msgstr "Taruh `INSERT` yang pertama di dalam `WITH new_order AS (…)`, terus tulis `INSERT INTO email_jobs … SELECT … FROM new_order`."
+
+#. drill: after it is solved
+msgid "Both rows are saved in one statement, so there is never an order without its receipt job. The second webhook inserts nothing, `new_order` is empty, and so nobody gets a second email."
+msgstr "Dua baris itu disimpan dalam satu perintah, jadi nggak pernah ada pesanan tanpa job struknya. Webhook kedua nggak nge-insert apa-apa, `new_order` kosong, jadi nggak ada yang dapat email kedua."
+
+#. drill: what the hidden dataset adds
+msgid "The webhook has already been there once, and the receipt has been sent."
+msgstr "Di situ webhook-nya udah pernah datang sekali, dan struknya udah dikirim."
+
+#. link to the documentation
+msgid "INSERT … ON CONFLICT"
+msgstr "INSERT … ON CONFLICT"
+
+#. link to the documentation
+msgid "Tutorial: transactions"
+msgstr "Tutorial: transaction"
+
+#. link to the documentation
+msgid "RETURNING"
+msgstr "RETURNING"
+
+#. link to the documentation
+msgid "Midtrans: handling notifications"
+msgstr "Midtrans: nanganin notifikasi"
+
+#. episode: goal
+msgid "Group writes that belong together"
+msgstr "Satuin operasi tulis yang harus barengan"
+
+#. episode: goal
+msgid "Lose no work when the server crashes"
+msgstr "Jaga supaya nggak ada pekerjaan yang hilang waktu server crash"

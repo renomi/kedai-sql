@@ -1,0 +1,48 @@
+msgid ""
+msgstr ""
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. walkthrough: title
+msgid "Which coffee runs out first?"
+msgstr "Kopi mana yang habis duluan?"
+
+#. walkthrough: step
+msgid "FROM"
+msgstr "FROM"
+
+#. walkthrough: note
+msgid "Maya wants to call the roasteries, but where should she start? This is everything the shop sells."
+msgstr "Maya mau nelepon roastery, tapi mulai dari yang mana? Ini semua yang dijual di tokonya."
+
+#. walkthrough: step
+msgid "JOIN"
+msgstr "JOIN"
+
+#. walkthrough: note
+msgid "Another table knows how many bags are left. `JOIN` puts that number next to each name."
+msgstr "Sisa stok tiap kopi dicatat di tabel lain. `JOIN` naruh angka itu di sebelah namanya."
+
+#. walkthrough: step
+msgid "WHERE"
+msgstr "WHERE"
+
+#. walkthrough: note
+msgid "Twelve bags will last a while. `WHERE` only keeps what is running low."
+msgstr "Dua belas bungkus masih cukup buat sementara. `WHERE` cuma nyisain kopi yang stoknya menipis."
+
+#. walkthrough: step
+msgid "ORDER BY"
+msgstr "ORDER BY"
+
+#. walkthrough: note
+msgid "Sort by the number of bags, and the most urgent coffee comes first."
+msgstr "Urutin menurut jumlah bungkusnya, dan kopi yang paling mendesak muncul paling atas."
+
+#. walkthrough: step
+msgid "LIMIT"
+msgstr "LIMIT"
+
+#. walkthrough: note
+msgid "Maya has time for three calls today, so three rows are enough. That is a whole query, and it answers her question."
+msgstr "Hari ini Maya cuma sempat nelepon tiga kali, jadi tiga baris udah cukup. Itu udah satu query utuh, dan ngejawab pertanyaan Maya."
